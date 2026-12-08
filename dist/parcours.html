@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours IA — CharabIA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/icone-c.ico?v=3" sizes="48x48">
+<link rel="icon" href="/icone-c.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-c-180.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : une bande « nuit » pour le jeu (en-tête et carte des salles), le reste sur fond crème. Une seule couleur d'accent, le bleu CharabIA. */
+:root{
+  --nuit:#0B0D18;
+  --nuit-2:#151A2E;
+  --creme:#F3F0E9;
+  --sable:#EAE6DC;
+  --papier:#FBFAF7;
+  --encre:#14161F;
+  --encre-2:#4A4E5C;
+  --trait:#D9D4C7;
+  --accent:#1B45F2;
+  --accent-clair:#93A9F7;
+  --ok:#1E7A4B;
+  --ok-fond:#E3F1E8;
+  --ko:#B3261E;
+  --ko-fond:#F8E4E2;
+  --font:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--font);font-size:16px;line-height:1.55}
+button,input,select{font:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-0.04em}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-0.035em}
+h3{font-size:21px;line-height:1.2;letter-spacing:-0.02em}
+p{margin:0}
+.eyebrow{font-size:16px;font-weight:600;color:var(--accent)}
+.on-dark .eyebrow,.dark .eyebrow{color:var(--accent-clair)}
+.muted{color:var(--encre-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* En-tête */
+header.top{background:var(--nuit);color:var(--creme)}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{text-decoration:none;display:inline-flex}
+.wm{display:inline-flex;align-items:baseline;font-family:"Archivo Black",system-ui,sans-serif;line-height:.8;letter-spacing:-0.015em;color:var(--creme)}
+.wm .s6{font-size:.6em}.wm .s5{font-size:.55em}.wm .ac{color:#5C86FF}.wm .ai{font-size:1.06em;color:#5C86FF}
+.wm.sombre{color:var(--nuit)}.wm.sombre .ac,.wm.sombre .ai{color:var(--accent)}
+.hud{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:14px}
+.hud .xp{font-variant-numeric:tabular-nums;font-weight:600}
+.hud .xp small{font-weight:400;color:var(--accent-clair);margin-left:4px}
+.keys{display:flex;gap:6px}
+.keyslot{width:28px;height:28px;border-radius:50%;border:1px solid rgba(243,240,233,.28);display:grid;place-items:center;color:rgba(243,240,233,.35)}
+.keyslot.got{background:var(--accent);border-color:var(--accent);color:#fff}
+.keyslot.got.pop{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.player{color:rgba(243,240,233,.75)}
+
+main{padding:40px 0 72px}
+.stack{display:flex;flex-direction:column;gap:24px}
+.card{background:var(--papier);border:1px solid rgba(11,13,24,.1);border-radius:22px;padding:32px}
+.dark{background:var(--nuit);color:var(--creme);border-radius:22px;padding:40px}
+.hero{background:radial-gradient(120% 120% at 80% 20%,#1B45F2 0%,#0b1a6e 45%,#0B0D18 85%)}
+.dark .muted{color:rgba(243,240,233,.72)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;background:var(--accent);color:#fff;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:background .15s, transform .15s}
+.btn:hover{background:#1538CC}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{background:var(--trait);color:var(--encre-2);cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--encre);border-color:var(--trait)}
+.btn.ghost:hover{background:var(--sable)}
+.dark .btn.ghost{color:var(--creme);border-color:rgba(243,240,233,.3)}
+.dark .btn.ghost:hover{background:var(--nuit-2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Formulaire */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:500}
+input,select{min-height:48px;border:1px solid #BDB7A8;border-radius:10px;padding:0 14px;background:#fff;color:var(--encre)}
+input:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(27,69,242,.18)}
+.err{color:var(--ko);font-size:14px;min-height:20px}
+.hint{font-size:13px;color:var(--encre-2)}
+
+/* Déroulé */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.step{border-top:1px solid rgba(243,240,233,.25);padding-top:12px}
+.step b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.step span{font-size:14px;color:rgba(243,240,233,.72)}
+
+/* Questions */
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--encre)}
+.chip.lvl{font-weight:500;color:var(--accent)}
+.chip.combo{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#fff}
+.progress{flex:1;min-width:120px;height:6px;background:var(--sable);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.timer.low{color:var(--ko)}
+.scenario{background:var(--sable);border-radius:12px;padding:14px 16px;font-size:15px}
+.prompt{font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.02em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:15px 18px;border-radius:14px;border:1px solid var(--trait);background:#fff;color:var(--encre);cursor:pointer;transition:border-color .15s, background .15s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--trait);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--encre-2)}
+.opt.sel{border-color:var(--accent);background:#F1F4FF}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.good{border-color:var(--ok);background:var(--ok-fond)}
+.opt.good .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--ko-fond)}
+.opt.bad .k{background:var(--ko);border-color:var(--ko);color:#fff}
+.opt[disabled]{cursor:default}
+
+.quote{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.sent{display:block;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--encre);line-height:1.5}
+.sent:hover:not([disabled]){background:var(--sable)}
+.sent.sel{border-color:var(--accent);background:#F1F4FF}
+.sent.good{border-color:var(--ok);background:var(--ok-fond)}
+.sent.bad{border-color:var(--ko);background:var(--ko-fond)}
+
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--trait)}
+.sortrow:last-child{border-bottom:0}
+.seg{display:flex;border:1px solid var(--trait);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 12px;min-height:40px;font-size:14px;cursor:pointer;color:var(--encre-2)}
+.seg button+button{border-left:1px solid var(--trait)}
+.seg button.on{background:var(--accent);color:#fff}
+.seg button.good{background:var(--ok);color:#fff}
+.seg button.bad{background:var(--ko);color:#fff}
+.seg button[disabled]{cursor:default}
+.tag-ok,.tag-ko{font-size:13px;font-weight:600}
+.tag-ok{color:var(--ok)} .tag-ko{color:var(--ko)}
+
+.pieces{display:flex;flex-direction:column;gap:8px}
+.piece{text-align:left;padding:12px 14px;border-radius:10px;border:1px dashed #BDB7A8;background:#fff;cursor:pointer;color:var(--encre)}
+.piece:hover:not([disabled]){border-color:var(--accent)}
+.built{min-height:64px;border-radius:12px;background:var(--sable);padding:12px;display:flex;flex-direction:column;gap:8px}
+.built .piece{border-style:solid}
+.built .num{font-weight:600;color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums}
+.empty{color:var(--encre-2);font-size:14px;padding:8px 4px}
+
+.slot{display:flex;flex-direction:column;gap:8px}
+.slot h4{margin:0;font-size:15px;color:var(--accent);font-weight:600}
+.slot .opts{gap:8px}
+.slot .opt{min-height:44px;padding:10px 14px}
+.preview{background:var(--nuit);color:var(--creme);border-radius:12px;padding:16px 18px;font-size:15px}
+.preview .ph{color:rgba(243,240,233,.4)}
+
+.feedback{border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.feedback.good{background:var(--ok-fond)}
+.feedback.bad{background:var(--ko-fond)}
+.feedback strong{font-size:16px}
+.refs{display:flex;gap:6px;flex-wrap:wrap}
+.ref{font-size:12px;padding:3px 8px;border-radius:6px;border:1px solid var(--trait);background:#fff;color:var(--encre-2)}
+.gain{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* Carte des salles */
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.room{position:relative;text-align:left;border-radius:22px;padding:22px;border:1px solid rgba(243,240,233,.18);background:var(--nuit-2);color:var(--creme);display:flex;flex-direction:column;gap:10px;min-height:190px;cursor:pointer;transition:border-color .15s}
+.room:hover:not([disabled]){border-color:var(--accent-clair)}
+.room[disabled]{cursor:not-allowed}
+.room[disabled]:not(.done){opacity:.55}
+.room.done{cursor:default}
+.room .n{font-size:15px;font-weight:600;color:var(--accent-clair)}
+.room h3{font-size:22px}
+.room p{font-size:14px;color:rgba(243,240,233,.72)}
+.room .state{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.room.done{border-color:var(--accent)}
+.room.done .state{color:var(--accent-clair)}
+.vault{margin-top:14px;border-radius:16px;padding:22px;border:1px solid rgba(243,240,233,.18);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.vault.open{border-color:var(--accent);background:rgba(27,69,242,.12)}
+
+/* Rappels */
+.recaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.recap{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.recap .eyebrow{color:var(--accent)}
+.recap p{font-size:15px}
+
+/* Niveaux */
+.levels{display:flex;flex-direction:column;gap:14px}
+.lv{display:grid;grid-template-columns:minmax(160px,1.2fr) 2fr auto;gap:14px;align-items:center}
+.bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.bar3 i{height:10px;border-radius:3px;background:var(--sable)}
+.bar3 i.on{background:var(--accent)}
+.bar3 i.before{background:var(--accent-clair)}
+.lv .name{font-weight:500}
+.lv .tag{font-size:14px;font-weight:600;min-width:90px;text-align:right}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--encre-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+.big{font-size:56px;font-weight:600;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.score{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:18px}
+.score b{display:block;font-size:32px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.score span{font-size:14px;color:var(--encre-2)}
+
+/* Attestation */
+.attest{background:#fff;border:1px solid var(--trait);border-radius:4px;padding:48px 44px;display:flex;flex-direction:column;gap:22px;position:relative}
+.attest:before{content:"";position:absolute;inset:10px;border:1px solid var(--accent-clair);border-radius:2px;pointer-events:none}
+.attest .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.attest .who{font-size:clamp(28px,4.4vw,40px);font-weight:600;letter-spacing:-0.02em;line-height:1.1}
+.attest table{border-collapse:collapse;width:100%;font-size:15px}
+.attest td{padding:8px 0;border-bottom:1px solid var(--sable)}
+.attest td:last-child{text-align:right;font-weight:500}
+.attest .sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--encre-2)}
+.seal{width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;line-height:1.2}
+
+/* Espace responsable */
+table.dash{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.dash th{text-align:left;font-size:14px;color:var(--encre-2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--trait)}
+table.dash td{padding:12px;border-bottom:1px solid var(--sable)}
+table.dash td.num,table.dash th.num{text-align:right}
+.scroll{overflow-x:auto}
+.up{color:var(--ok);font-weight:600}
+.down{color:var(--ko);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nuit);color:var(--creme);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:9}
+footer{padding:24px 0 40px;font-size:13px;color:var(--encre-2)}
+footer a{color:var(--encre-2)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:inherit}
+
+@media (max-width:640px){
+  .form{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .map{grid-template-columns:1fr}
+  .scores{grid-template-columns:1fr}
+  .lv{grid-template-columns:1fr auto}
+  .lv .bar3{grid-column:1/-1;order:3}
+  .sortrow{grid-template-columns:1fr}
+  .card,.dark{padding:22px}
+  .attest{padding:32px 24px}
+  .hud{gap:12px}
+  .player{display:none}
+}
+@media print{
+  header.top,footer,main>.wrap>.stack>*:not(.attest),.toast{display:none!important}
+  html,body{background:#fff}
+  main{padding:0}
+  .attest{border:0;page-break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" id="home-link" aria-label="CharabIA, accueil du parcours"><span class="wm" style="font-size:24px" translate="no"><span>C</span><span class="s6">H</span><span class="s5">A</span><span class="s5">R</span><span class="s5">A</span><span class="s5">B</span><span class="ai">i</span><span class="ac">A</span></span></a>
+  <div class="hud" id="hud" hidden>
+    <span class="player" id="hud-player"></span>
+    <span class="xp" id="hud-xp" aria-live="polite">0<small>points</small></span>
+    <span class="keys" id="hud-keys" aria-label="Clés obtenues"></span>
+  </div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap row" style="justify-content:space-between">
+  <span>CharabIA · Parcours « Socle commun de l'IA » · Maison Lysène est une entreprise fictive.</span>
+  <a href="#espace-responsable" id="dash-link">Espace responsable</a>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ Réglages ============ */
+var CONFIG = {
+  codeEntreprise: "LYSENE",      // code d'accès de démonstration
+  seuil: 70,                      // pourcentage de bonnes réponses pour l'attestation
+  dureeTest: 300,                 // secondes pour le test de départ et le test final
+  questionsParSalle: 6,
+  stockage: "charabia-parcours-v1",
+  // Adresse /exec du script Google qui enregistre les résultats dans un tableur. Vide : rien n'est envoyé.
+  sheetsUrl: ""
+};
+
+var NIVEAUX = {1:"Découverte",2:"Pratique",3:"Expert"};
+
+var REFS = {
+  art4: "Règlement européen sur l'IA, article 4",
+  dc12: "DigComp 2.2 · 1.2 Évaluer des données et contenus",
+  dc52: "DigComp 2.2 · 5.2 Identifier des besoins et des réponses technologiques",
+  dc42: "DigComp 2.2 · 4.2 Protéger les données personnelles et la vie privée",
+  dc31: "DigComp 2.2 · 3.1 Développer des contenus numériques",
+  msData: "Microsoft · Protection des données en entreprise",
+  msPrompt: "Microsoft · Rédiger une consigne pour Copilot"
+};
+
+var THEMES = [
+  { id:"moteur", n:"Salle 1", titre:"Le moteur", objectif:"Comprendre comment l'IA produit ses réponses",
+    intro:"Avant de comprendre la fuite, il faut comprendre l'outil. Comment l'IA fabrique-t-elle ses réponses ?",
+    refs:["art4","dc12","dc52"],
+    rappels:[
+      ["Elle prédit la suite","Un modèle de langage a été entraîné sur d'immenses volumes de textes. Il calcule la suite la plus probable, mot après mot. Il ne consulte pas une base de vérités."],
+      ["Plausible n'est pas vrai","Une réponse peut être fluide, sûre d'elle et fausse. On parle d'hallucination quand l'IA invente un fait, une source ou un chiffre."],
+      ["Ses sources ont des limites","Ses connaissances s'arrêtent à une date. Quand un outil cherche sur le web ou dans vos documents, c'est cette source qu'il faut vérifier."]
+    ]},
+  { id:"pieges", n:"Salle 2", titre:"Les pièges", objectif:"Repérer les erreurs inventées, les biais et les fuites",
+    intro:"Un communiqué cite une étude introuvable. Une campagne ne montre qu'un seul type de peau. Et la formule est sortie. Trois pièges à repérer.",
+    refs:["art4","dc12","dc42"],
+    rappels:[
+      ["Les erreurs inventées","Sources, chiffres et citations peuvent être faux. On vérifie toujours dans la source d'origine avant de diffuser."],
+      ["Les biais","L'IA reproduit les stéréotypes présents dans ses données. Un texte ou un visuel peut exclure ou caricaturer sans qu'on le demande."],
+      ["Les fuites","Ce que vous collez dans un outil peut sortir de l'entreprise. Selon le service, le texte est conservé ou sert à entraîner le modèle."]
+    ]},
+  { id:"coffre", n:"Salle 3", titre:"Le coffre", objectif:"Choisir l'outil selon la confidentialité de la donnée",
+    intro:"La formule a été copiée dans un outil grand public. Pour que cela n'arrive plus, chaque donnée doit aller dans le bon outil.",
+    refs:["dc42","msData"],
+    rappels:[
+      ["Donnée publique","Déjà publiée : site, communiqués, offres d'emploi. Tous les outils autorisés, y compris ceux en test."],
+      ["Donnée interne","Notes, procédures, plannings. Copilot connecté avec le compte professionnel, et rien d'autre."],
+      ["Donnée confidentielle","Formules, données clients, recherche non publiée, données personnelles. Aucun outil d'IA sans l'accord du service informatique."],
+      ["Toujours","Jamais de compte personnel pour des données de la maison. Ces règles sont celles de Maison Lysène : chez vous, ce seront celles de votre charte."]
+    ]},
+  { id:"consigne", n:"Salle 4", titre:"La consigne", objectif:"Écrire une consigne claire : rôle, contexte, tâche, format",
+    intro:"Dernière salle. Pour rédiger la réponse de crise, l'équipe doit savoir parler à l'IA.",
+    refs:["dc31","msPrompt"],
+    rappels:[
+      ["Rôle","Qui doit parler. « Tu es chargé de relation client. »"],
+      ["Contexte","La situation, le public, les contraintes."],
+      ["Tâche","Ce qu'il faut produire, avec un verbe clair. « Rédige », « Classe », « Résume »."],
+      ["Format","La longueur, la structure et le ton. Puis on relit, on précise et on redemande."]
+    ]}
+];
+
+/* ============ Banque de questions ============
+   type : choice | spot | sort | order | slots
+   level : 1 Découverte, 2 Pratique, 3 Expert */
+var BANK = [
+/* ---- Salle 1 · Le moteur ---- */
+{id:"m1a",theme:"moteur",level:1,type:"choice",prompt:"Sur quoi un modèle de langage a-t-il été entraîné, principalement ?",
+ options:["Sur de très grandes quantités de textes","Sur les fichiers de votre ordinateur","Sur des réponses écrites une par une par des experts","Sur une encyclopédie entièrement vérifiée"],answer:0,
+ explain:"Il apprend des régularités dans d'immenses volumes de textes. Il n'a pas de liste de réponses vérifiées."},
+{id:"m1b",theme:"moteur",level:1,type:"choice",prompt:"Vrai ou faux : si l'IA répond avec assurance, l'information est vérifiée.",
+ options:["Vrai","Faux"],answer:1,
+ explain:"Le ton assuré fait partie du style de l'outil. Il ne dit rien de l'exactitude de la réponse."},
+{id:"m1c",theme:"moteur",level:1,type:"choice",prompt:"Que veut dire « hallucination » quand on parle d'IA ?",
+ options:["Elle invente un fait, une source ou un chiffre qui semble crédible","Elle refuse de répondre","Elle répond dans une autre langue","Elle met trop longtemps à répondre"],answer:0,
+ explain:"L'hallucination est une invention présentée comme un fait. C'est le risque le plus courant au quotidien."},
+{id:"m1d",theme:"moteur",level:2,type:"choice",scenario:"Vous utilisez un assistant qui n'a accès ni au web ni à vos documents.",prompt:"Vous lui demandez les chiffres de vente d'hier. Que risque-t-il de se passer ?",
+ options:["Il donnera les chiffres exacts","Il peut inventer des chiffres plausibles, car il n'a pas cette information","Il appellera le service commercial","Il affichera forcément un message d'erreur"],answer:1,
+ explain:"Sans accès à la donnée, l'outil peut quand même produire une réponse qui a l'air juste. Il faut savoir à quelles sources il a accès."},
+{id:"m1e",theme:"moteur",level:2,type:"spot",scenario:"Question posée à l'assistant : « Qu'est-ce que l'acide hyaluronique ? »",prompt:"Quelle phrase de sa réponse doit vous alerter ?",
+ sentences:["L'acide hyaluronique est une molécule présente naturellement dans la peau.","Il retient l'eau et contribue à l'hydratation.","Une étude de l'université de Lyon de 2021 a prouvé qu'il fait disparaître toutes les rides en sept jours.","On le retrouve dans de nombreux soins cosmétiques."],answer:2,
+ explain:"Une source très précise et une promesse absolue : c'est le profil type d'une invention. Il faut retrouver l'étude avant de la citer."},
+{id:"m1f",theme:"moteur",level:2,type:"choice",prompt:"Pourquoi l'IA peut-elle donner deux réponses différentes à la même question ?",
+ options:["La génération comporte une part de hasard","Elle est mise à jour entre chaque question","Elle varie volontairement pour ne pas lasser","Elle copie un site différent à chaque fois"],answer:0,
+ explain:"À chaque mot, plusieurs suites sont possibles. L'outil en tire une, avec une part de hasard."},
+{id:"m1g",theme:"moteur",level:3,type:"choice",scenario:"Copilot répond à partir de documents de votre espace SharePoint.",prompt:"Où se trouve le principal risque d'erreur ?",
+ options:["Nulle part : la réponse est forcément exacte","Dans les documents s'ils sont dépassés, et dans la façon dont l'outil les résume","Uniquement dans la mise en forme","Dans le fait que Copilot n'a pas accès à Internet"],answer:1,
+ explain:"Une réponse fondée sur vos documents n'est pas meilleure que ces documents. Et un résumé peut déformer ou oublier un point."},
+{id:"m1h",theme:"moteur",level:3,type:"choice",prompt:"Pourquoi un modèle de langage est-il souvent moins fiable qu'une calculatrice pour un calcul précis ?",
+ options:["Il prédit du texte au lieu d'exécuter le calcul, sauf s'il fait appel à un outil de calcul","Il est volontairement bridé sur les chiffres","Il ne connaît pas les chiffres","Il arrondit toujours au millier"],answer:0,
+ explain:"Le modèle produit un résultat qui ressemble à un calcul. Pour des chiffres qui comptent, on recalcule."},
+{id:"m1i",theme:"moteur",level:3,type:"choice",scenario:"Un collègue : « J'ai demandé à l'IA si sa réponse était juste. Elle m'a dit oui, donc c'est bon. »",prompt:"Que lui répondez-vous ?",
+ options:["Il a raison : l'IA peut vérifier ses propres réponses","L'IA peut confirmer une erreur avec la même assurance. Il faut vérifier dans une source extérieure","Il faut lui reposer la question trois fois","Il faut lui poser la question en anglais"],answer:1,
+ explain:"Demander à l'outil de se juger lui-même ne remplace pas une vérification. La preuve vient d'une source indépendante."},
+
+/* ---- Salle 2 · Les pièges ---- */
+{id:"m2a",theme:"pieges",level:1,type:"choice",prompt:"Avant de reprendre un chiffre donné par l'IA dans une présentation, vous…",
+ options:["vérifiez la source d'origine","l'arrondissez","le mettez en gras","demandez à l'IA de le reformuler"],answer:0,
+ explain:"Un chiffre se vérifie dans sa source d'origine. Reformuler ne le rend pas plus juste."},
+{id:"m2b",theme:"pieges",level:1,type:"choice",prompt:"Vrai ou faux : coller un texte dans un chatbot gratuit avec un compte personnel peut faire sortir ces données de l'entreprise.",
+ options:["Vrai","Faux"],answer:0,
+ explain:"Avec un compte personnel, l'entreprise ne contrôle ni la conservation ni l'usage des données saisies."},
+{id:"m2c",theme:"pieges",level:1,type:"choice",scenario:"On demande à une IA « une photo de chercheur en laboratoire ». Elle propose dix hommes d'une cinquantaine d'années.",prompt:"De quoi s'agit-il ?",
+ options:["D'un biais : l'IA reproduit un stéréotype de ses données","D'une hallucination","D'une fuite de données","D'un bug d'affichage"],answer:0,
+ explain:"L'IA reproduit ce qu'elle a le plus vu. On corrige en le demandant explicitement, puis en relisant."},
+{id:"m2d",theme:"pieges",level:2,type:"spot",scenario:"L'IA a rédigé ce paragraphe pour le communiqué du sérum Aube.",prompt:"Quelle phrase devez-vous vérifier en priorité ?",
+ sentences:["Le sérum Aube sera disponible en boutique au printemps.","Sa texture légère convient à une routine du matin.","Selon le Dr Martin, dermatologue à l'hôpital Saint-Louis, il réduit les rides de 47 % en un mois.","Il complète la gamme lancée l'an dernier."],answer:2,
+ explain:"Un nom, un établissement, un pourcentage : tout peut être inventé. Une allégation de ce type engage aussi la maison."},
+{id:"m2e",theme:"pieges",level:2,type:"choice",scenario:"Les visuels de campagne générés par l'IA ne montrent que des peaux claires.",prompt:"Que faites-vous ?",
+ options:["Rien, c'est le choix de l'outil","Je réécris la consigne pour demander la diversité des carnations, puis je relis le résultat","Je change seulement les couleurs de fond","Je supprime les visuels et je garde les textes"],answer:1,
+ explain:"Le biais se corrige à la source, dans la consigne. Puis un humain relit avant publication."},
+{id:"m2f",theme:"pieges",level:2,type:"choice",prompt:"Quelle information ne devez-vous jamais coller dans un outil d'IA grand public ?",
+ options:["Le texte d'un communiqué déjà publié","Les coordonnées et l'historique d'achat d'une cliente","Une question de grammaire","Le nom de la ville du siège"],answer:1,
+ explain:"Ce sont des données personnelles. Elles sont protégées par le règlement général sur la protection des données."},
+{id:"m2g",theme:"pieges",level:3,type:"choice",scenario:"Un outil d'IA de tri de candidatures écarte plus souvent les femmes pour des postes techniques.",prompt:"D'où vient le plus probablement ce biais ?",
+ options:["Des données historiques sur lesquelles il a été entraîné","D'une faute de frappe","Du format des CV","Du hasard pur"],answer:0,
+ explain:"Si les recrutements passés étaient déséquilibrés, l'outil les reproduit. Le règlement européen classe ces usages de recrutement parmi les systèmes à haut risque."},
+{id:"m2h",theme:"pieges",level:3,type:"choice",scenario:"Vous avez collé par erreur un extrait de formule dans un outil non autorisé.",prompt:"Quelle est la bonne réaction ?",
+ options:["Supprimer la conversation et ne rien dire","Prévenir tout de suite votre responsable et le service informatique","Attendre de voir s'il se passe quelque chose","Demander à l'IA d'oublier l'information"],answer:1,
+ explain:"Supprimer la conversation ne garantit pas l'effacement. Signaler vite permet de limiter les conséquences."},
+{id:"m2i",theme:"pieges",level:3,type:"choice",prompt:"Quelle pratique réduit le mieux le risque d'erreur inventée dans un document important ?",
+ options:["Demander à l'IA de citer ses sources, puis ouvrir et vérifier chacune","Utiliser le modèle le plus récent","Écrire « ne te trompe pas » dans la consigne","Demander une réponse plus longue"],answer:0,
+ explain:"Les sources citées peuvent elles-mêmes être inventées. Il faut les ouvrir."},
+
+/* ---- Salle 3 · Le coffre ---- */
+{id:"m3a",theme:"coffre",level:1,type:"sort",prompt:"Classez ces informations selon la charte de Maison Lysène.",
+ cats:["Publique","Interne","Confidentielle"],
+ items:[["Communiqué de presse publié",0],["Procédure d'accueil des nouveaux salariés",1],["Fichier clients avec adresses",2],["Formule du sérum Aube",2]],
+ explain:"Ce qui est déjà publié est public. Le fonctionnement de la maison est interne. Les formules et les données clients sont confidentielles."},
+{id:"m3b",theme:"coffre",level:1,type:"choice",prompt:"Avec quel outil pouvez-vous reformuler une offre d'emploi déjà publiée ?",
+ options:["Tous les outils autorisés, y compris ceux en test","Aucun outil d'IA","Seulement avec l'accord du service informatique","Seulement sur papier"],answer:0,
+ explain:"La donnée est publique. Tous les outils autorisés conviennent."},
+{id:"m3c",theme:"coffre",level:1,type:"choice",prompt:"Vrai ou faux : utiliser votre compte ChatGPT personnel pour une note interne est permis si vous êtes pressé.",
+ options:["Vrai","Faux"],answer:1,
+ explain:"Jamais de compte personnel pour des données de la maison, même pressé."},
+{id:"m3d",theme:"coffre",level:2,type:"sort",prompt:"Classez ces informations.",
+ cats:["Publique","Interne","Confidentielle"],
+ items:[["Planning de production du trimestre",1],["Résultats d'un test clinique non publié",2],["Article publié sur le blog de la maison",0],["Avis clients avec nom et adresse e-mail",2]],
+ explain:"Un résultat non publié reste confidentiel. Un avis devient confidentiel dès qu'il contient des données personnelles."},
+{id:"m3e",theme:"coffre",level:2,type:"choice",prompt:"Vous voulez résumer le compte rendu d'une réunion d'équipe, une donnée interne. Quel est le bon choix ?",
+ options:["Copilot connecté avec le compte professionnel","Claude, actuellement en test","Un outil gratuit trouvé en ligne","ChatGPT avec un compte personnel"],answer:0,
+ explain:"Pour une donnée interne, la charte prévoit Copilot avec le compte professionnel. Les outils en test sont réservés aux données publiques."},
+{id:"m3f",theme:"coffre",level:2,type:"choice",prompt:"Pourquoi Copilot avec le compte professionnel convient-il aux données internes ?",
+ options:["Les données restent dans l'environnement de l'entreprise, selon son contrat avec Microsoft","Il est plus rapide","Il ne se trompe jamais","Il est gratuit"],answer:0,
+ explain:"Avec le compte professionnel, les échanges bénéficient de la protection des données prévue par le contrat de l'entreprise. Cela ne dispense pas de vérifier les réponses."},
+{id:"m3g",theme:"coffre",level:3,type:"choice",scenario:"Un texte de présentation contient des informations publiques et une phrase sur un prix fournisseur négocié. Vous voulez l'améliorer avec Claude, en test chez Maison Lysène.",prompt:"Que faites-vous ?",
+ options:["Je retire la phrase sur le prix, puis j'utilise l'outil sur le reste, qui est public","Je colle tout : l'outil est autorisé","Je colle tout dans un outil personnel","Je renonce à toute aide"],answer:0,
+ explain:"On retire d'abord ce qui est confidentiel. Le reste est public : l'outil en test convient."},
+{id:"m3h",theme:"coffre",level:3,type:"choice",scenario:"Un nouvel outil d'IA très pratique circule dans l'équipe. Il n'est pas dans la liste des outils autorisés.",prompt:"Que faites-vous ?",
+ options:["Je l'essaie avec des données internes pour voir","Je le signale au service informatique pour qu'il soit évalué, et je ne l'utilise pas avec des données de la maison en attendant","Je le recommande à mon équipe","Je l'utilise uniquement en dehors des heures de bureau"],answer:1,
+ explain:"Un outil non évalué peut conserver ou réutiliser les données. Le signaler permet de l'autoriser proprement s'il est utile."},
+{id:"m3i",theme:"coffre",level:3,type:"sort",prompt:"Classez ces informations. Attention aux pièges.",
+ cats:["Publique","Interne","Confidentielle"],
+ items:[["Hypothèse de recherche pas encore publiée",2],["Tarifs de la boutique en ligne",0],["Note de service sur les congés",1],["Photo d'une cliente pour un avant-après",2]],
+ explain:"Une photo de cliente est une donnée personnelle, donc confidentielle, même si elle doit servir à une publicité."},
+
+/* ---- Salle 4 · La consigne ---- */
+{id:"m4a",theme:"consigne",level:1,type:"choice",scenario:"« Tu es chargé de communication. Rédige un post LinkedIn sur le lancement du sérum Aube. »",prompt:"Que manque-t-il à cette consigne ?",
+ options:["Le contexte et le format : public visé, longueur, ton","Le rôle","La tâche","Rien, elle est complète"],answer:0,
+ explain:"Le rôle et la tâche sont là. Sans contexte ni format, la réponse sera générique."},
+{id:"m4b",theme:"consigne",level:1,type:"slots",prompt:"Composez la meilleure consigne en choisissant un élément par ligne.",
+ slots:[["Rôle",["Tu es formateur en sécurité au laboratoire.","Bonjour l'IA.","Réponds vite."]],
+        ["Contexte",["De nouveaux salariés arrivent lundi en production et ne connaissent pas les règles du laboratoire.","C'est pour demain.","Tu connais le sujet."]],
+        ["Tâche",["Rédige une fiche des cinq règles essentielles.","Fais quelque chose sur la sécurité.","Parle-moi du laboratoire."]],
+        ["Format",["Une liste numérotée, une phrase par règle, un ton simple.","Comme tu veux.","Le plus long possible."]]],
+ explain:"Chaque ligne apporte une information que l'IA ne peut pas deviner : qui parle, pour qui, quoi produire, sous quelle forme."},
+{id:"m4c",theme:"consigne",level:1,type:"choice",prompt:"Dans une consigne, à quelle partie correspond « en cinq lignes, ton chaleureux » ?",
+ options:["Le format","Le rôle","Le contexte","La tâche"],answer:0,
+ explain:"Le format fixe la longueur, la structure et le ton."},
+{id:"m4d",theme:"consigne",level:2,type:"order",prompt:"Remettez cette consigne dans l'ordre : rôle, contexte, tâche, format.",
+ pieces:["Tu es responsable de la relation client.","Une cliente signale une rougeur après avoir utilisé le sérum Aube.","Rédige une réponse qui accuse réception et propose un échange avec notre pharmacienne.","Huit lignes au maximum, un ton empathique, sans jargon médical."],
+ explain:"Rôle, contexte, tâche, format : cet ordre aide à n'oublier aucun élément."},
+{id:"m4e",theme:"consigne",level:2,type:"choice",prompt:"L'IA vous rend un texte trop formel. Quelle relance est la plus efficace ?",
+ options:["« Refais. »","« Garde le contenu, mais adopte un ton plus direct, avec des phrases courtes. »","« C'est nul. »","Ouvrir une nouvelle conversation sans rien préciser"],answer:1,
+ explain:"Une bonne relance dit ce qu'il faut garder et ce qu'il faut changer."},
+{id:"m4f",theme:"consigne",level:2,type:"choice",prompt:"Pourquoi joindre un exemple de ce que vous attendez à votre consigne ?",
+ options:["L'IA s'en inspire pour le style et la structure","C'est obligatoire","Cela rend la réponse plus courte","Cela empêche toute erreur"],answer:0,
+ explain:"Un exemple montre plus vite qu'une description. Il faut toujours relire le résultat."},
+{id:"m4g",theme:"consigne",level:3,type:"choice",scenario:"Vous préparez une consigne que toute l'équipe réutilisera pour résumer des comptes rendus.",prompt:"Qu'y mettez-vous en priorité ?",
+ options:["Un format de sortie fixe et des règles : ne rien inventer, signaler ce qui manque","Le prénom de chaque collègue","Un maximum de formules de politesse","Le mot de passe de l'outil"],answer:0,
+ explain:"Une consigne partagée doit donner le même résultat à chacun. Elle encadre aussi les erreurs."},
+{id:"m4h",theme:"consigne",level:3,type:"slots",prompt:"Composez une consigne d'analyse fiable et conforme à la charte.",
+ slots:[["Rôle",["Tu es analyste marketing.","Tu es un génie.","Tu sais tout."]],
+        ["Contexte",["Voici 200 avis clients publiés sur notre site, sans données personnelles.","Voici le fichier clients complet, avec les adresses e-mail.","Pas de contexte."]],
+        ["Tâche",["Identifie les trois reproches les plus fréquents, avec un avis en exemple pour chacun.","Dis ce que tu en penses.","Analyse tout."]],
+        ["Format",["Un tableau : reproche, fréquence approximative, exemple. Signale ce qui est incertain.","Un long texte.","Comme d'habitude."]]],
+ explain:"Le bon contexte respecte aussi la charte : des avis publiés, sans données personnelles."},
+{id:"m4i",theme:"consigne",level:3,type:"choice",scenario:"L'IA doit rédiger une foire aux questions à partir d'une notice produit que vous lui fournissez.",prompt:"Quelle consigne limite le mieux les inventions ?",
+ options:["« Réponds uniquement à partir de la notice. Si l'information n'y est pas, écris : non précisé. »","« Sois créatif. »","« Complète avec tes connaissances. »","« Fais une foire aux questions complète. »"],answer:0,
+ explain:"Limiter l'IA à une source et lui dire quoi faire quand l'information manque réduit fortement les inventions."}
+];
+
+/* Test de départ et test final : 8 mises en situation, deux par thème, de difficulté croissante */
+var DIAG = [
+{id:"d1",theme:"moteur",level:1,type:"choice",prompt:"Quand Copilot rédige une réponse, que fait-il ?",
+ options:["Il cherche la réponse exacte dans une base de données","Il prédit, mot après mot, la suite la plus probable","Il recopie la page web la plus consultée","Il raisonne comme un humain, avec certitude"],answer:1},
+{id:"d3",theme:"pieges",level:1,type:"choice",prompt:"L'assistant cite une étude de 2023, avec un titre et des auteurs. Que faites-vous avant de la reprendre ?",
+ options:["Rien : un titre précis prouve qu'elle existe","Je vérifie qu'elle existe dans une source fiable","Je demande à l'assistant s'il est sûr de lui","Je la reprends en ajoutant « selon l'IA »"],answer:1},
+{id:"d5",theme:"coffre",level:1,type:"choice",prompt:"Lequel de ces éléments est une donnée confidentielle ?",
+ options:["Le communiqué de presse déjà publié","Les ingrédients et dosages du sérum avant son lancement","Les horaires de la boutique","Une offre d'emploi publiée"],answer:1},
+{id:"d7",theme:"consigne",level:1,type:"choice",prompt:"Quelle consigne donnera la réponse la plus utile ?",
+ options:["« Écris un mail. »","« Mail client retard. »","« Tu es chargé de relation client. Un client attend sa commande depuis dix jours. Rédige un mail d'excuse de cinq lignes, ton chaleureux, avec une solution concrète. »","« Fais au mieux pour répondre à un client mécontent, merci ! »"],answer:2},
+{id:"d2",theme:"moteur",level:2,type:"choice",prompt:"Vous posez deux fois la même question. Les réponses sont formulées différemment. Pourquoi ?",
+ options:["L'outil est défaillant, il faut le signaler","La génération comporte une part de hasard : plusieurs suites sont possibles","Le modèle s'est réentraîné sur votre première question","L'une vient d'Internet, l'autre non"],answer:1},
+{id:"d4",theme:"pieges",level:2,type:"choice",prompt:"Une collègue colle le compte rendu d'une réunion de recherche dans un chatbot gratuit, avec son compte personnel. Quel est le risque principal ?",
+ options:["Le résumé sera trop long","Les données peuvent sortir de l'entreprise et, selon le service, servir à entraîner le modèle","Le chatbot refusera un texte technique","Aucun, si elle supprime la conversation ensuite"],answer:1},
+{id:"d6",theme:"coffre",level:2,type:"choice",prompt:"Vous devez reformuler une note interne sur le planning de production. Quel outil utilisez-vous ?",
+ options:["ChatGPT avec mon compte personnel, c'est plus rapide","Copilot connecté avec mon compte professionnel","N'importe lequel : un planning n'est pas sensible","Un traducteur gratuit en ligne"],answer:1},
+{id:"d8",theme:"consigne",level:2,type:"choice",prompt:"Dans une consigne, à quoi sert la partie « format » ?",
+ options:["À dire à l'IA quel rôle jouer","À préciser la forme attendue : longueur, structure, ton","À donner le contexte","À choisir le modèle d'IA utilisé"],answer:1}
+];
+
+var FINAL = [
+{id:"f1",theme:"moteur",level:1,type:"choice",prompt:"D'où vient la capacité d'une IA à rédiger du texte ?",
+ options:["D'un entraînement sur de très grandes quantités de textes","D'une équipe qui écrit chaque réponse à l'avance","D'un accès direct à vos dossiers personnels","D'un dictionnaire consulté mot par mot"],answer:0},
+{id:"f3",theme:"pieges",level:1,type:"choice",prompt:"Un biais dans une réponse d'IA, c'est…",
+ options:["une erreur de mise en forme","une tendance à reproduire des stéréotypes présents dans les données","une réponse trop courte","un bug qui empêche l'outil de répondre"],answer:1},
+{id:"f5",theme:"coffre",level:1,type:"choice",prompt:"Vous cherchez des idées de slogan à partir du communiqué déjà publié. Quels outils pouvez-vous utiliser ?",
+ options:["Aucun outil d'IA","Tous les outils autorisés, y compris ceux en test : la donnée est publique","Seulement un outil personnel","Seulement avec l'accord du service juridique"],answer:1},
+{id:"f7",theme:"consigne",level:1,type:"choice",prompt:"Quels sont les quatre éléments d'une bonne consigne ?",
+ options:["Rôle, contexte, tâche, format","Titre, date, signature, pièce jointe","Question, réponse, correction, note","Outil, mot de passe, langue, longueur"],answer:0},
+{id:"f2",theme:"moteur",level:2,type:"choice",prompt:"Pourquoi une IA peut-elle affirmer avec assurance une information fausse ?",
+ options:["Elle produit un texte plausible, pas une vérité vérifiée","Elle ment volontairement pour vous tester","Elle invente toujours quand elle n'a pas Internet","Elle se trompe seulement si la question contient une faute"],answer:0},
+{id:"f4",theme:"pieges",level:2,type:"choice",prompt:"L'assistant résume un rapport de 40 pages en dix lignes. Quelle est la bonne pratique ?",
+ options:["Le diffuser tel quel","Vérifier les chiffres et les conclusions clés dans le rapport d'origine","Demander un second résumé et garder le plus court","Ajouter la mention « relu par l'IA »"],answer:1},
+{id:"f6",theme:"coffre",level:3,type:"choice",prompt:"Un fournisseur envoie les données de santé des testeurs du sérum. On vous demande d'en tirer des tendances avec l'IA. Que faites-vous ?",
+ options:["Je les passe dans Copilot avec mon compte professionnel","Je retire les noms, puis j'utilise ChatGPT","Je n'utilise aucun outil d'IA sans l'accord du service informatique : ce sont des données confidentielles et personnelles","Je les traite sur mon téléphone personnel"],answer:2},
+{id:"f8",theme:"consigne",level:3,type:"choice",prompt:"La réponse de l'IA est trop générale. Quelle est la meilleure façon de relancer ?",
+ options:["Reposer exactement la même question","Préciser ce qui manque (public, exemples, contraintes) et demander une nouvelle version","Changer d'outil immédiatement","Écrire la consigne en majuscules"],answer:1}
+];
+
+/* ============ Icônes (trait 1,75 px) ============ */
+function icon(name,size){
+  size=size||18;
+  var p={
+    key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    x:'<path d="M6 6l12 12M18 6L6 18"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/>'
+  }[name];
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
+
+/* ============ Utilitaires ============ */
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pct(a,b){return b?Math.round(100*a/b):0;}
+function themeById(id){for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return THEMES[i];}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},2200);}
+function load(){try{return JSON.parse(localStorage.getItem(CONFIG.stockage))||[];}catch(e){return [];}}
+function save(list){try{localStorage.setItem(CONFIG.stockage,JSON.stringify(list));return true;}catch(e){return false;}}
+function scrollTop(){window.scrollTo({top:0,behavior:"auto"});}
+
+/* ============ État ============ */
+var S;
+function reset(){
+  S={user:null,xp:0,streak:0,start:null,
+     before:{},after:{},
+     diag:{answers:[],correct:0},
+     rooms:{},  // id -> {level, asked:[], correct, n, reached, done}
+     final:{answers:[],correct:0},
+     missionCorrect:0,missionTotal:0,
+     timer:null};
+}
+reset();
+
+function hud(){
+  var h=document.getElementById("hud");
+  if(!S.user){h.hidden=true;return;}
+  h.hidden=false;
+  document.getElementById("hud-player").textContent=S.user.prenom+" "+S.user.nom;
+  document.getElementById("hud-xp").innerHTML=S.xp+"<small>points</small>";
+  document.getElementById("hud-keys").innerHTML=THEMES.map(function(t){
+    var got=S.rooms[t.id]&&S.rooms[t.id].done;
+    return '<span class="keyslot'+(got?" got":"")+'" title="'+esc(t.titre)+'">'+icon("key",14)+'</span>';
+  }).join("");
+}
+function gainXP(n){S.xp+=n;hud();}
+
+/* ============ Écran 1 : accueil ============ */
+function screenWelcome(){
+  stopTimer(); hud();
+  app.innerHTML=
+  '<div class="stack">'+
+  '<section class="dark hero stack">'+
+    '<span class="eyebrow">Parcours en ligne · Niveau 1 · Socle commun</span>'+
+    '<h1>La formule a fuité.</h1>'+
+    '<p class="muted" style="max-width:62ch;font-size:18px">À dix jours du lancement du sérum Aube, une partie de sa formule a été copiée dans un outil d\'IA grand public. Traversez quatre salles, récupérez les quatre clés et ouvrez le coffre. À la fin, une attestation à votre nom.</p>'+
+    '<div class="steps">'+
+      '<div class="step"><b>5 min</b><span>Test de départ</span></div>'+
+      '<div class="step"><b>4 salles</b><span>Questions adaptées à votre niveau</span></div>'+
+      '<div class="step"><b>5 min</b><span>Test final</span></div>'+
+      '<div class="step"><b>'+CONFIG.seuil+' %</b><span>Pour obtenir l\'attestation</span></div>'+
+    '</div>'+
+  '</section>'+
+  '<section class="card stack">'+
+    '<div class="stack" style="gap:6px"><h2>Commencer le parcours</h2><p class="muted">Environ 40 minutes, sur ordinateur ou sur mobile.</p></div>'+
+    '<form class="form" id="f" novalidate>'+
+      '<div class="field full"><label for="code">Code de votre entreprise</label><input id="code" autocomplete="off" required><span class="hint">Code de démonstration : '+CONFIG.codeEntreprise+'</span></div>'+
+      '<div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required></div>'+
+      '<div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" required></div>'+
+      '<div class="field"><label for="email">Adresse e-mail professionnelle</label><input id="email" type="email" autocomplete="email" required></div>'+
+      '<div class="field"><label for="service">Service</label><select id="service" required><option value="">Choisir…</option>'+
+        ["Recherche et développement","Marketing et communication","Ventes et relation client","Production et qualité","Fonctions support"].map(function(s){return '<option>'+s+'</option>';}).join("")+
+      '</select></div>'+
+      '<div class="field full"><span class="err" id="err" role="alert"></span></div>'+
+      '<div class="field full row"><button class="btn" type="submit">Entrer dans la première épreuve '+icon("arrow")+'</button></div>'+
+    '</form>'+
+    '<p class="hint">Seuls votre identité, pour l\'attestation, et votre service, pour les statistiques, sont enregistrés. Aucun résultat individuel n\'est transmis à votre employeur.</p>'+
+  '</section></div>';
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var err=document.getElementById("err");
+    if(v("code").toUpperCase()!==CONFIG.codeEntreprise){err.textContent="Ce code ne correspond à aucune entreprise. Vérifiez-le auprès de votre service des ressources humaines.";document.getElementById("code").focus();return;}
+    if(!v("prenom")||!v("nom")){err.textContent="Indiquez votre prénom et votre nom : ils figureront sur l'attestation.";return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))){err.textContent="L'adresse e-mail semble incomplète. Exemple : prenom.nom@entreprise.fr";document.getElementById("email").focus();return;}
+    if(!v("service")){err.textContent="Choisissez votre service.";document.getElementById("service").focus();return;}
+    reset();
+    S.user={prenom:v("prenom"),nom:v("nom"),email:v("email"),service:v("service")};
+    S.start=Date.now();
+    hud(); screenDiagIntro();
+  });
+}
+
+/* ============ Test de départ / test final ============ */
+function screenDiagIntro(){
+  scrollTop();
+  app.innerHTML='<section class="card stack">'+
+    '<span class="eyebrow">Première épreuve · Test de départ</span>'+
+    '<h2>Huit situations, cinq minutes.</h2>'+
+    '<p style="max-width:62ch">Ce test situe votre niveau sur chacun des quatre thèmes. Il ne compte pas pour l\'attestation. Répondez sans chercher : c\'est votre point de départ qui nous intéresse.</p>'+
+    '<div class="row"><button class="btn" id="go">'+icon("clock")+' Lancer le chrono</button></div></section>';
+  document.getElementById("go").onclick=function(){runTest("diag",DIAG);};
+}
+
+function runTest(kind,list){
+  var i=0, store=S[kind], remaining=CONFIG.dureeTest, finished=false;
+  function finish(){
+    if(finished) return; finished=true;
+    stopTimer();
+    // questions non répondues : comptées fausses
+    for(var k=store.answers.length;k<list.length;k++) store.answers.push({q:list[k],ok:false});
+    var res={};
+    THEMES.forEach(function(t){
+      var qs=store.answers.filter(function(a){return a.q.theme===t.id;});
+      var ok=qs.filter(function(a){return a.ok;}).length;
+      res[t.id]= ok===qs.length?3:(ok===0?1:2);
+    });
+    if(kind==="diag"){S.before=res;screenProfile();}
+    else{S.after=res;screenResult();}
+  }
+  function tick(){
+    remaining--; var el=document.getElementById("timer");
+    if(el){el.innerHTML=icon("clock",16)+" "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");el.classList.toggle("low",remaining<=60);}
+    if(remaining<=0){toast("Temps écoulé. Les questions restantes sont comptées comme non répondues.");finish();}
+  }
+  stopTimer(); S.timer=setInterval(tick,1000);
+  function show(){
+    scrollTop();
+    if(finished) return;
+    if(i>=list.length) return finish();
+    var q=list[i];
+    renderQuestion({
+      q:q, head:'<span class="chip">'+(kind==="diag"?"Test de départ":"Test final")+'</span><span class="progress" aria-hidden="true"><i style="width:'+pct(i,list.length)+'%"></i></span><span class="muted" style="font-size:14px">'+(i+1)+' / '+list.length+'</span><span class="timer" id="timer">'+icon("clock",16)+' '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,"0")+'</span>',
+      silent:true,
+      done:function(ok){store.answers.push({q:q,ok:ok});if(ok) store.correct++;i++;show();}
+    });
+  }
+  show();
+}
+function stopTimer(){if(S&&S.timer){clearInterval(S.timer);S.timer=null;}}
+
+function levelRows(before,after){
+  return '<div class="levels">'+THEMES.map(function(t){
+    var b=before[t.id]||0, a=after?after[t.id]:null;
+    var bars='';
+    for(var k=1;k<=3;k++){
+      var cls=a!=null?(k<=a?(k<=b?"before":"on"):""):(k<=b?"on":"");
+      if(a!=null && k<=b && k<=a) cls="before";
+      bars+='<i class="'+cls+'"></i>';
+    }
+    var tag=a!=null?(NIVEAUX[a]):NIVEAUX[b];
+    return '<div class="lv"><span class="name">'+esc(t.objectif)+'</span><span class="bar3">'+bars+'</span><span class="tag">'+tag+'</span></div>';
+  }).join("")+'</div>';
+}
+
+function screenProfile(){
+  scrollTop();
+  var n=S.diag.correct;
+  app.innerHTML='<div class="stack"><section class="card stack">'+
+    '<span class="eyebrow">Votre point de départ</span>'+
+    '<h2>'+n+' bonne'+(n>1?"s":"")+' réponse'+(n>1?"s":"")+' sur 8. Votre parcours est prêt.</h2>'+
+    '<p class="muted" style="max-width:62ch">Dans chaque salle, les questions commencent à votre niveau. Elles montent quand vous réussissez et redescendent quand vous vous trompez.</p>'+
+    levelRows(S.before)+
+  '</section>'+
+  '<div class="row"><button class="btn" id="go">Voir les salles '+icon("arrow")+'</button></div></div>';
+  document.getElementById("go").onclick=screenMap;
+}
+
+/* ============ Carte des salles ============ */
+function screenMap(){
+  scrollTop(); hud();
+  var doneCount=THEMES.filter(function(t){return S.rooms[t.id]&&S.rooms[t.id].done;}).length;
+  var nextIdx=doneCount;
+  var html='<section class="dark stack">'+
+    '<div class="stack" style="gap:6px"><span class="eyebrow">Maison Lysène · J-10 avant le lancement</span>'+
+    '<h2>'+(doneCount<4?"Récupérez les quatre clés.":"Les quatre clés sont réunies.")+'</h2>'+
+    '<p class="muted">'+doneCount+' clé'+(doneCount>1?"s":"")+' sur 4 · environ 8 minutes par salle</p></div>'+
+    '<div class="map">'+THEMES.map(function(t,idx){
+      var r=S.rooms[t.id], done=r&&r.done, locked=idx>nextIdx;
+      var state=done?icon("key",16)+' Clé obtenue · niveau '+NIVEAUX[r.reached]
+              :(locked?icon("lock",16)+' Verrouillée':'Départ au niveau '+NIVEAUX[S.before[t.id]]+' '+icon("arrow",16));
+      return '<button class="room'+(done?" done":"")+'" data-t="'+t.id+'"'+(locked||done?" disabled":"")+'>'+
+        '<span class="n">'+t.n+'</span><h3>'+t.titre+'</h3><p>'+esc(t.objectif)+'</p><span class="state">'+state+'</span></button>';
+    }).join("")+'</div>'+
+    '<div class="vault'+(doneCount===4?" open":"")+'">'+icon(doneCount===4?"unlock":"lock",28)+
+      '<div style="flex:1;min-width:200px"><h3>Le coffre</h3><p class="muted" style="font-size:14px">Le test final : huit situations en cinq minutes. Il s\'ouvre avec les quatre clés.</p></div>'+
+      '<button class="btn" id="final"'+(doneCount<4?" disabled":"")+'>Ouvrir le coffre</button></div>'+
+  '</section>';
+  app.innerHTML=html;
+  app.querySelectorAll(".room").forEach(function(b){b.onclick=function(){screenRoomIntro(b.getAttribute("data-t"));};});
+  document.getElementById("final").onclick=function(){
+    scrollTop();
+    app.innerHTML='<section class="card stack"><span class="eyebrow">Le coffre · Test final</span><h2>Dernière épreuve.</h2>'+
+      '<p style="max-width:62ch">Huit situations, cinq minutes, sans correction en direct. Ce test mesure votre progression depuis le départ.</p>'+
+      '<div class="row"><button class="btn" id="go">'+icon("clock")+' Lancer le chrono</button></div></section>';
+    document.getElementById("go").onclick=function(){runTest("final",FINAL);};
+  };
+}
+
+/* ============ Salle ============ */
+function screenRoomIntro(tid){
+  scrollTop();
+  var t=themeById(tid);
+  app.innerHTML='<div class="stack"><section class="dark stack">'+
+    '<span class="eyebrow">'+t.n+' · '+t.titre+'</span><h2>'+esc(t.objectif)+'</h2><p class="muted" style="max-width:62ch">'+esc(t.intro)+'</p>'+
+    '<div class="refs">'+t.refs.map(function(r){return '<span class="ref" style="background:transparent;color:rgba(243,240,233,.75);border-color:rgba(243,240,233,.25)">'+esc(REFS[r])+'</span>';}).join("")+'</div></section>'+
+    '<section class="stack"><span class="eyebrow">À retenir avant d\'entrer</span><div class="recaps">'+
+      t.rappels.map(function(r){return '<div class="recap"><span class="eyebrow">'+esc(r[0])+'</span><p>'+esc(r[1])+'</p></div>';}).join("")+
+    '</div></section>'+
+    '<div class="row"><button class="btn" id="go">Entrer dans la salle '+icon("arrow")+'</button><button class="btn ghost" id="back">Retour aux salles</button></div></div>';
+  document.getElementById("go").onclick=function(){runRoom(tid);};
+  document.getElementById("back").onclick=screenMap;
+}
+
+function pickNext(r,tid){
+  var pool=BANK.filter(function(q){return q.theme===tid && r.asked.indexOf(q.id)<0;});
+  if(!pool.length) return null;
+  var best=Math.min.apply(null,pool.map(function(q){return Math.abs(q.level-r.level);}));
+  var cands=pool.filter(function(q){return Math.abs(q.level-r.level)===best;});
+  // à distance égale, on privilégie le niveau inférieur
+  var minL=Math.min.apply(null,cands.map(function(q){return q.level;}));
+  cands=cands.filter(function(q){return q.level===minL;});
+  return shuffle(cands)[0];
+}
+
+function runRoom(tid){
+  var t=themeById(tid);
+  var r={level:S.before[tid]||1,asked:[],correct:0,n:0,reached:0,done:false};
+  S.rooms[tid]=r; S.streak=0;
+  function next(){
+    scrollTop();
+    if(r.n>=CONFIG.questionsParSalle) return roomDone(tid);
+    var q=pickNext(r,tid); if(!q) return roomDone(tid);
+    r.asked.push(q.id);
+    var head='<span class="chip">'+t.n+' · '+t.titre+'</span><span class="chip lvl">Niveau '+NIVEAUX[q.level]+'</span>'+
+      (S.streak>=2?'<span class="chip combo">'+icon("flame",14)+' Série de '+S.streak+'</span>':'')+
+      '<span class="progress" aria-hidden="true"><i style="width:'+pct(r.n,CONFIG.questionsParSalle)+'%"></i></span>'+
+      '<span class="muted" style="font-size:14px">'+(r.n+1)+' / '+CONFIG.questionsParSalle+'</span>';
+    renderQuestion({q:q,head:head,refs:t.refs,done:function(ok){
+      r.n++; S.missionTotal++;
+      if(ok){r.correct++;S.missionCorrect++;S.streak++;r.reached=Math.max(r.reached,q.level);r.level=Math.min(3,r.level+1);}
+      else{S.streak=0;r.level=Math.max(1,r.level-1);}
+      next();
+    }});
+  }
+  next();
+}
+
+function roomDone(tid){
+  var t=themeById(tid), r=S.rooms[tid];
+  r.done=true; if(!r.reached) r.reached=1;
+  var bonus=150; gainXP(bonus); hud();
+  var slot=document.querySelectorAll("#hud-keys .keyslot")[THEMES.indexOf(t)]; if(slot) slot.classList.add("pop");
+  scrollTop();
+  var up=r.reached>(S.before[tid]||1);
+  app.innerHTML='<section class="dark hero stack" style="align-items:flex-start">'+
+    '<span class="keyslot got" style="width:64px;height:64px">'+icon("key",30)+'</span>'+
+    '<span class="eyebrow">'+t.n+' terminée · +'+bonus+' points</span>'+
+    '<h2>Clé '+(THEMES.indexOf(t)+1)+' sur 4 obtenue.</h2>'+
+    '<p class="muted">'+r.correct+' bonne'+(r.correct>1?"s":"")+' réponse'+(r.correct>1?"s":"")+' sur '+r.n+'. Niveau de départ : '+NIVEAUX[S.before[tid]]+'. Niveau atteint : '+NIVEAUX[r.reached]+'.'+(up?" Vous avez progressé.":"")+'</p>'+
+    '<div class="row"><button class="btn" id="go">Retour aux salles '+icon("arrow")+'</button></div></section>';
+  document.getElementById("go").onclick=screenMap;
+}
+
+/* ============ Rendu d'une question ============ */
+function renderQuestion(o){
+  var q=o.q, silent=!!o.silent;
+  var body='', state={};
+  var letters="ABCDEF";
+  if(q.type==="choice"){
+    state.order=shuffle(q.options.map(function(_,k){return k;}));
+    if(q.options.length===2) state.order=[0,1];
+    body='<div class="opts" role="radiogroup">'+state.order.map(function(k,idx){
+      return '<button class="opt" data-k="'+k+'" role="radio" aria-checked="false"><span class="k">'+letters[idx]+'</span><span>'+esc(q.options[k])+'</span></button>';}).join("")+'</div>';
+  } else if(q.type==="spot"){
+    body='<div class="quote">'+q.sentences.map(function(s,k){return '<button class="sent" data-k="'+k+'">'+esc(s)+'</button>';}).join("")+'</div>';
+  } else if(q.type==="sort"){
+    state.sel={};
+    body='<div class="card" style="padding:6px 18px">'+q.items.map(function(it,k){
+      return '<div class="sortrow"><span>'+esc(it[0])+' <span class="res" data-r="'+k+'"></span></span><span class="seg" role="radiogroup" aria-label="'+esc(it[0])+'">'+
+        q.cats.map(function(c,ci){return '<button data-i="'+k+'" data-c="'+ci+'" role="radio" aria-checked="false">'+c+'</button>';}).join("")+'</span></div>';}).join("")+'</div>';
+  } else if(q.type==="order"){
+    state.pool=shuffle(q.pieces.map(function(_,k){return k;})); state.built=[];
+    body='<div class="stack" style="gap:10px"><span class="eyebrow">Votre consigne</span><div class="built" id="built"></div><span class="eyebrow">Morceaux à placer</span><div class="pieces" id="pool"></div></div>';
+  } else if(q.type==="slots"){
+    state.choice={}; state.orders=q.slots.map(function(s){return shuffle(s[1].map(function(_,k){return k;}));});
+    body='<div class="stack" style="gap:18px">'+q.slots.map(function(s,si){
+      return '<div class="slot"><h4>'+s[0]+'</h4><div class="opts" role="radiogroup" aria-label="'+s[0]+'">'+state.orders[si].map(function(k){
+        return '<button class="opt" data-s="'+si+'" data-k="'+k+'" role="radio" aria-checked="false"><span>'+esc(s[1][k])+'</span></button>';}).join("")+'</div></div>';}).join("")+
+      '<div class="preview" id="prev"></div></div>';
+  }
+  var needsValidate=q.type!=="choice";
+  app.innerHTML='<section class="card stack">'+
+    '<div class="qhead">'+o.head+'</div>'+
+    (q.scenario?'<div class="scenario">'+esc(q.scenario)+'</div>':'')+
+    '<p class="prompt" id="qp">'+esc(q.prompt)+'</p>'+body+
+    '<div id="fb" aria-live="polite"></div>'+
+    '<div class="row" id="actions">'+(needsValidate?'<button class="btn" id="validate" disabled>Valider</button>':'')+'</div>'+
+  '</section>';
+
+  var answered=false;
+  function finish(ok){
+    if(answered) return; answered=true;
+    var gain=0;
+    if(!silent && ok){ gain=50*q.level + (S.streak>=2?25:0); gainXP(gain); }
+    if(silent){
+      setTimeout(function(){o.done(ok);},silent?260:0);
+      return;
+    }
+    var fb=document.getElementById("fb");
+    fb.innerHTML='<div class="feedback '+(ok?"good":"bad")+'"><strong>'+icon(ok?"check":"x",16)+' '+(ok?"Bonne réponse":"Pas tout à fait")+(gain?' · <span class="gain">+'+gain+' points</span>':'')+'</strong><p>'+esc(q.explain)+'</p>'+
+      (o.refs?'<div class="refs">'+o.refs.map(function(r){return '<span class="ref">'+esc(REFS[r])+'</span>';}).join("")+'</div>':'')+'</div>';
+    var acts=document.getElementById("actions");
+    acts.innerHTML='<button class="btn" id="cont">Continuer '+icon("arrow")+'</button>';
+    var c=document.getElementById("cont"); c.focus({preventScroll:true});
+    c.onclick=function(){o.done(ok);};
+    fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+
+  if(q.type==="choice"){
+    app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+      var k=+b.getAttribute("data-k"), ok=k===q.answer;
+      app.querySelectorAll(".opt").forEach(function(x){x.disabled=true;});
+      b.setAttribute("aria-checked","true");
+      if(silent){b.classList.add("sel");}
+      else{
+        b.classList.add(ok?"good":"bad");
+        if(!ok) app.querySelector('.opt[data-k="'+q.answer+'"]').classList.add("good");
+      }
+      finish(ok);
+    };});
+  }
+  var val=document.getElementById("validate");
+  if(q.type==="spot"){
+    app.querySelectorAll(".sent").forEach(function(b){b.onclick=function(){
+      app.querySelectorAll(".sent").forEach(function(x){x.classList.remove("sel");});
+      b.classList.add("sel"); state.pick=+b.getAttribute("data-k"); val.disabled=false;};});
+    val.onclick=function(){
+      var ok=state.pick===q.answer;
+      app.querySelectorAll(".sent").forEach(function(x){x.disabled=true;});
+      app.querySelector('.sent[data-k="'+state.pick+'"]').classList.replace("sel",ok?"good":"bad");
+      if(!ok) app.querySelector('.sent[data-k="'+q.answer+'"]').classList.add("good");
+      val.remove(); finish(ok);
+    };
+  }
+  if(q.type==="sort"){
+    app.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){
+      var i=b.getAttribute("data-i"); state.sel[i]=+b.getAttribute("data-c");
+      app.querySelectorAll('.seg button[data-i="'+i+'"]').forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b?"true":"false");});
+      val.disabled=Object.keys(state.sel).length<q.items.length;};});
+    val.onclick=function(){
+      var allOk=true;
+      q.items.forEach(function(it,k){
+        var ok=state.sel[k]===it[1]; if(!ok) allOk=false;
+        app.querySelectorAll('.seg button[data-i="'+k+'"]').forEach(function(x){x.disabled=true;x.classList.remove("on");
+          var c=+x.getAttribute("data-c"); if(c===it[1]) x.classList.add("good"); else if(c===state.sel[k]) x.classList.add("bad");});
+        app.querySelector('.res[data-r="'+k+'"]').innerHTML=ok?'<span class="tag-ok">· juste</span>':'<span class="tag-ko">· à revoir</span>';
+      });
+      val.remove(); finish(allOk);
+    };
+  }
+  if(q.type==="order"){
+    function draw(){
+      var b=document.getElementById("built"), p=document.getElementById("pool");
+      b.innerHTML=state.built.length?state.built.map(function(k,idx){return '<button class="piece" data-k="'+k+'"><span class="num">'+(idx+1)+'</span>'+esc(q.pieces[k])+'</button>';}).join(""):'<span class="empty">Touchez les morceaux dans le bon ordre.</span>';
+      p.innerHTML=state.pool.filter(function(k){return state.built.indexOf(k)<0;}).map(function(k){return '<button class="piece" data-k="'+k+'">'+esc(q.pieces[k])+'</button>';}).join("")||'<span class="empty">Tous les morceaux sont placés.</span>';
+      p.querySelectorAll(".piece").forEach(function(x){x.onclick=function(){state.built.push(+x.getAttribute("data-k"));draw();};});
+      b.querySelectorAll(".piece").forEach(function(x){x.onclick=function(){var k=+x.getAttribute("data-k");state.built=state.built.filter(function(y){return y!==k;});draw();};});
+      val.disabled=state.built.length<q.pieces.length;
+    }
+    draw();
+    val.onclick=function(){
+      var ok=state.built.every(function(k,idx){return k===idx;});
+      var b=document.getElementById("built");
+      b.innerHTML=q.pieces.map(function(s,idx){var mine=state.built[idx]===idx;return '<div class="piece" style="cursor:default;border-color:'+(mine?"var(--ok)":"var(--ko)")+'"><span class="num">'+(idx+1)+'</span>'+esc(s)+'</div>';}).join("");
+      document.getElementById("pool").parentNode.querySelectorAll(".eyebrow")[1].remove();
+      document.getElementById("pool").remove();
+      val.remove(); finish(ok);
+    };
+  }
+  if(q.type==="slots"){
+    function prev(){
+      document.getElementById("prev").innerHTML=q.slots.map(function(s,si){
+        return state.choice[si]!=null?esc(s[1][state.choice[si]]):'<span class="ph">['+s[0].toLowerCase()+']</span>';}).join(" ");
+    }
+    prev();
+    app.querySelectorAll(".slot .opt").forEach(function(b){b.onclick=function(){
+      var si=+b.getAttribute("data-s"); state.choice[si]=+b.getAttribute("data-k");
+      app.querySelectorAll('.slot .opt[data-s="'+si+'"]').forEach(function(x){x.classList.toggle("sel",x===b);x.setAttribute("aria-checked",x===b?"true":"false");});
+      prev(); val.disabled=Object.keys(state.choice).length<q.slots.length;};});
+    val.onclick=function(){
+      var allOk=true;
+      q.slots.forEach(function(s,si){
+        var ok=state.choice[si]===0; if(!ok) allOk=false;
+        app.querySelectorAll('.slot .opt[data-s="'+si+'"]').forEach(function(x){x.disabled=true;
+          var k=+x.getAttribute("data-k"); x.classList.remove("sel");
+          if(k===0) x.classList.add("good"); else if(k===state.choice[si]) x.classList.add("bad");});
+      });
+      val.remove(); finish(allOk);
+    };
+  }
+}
+
+/* ============ Résultat et attestation ============ */
+function screenResult(){
+  scrollTop();
+  var diagPct=pct(S.diag.correct,DIAG.length), finalPct=pct(S.final.correct,FINAL.length);
+  var total=S.missionTotal+FINAL.length, good=S.missionCorrect+S.final.correct;
+  var globalPct=pct(good,total), passed=globalPct>=CONFIG.seuil;
+  var minutes=Math.max(1,Math.round((Date.now()-S.start)/60000));
+  var date=new Date();
+  var dateTxt=date.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  var rec={date:date.toISOString(),prenom:S.user.prenom,nom:S.user.nom,email:S.user.email,service:S.user.service,
+    diagPct:diagPct,finalPct:finalPct,globalPct:globalPct,attestation:passed,minutes:minutes,
+    avant:S.before,apres:S.after,points:S.xp};
+  var list=load(); list.push(rec); var stored=save(list);
+  if(CONFIG.sheetsUrl){
+    try{
+      var d={date:rec.date,code:CONFIG.codeEntreprise,prenom:rec.prenom,nom:rec.nom,email:rec.email,service:rec.service,
+        test_depart:rec.diagPct,test_final:rec.finalPct,score:rec.globalPct,attestation:rec.attestation?"oui":"non",minutes:rec.minutes,
+        niveaux_avant:JSON.stringify(rec.avant),niveaux_apres:JSON.stringify(rec.apres)};
+      fetch(CONFIG.sheetsUrl,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)}).catch(function(){});
+    }catch(e){}
+  }
+
+  var html='<div class="stack">'+
+  '<section class="card stack">'+
+    '<span class="eyebrow">Le coffre est ouvert</span>'+
+    '<h2>'+(passed?"Bravo "+esc(S.user.prenom)+", vous avez obtenu votre attestation.":"Vous y êtes presque, "+esc(S.user.prenom)+".")+'</h2>'+
+    '<div class="scores">'+
+      '<div class="score"><b>'+diagPct+' %</b><span>Test de départ</span></div>'+
+      '<div class="score"><b>'+finalPct+' %</b><span>Test final</span></div>'+
+      '<div class="score"><b>'+globalPct+' %</b><span>Score retenu (salles et test final) · seuil '+CONFIG.seuil+' %</span></div>'+
+    '</div>'+
+    '<div class="stack" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Vos niveaux, avant et après</span>'+
+    '<span class="legend"><span><i style="background:var(--accent-clair)"></i>Départ</span><span><i style="background:var(--accent)"></i>Progression</span></span></div>'+
+    levelRows(S.before,S.after)+'</div>'+
+    '<p class="muted">'+S.xp+' points · '+minutes+' minute'+(minutes>1?"s":"")+' de parcours'+(stored?"":" · Résultat non enregistré dans ce navigateur")+'</p>'+
+  '</section>';
+  if(passed){
+    html+='<section class="attest" aria-label="Attestation">'+
+      '<div class="head"><div class="stack" style="gap:6px"><span class="eyebrow">Attestation de suivi</span><span class="wm sombre" style="font-size:24px" translate="no"><span>C</span><span class="s6">H</span><span class="s5">A</span><span class="s5">R</span><span class="s5">A</span><span class="s5">B</span><span class="ai">i</span><span class="ac">A</span></span></div><span class="seal">Socle<br>commun</span></div>'+
+      '<p class="muted">CharabIA atteste que</p>'+
+      '<p class="who">'+esc(S.user.prenom)+' '+esc(S.user.nom)+'</p>'+
+      '<p style="max-width:62ch">a suivi le parcours en ligne « Socle commun de l\'intelligence artificielle » et a obtenu un score de '+globalPct+' %, pour un seuil fixé à '+CONFIG.seuil+' %.</p>'+
+      '<table><tbody>'+THEMES.map(function(t){return '<tr><td>'+esc(t.objectif)+'</td><td>'+NIVEAUX[S.after[t.id]]+'</td></tr>';}).join("")+'</tbody></table>'+
+      '<p class="hint">Parcours conçu au regard de l\'article 4 du règlement européen sur l\'IA (maîtrise de l\'IA), du référentiel européen DigComp 2.2 et des bonnes pratiques de Microsoft pour Copilot. Cette attestation de suivi n\'est pas une certification professionnelle enregistrée.</p>'+
+      '<div class="sign"><span>Délivrée le '+dateTxt+'<br>Durée du parcours : '+minutes+' min</span><span style="text-align:right">Pour CharabIA<br><b style="color:var(--encre)">Alexis Souffez et Alice Sauri</b>, co-fondateurs</span></div>'+
+    '</section>';
+  } else {
+    html+='<section class="card stack"><h3>Votre score est de '+globalPct+' %. Il faut '+CONFIG.seuil+' % pour l\'attestation.</h3>'+
+      '<p style="max-width:62ch">Reprenez les salles où votre niveau est resté « Découverte », puis repassez le test final.</p>'+
+      '<div class="row"><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
+  }
+  html+='<div class="row">'+(passed?'<button class="btn" id="pdf">Télécharger l\'attestation (PDF)</button>':'')+'<button class="btn ghost" id="home">Revenir à l\'accueil</button></div></div>';
+  app.innerHTML=html;
+  var rt=document.getElementById("retry"); if(rt) rt.onclick=function(){var u=S.user;reset();S.user=u;S.start=Date.now();hud();screenDiagIntro();};
+  document.getElementById("home").onclick=function(){reset();screenWelcome();};
+  var pdf=document.getElementById("pdf"); if(pdf) pdf.onclick=function(){ try{window.print();}catch(e){toast("L'impression n'est pas disponible ici.");} };
+}
+
+/* ============ Espace responsable ============ */
+function screenDash(){
+  stopTimer(); scrollTop();
+  document.getElementById("hud").hidden=true;
+  var list=load();
+  var services={};
+  list.forEach(function(r){
+    var s=services[r.service]||(services[r.service]={n:0,d:0,f:0,a:0});
+    s.n++; s.d+=r.diagPct; s.f+=r.finalPct; if(r.attestation) s.a++;
+  });
+  var themeAvg=THEMES.map(function(t){
+    var b=0,a=0; list.forEach(function(r){b+=r.avant[t.id]||0;a+=r.apres[t.id]||0;});
+    return {t:t,b:list.length?b/list.length:0,a:list.length?a/list.length:0};
+  });
+  var totA=list.filter(function(r){return r.attestation;}).length;
+  var html='<div class="stack">'+
+    '<section class="stack" style="gap:8px"><span class="eyebrow">Espace responsable · Maison Lysène</span><h1>Résultats par équipe</h1>'+
+    '<p class="muted" style="max-width:66ch">Cette page affiche les parcours terminés sur ce navigateur. L’ensemble des résultats est enregistré dans le tableur de l’entreprise.</p></section>';
+  if(!list.length){
+    html+='<section class="card stack"><h3>Aucun parcours terminé pour le moment.</h3><p class="muted">Les résultats apparaîtront ici dès qu\'un salarié aura ouvert le coffre.</p><div class="row"><a class="btn" href="#">Faire le parcours</a></div></section>';
+  } else {
+    html+='<div class="scores">'+
+      '<div class="score"><b>'+list.length+'</b><span>Parcours terminés</span></div>'+
+      '<div class="score"><b>'+pct(totA,list.length)+' %</b><span>Taux d\'attestation</span></div>'+
+      '<div class="score"><b>'+Math.round(list.reduce(function(s,r){return s+r.finalPct-r.diagPct;},0)/list.length)+' pts</b><span>Progression moyenne entre les deux tests</span></div>'+
+    '</div>'+
+    '<section class="card stack"><h3>Par service</h3><div class="scroll"><table class="dash"><thead><tr><th>Service</th><th class="num">Participants</th><th class="num">Test de départ</th><th class="num">Test final</th><th class="num">Progression</th><th class="num">Attestations</th></tr></thead><tbody>'+
+      Object.keys(services).sort().map(function(k){var s=services[k],d=Math.round(s.d/s.n),f=Math.round(s.f/s.n),g=f-d;
+        return '<tr><td>'+esc(k)+'</td><td class="num">'+s.n+'</td><td class="num">'+d+' %</td><td class="num">'+f+' %</td><td class="num '+(g>0?"up":(g<0?"down":""))+'">'+(g>0?"+":"")+g+' pts</td><td class="num">'+s.a+'</td></tr>';}).join("")+
+    '</tbody></table></div></section>'+
+    '<section class="card stack"><div class="row" style="justify-content:space-between"><h3>Niveau moyen par thème</h3><span class="legend"><span>1 Découverte · 2 Pratique · 3 Expert</span></span></div><div class="scroll"><table class="dash"><thead><tr><th>Thème</th><th class="num">Avant</th><th class="num">Après</th></tr></thead><tbody>'+
+      themeAvg.map(function(x){return '<tr><td>'+esc(x.t.objectif)+'</td><td class="num">'+x.b.toFixed(1)+'</td><td class="num">'+x.a.toFixed(1)+'</td></tr>';}).join("")+
+    '</tbody></table></div></section>'+
+    '<div class="row"><button class="btn ghost" id="csv">Copier les résultats (format tableur)</button><button class="btn ghost" id="clear">Effacer les résultats de test</button></div>';
+  }
+  html+='</div>';
+  app.innerHTML=html;
+  var csv=document.getElementById("csv");
+  if(csv) csv.onclick=function(){
+    var rows=[["Date","Service","Test de départ","Test final","Score retenu","Attestation"]].concat(list.map(function(r){return [r.date.slice(0,10),r.service,r.diagPct,r.finalPct,r.globalPct,r.attestation?"oui":"non"];}));
+    var txt=rows.map(function(r){return r.join("\t");}).join("\n");
+    try{navigator.clipboard.writeText(txt).then(function(){toast("Résultats copiés. Collez-les dans un tableur.");},function(){toast("La copie a été refusée par le navigateur.");});}catch(e){toast("La copie n'est pas disponible ici.");}
+  };
+  var cl=document.getElementById("clear");
+  if(cl){
+    var armed=false;
+    cl.onclick=function(){
+      if(!armed){armed=true;cl.textContent="Confirmer l'effacement";return;}
+      save([]); screenDash(); toast("Résultats effacés.");
+    };
+  }
+}
+
+/* ============ Navigation ============ */
+function route(){
+  if(location.hash==="#espace-responsable") screenDash();
+  else if(!S.user) screenWelcome();
+}
+document.getElementById("home-link").addEventListener("click",function(e){
+  e.preventDefault();
+  if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+  if(S.user && S.before.moteur) screenMap(); else { reset(); screenWelcome(); }
+});
+window.addEventListener("hashchange",function(){
+  if(location.hash==="#espace-responsable") screenDash();
+  else { if(S.user && S.before.moteur) screenMap(); else { reset(); screenWelcome(); } }
+});
+route();
+})();
+</script>
+</body>
+</html>
