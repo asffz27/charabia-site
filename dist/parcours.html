@@ -555,7 +555,7 @@ function screenWelcome(){
   '<section class="dark hero stack">'+
     '<span class="eyebrow">Parcours en ligne · Niveau 1 · Socle commun</span>'+
     '<h1>La formule a fuité.</h1>'+
-    '<p class="muted" style="max-width:62ch;font-size:18px">À dix jours du lancement du sérum Aube, une partie de sa formule a été copiée dans un outil d\'IA grand public. Traversez quatre salles, récupérez les quatre clés et ouvrez le coffre. À la fin, une attestation à votre nom.</p>'+
+    '<p class="muted" style="max-width:62ch;font-size:18px">À dix jours du lancement du sérum Aube, une partie de sa formule a été copiée dans un outil d\'IA grand public. Traversez quatre salles, gagnez une clé dans chacune, puis passez le test final. À la fin, une attestation à votre nom.</p>'+
     '<div class="steps">'+
       '<div class="step"><b>5 min</b><span>Test de départ</span></div>'+
       '<div class="step"><b>4 salles</b><span>Questions adaptées à votre niveau</span></div>'+
@@ -675,24 +675,24 @@ function screenMap(){
   var nextIdx=doneCount;
   var html='<section class="dark stack">'+
     '<div class="stack" style="gap:6px"><span class="eyebrow">Maison Lysène · J-10 avant le lancement</span>'+
-    '<h2>'+(doneCount<4?"Récupérez les quatre clés.":"Les quatre clés sont réunies.")+'</h2>'+
-    '<p class="muted">'+doneCount+' clé'+(doneCount>1?"s":"")+' sur 4 · environ 8 minutes par salle</p></div>'+
+    '<h2>'+(doneCount<4?"Quatre salles, une clé par salle.":"Les quatre salles sont terminées.")+'</h2>'+
+    '<p class="muted">'+doneCount+' salle'+(doneCount>1?"s":"")+' terminée'+(doneCount>1?"s":"")+' sur 4 · environ 8 minutes chacune, dans l’ordre</p></div>'+
     '<div class="map">'+THEMES.map(function(t,idx){
       var r=S.rooms[t.id], done=r&&r.done, locked=idx>nextIdx;
-      var state=done?icon("key",16)+' Clé obtenue · niveau '+NIVEAUX[r.reached]
-              :(locked?icon("lock",16)+' Verrouillée':'Départ au niveau '+NIVEAUX[S.before[t.id]]+' '+icon("arrow",16));
+      var state=done?icon("key",16)+' Terminée · votre niveau : '+NIVEAUX[r.reached]
+              :(locked?icon("lock",16)+' Accessible après la salle '+idx:'Commencer · questions de niveau '+NIVEAUX[S.before[t.id]]+' '+icon("arrow",16));
       return '<button class="room'+(done?" done":"")+'" data-t="'+t.id+'"'+(locked||done?" disabled":"")+'>'+
         '<span class="n">'+t.n+'</span><h3>'+t.titre+'</h3><p>'+esc(t.objectif)+'</p><span class="state">'+state+'</span></button>';
     }).join("")+'</div>'+
     '<div class="vault'+(doneCount===4?" open":"")+'">'+icon(doneCount===4?"unlock":"lock",28)+
-      '<div style="flex:1;min-width:200px"><h3>Le coffre</h3><p class="muted" style="font-size:14px">Le test final : huit situations en cinq minutes. Il s\'ouvre avec les quatre clés.</p></div>'+
-      '<button class="btn" id="final"'+(doneCount<4?" disabled":"")+'>Ouvrir le coffre</button></div>'+
+      '<div style="flex:1;min-width:200px"><h3>Test final</h3><p class="muted" style="font-size:14px">Huit situations en cinq minutes, pour mesurer votre progression. Accessible une fois les quatre salles terminées.</p></div>'+
+      '<button class="btn" id="final"'+(doneCount<4?" disabled":"")+'>Passer le test final</button></div>'+
   '</section>';
   app.innerHTML=html;
   app.querySelectorAll(".room").forEach(function(b){b.onclick=function(){screenRoomIntro(b.getAttribute("data-t"));};});
   document.getElementById("final").onclick=function(){
     scrollTop();
-    app.innerHTML='<section class="card stack"><span class="eyebrow">Le coffre · Test final</span><h2>Dernière épreuve.</h2>'+
+    app.innerHTML='<section class="card stack"><span class="eyebrow">Test final</span><h2>Dernière épreuve.</h2>'+
       '<p style="max-width:62ch">Huit situations, cinq minutes, sans correction en direct. Ce test mesure votre progression depuis le départ.</p>'+
       '<div class="row"><button class="btn" id="go">'+icon("clock")+' Lancer le chrono</button></div></section>';
     document.getElementById("go").onclick=function(){runTest("final",FINAL);};
@@ -927,7 +927,7 @@ function screenResult(){
 
   var html='<div class="stack">'+
   '<section class="card stack">'+
-    '<span class="eyebrow">Le coffre est ouvert</span>'+
+    '<span class="eyebrow">Parcours terminé</span>'+
     '<h2>'+(passed?"Bravo "+esc(S.user.prenom)+", vous avez obtenu votre attestation.":"Vous y êtes presque, "+esc(S.user.prenom)+".")+'</h2>'+
     '<div class="scores">'+
       '<div class="score"><b>'+diagPct+' %</b><span>Test de départ</span></div>'+
@@ -980,7 +980,7 @@ function screenDash(){
     '<section class="stack" style="gap:8px"><span class="eyebrow">Espace responsable · Maison Lysène</span><h1>Résultats par équipe</h1>'+
     '<p class="muted" style="max-width:66ch">Cette page affiche les parcours terminés sur ce navigateur. L’ensemble des résultats est enregistré dans le tableur de l’entreprise.</p></section>';
   if(!list.length){
-    html+='<section class="card stack"><h3>Aucun parcours terminé pour le moment.</h3><p class="muted">Les résultats apparaîtront ici dès qu\'un salarié aura ouvert le coffre.</p><div class="row"><a class="btn" href="#">Faire le parcours</a></div></section>';
+    html+='<section class="card stack"><h3>Aucun parcours terminé pour le moment.</h3><p class="muted">Les résultats apparaîtront ici dès qu\'un salarié aura terminé le parcours.</p><div class="row"><a class="btn" href="#">Faire le parcours</a></div></section>';
   } else {
     html+='<div class="scores">'+
       '<div class="score"><b>'+list.length+'</b><span>Parcours terminés</span></div>'+
