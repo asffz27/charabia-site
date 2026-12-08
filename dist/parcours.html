@@ -251,8 +251,8 @@ footer a{color:var(--encre-2)}
   <a class="logo" href="#" id="home-link" aria-label="CharabIA, accueil du parcours"><span class="wm" style="font-size:24px" translate="no"><span>C</span><span class="s6">H</span><span class="s5">A</span><span class="s5">R</span><span class="s5">A</span><span class="s5">B</span><span class="ai">i</span><span class="ac">A</span></span></a>
   <div class="hud" id="hud" hidden>
     <span class="player" id="hud-player"></span>
-    <span class="xp" id="hud-xp" aria-live="polite">0<small>points</small></span>
-    <span class="keys" id="hud-keys" aria-label="Clés obtenues"></span>
+    <span class="xp" id="hud-xp" hidden></span>
+    <span class="keys" id="hud-keys" aria-label="Modules validés"></span>
   </div>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
@@ -289,24 +289,24 @@ var REFS = {
 };
 
 var THEMES = [
-  { id:"moteur", n:"Salle 1", titre:"Le moteur", objectif:"Comprendre comment l'IA produit ses réponses",
-    intro:"Avant de comprendre la fuite, il faut comprendre l'outil. Comment l'IA fabrique-t-elle ses réponses ?",
+  { id:"moteur", n:"Module 1", titre:"Comprendre l'IA générative", objectif:"Comment un assistant produit ses réponses, et ses limites",
+    intro:"Un assistant d'IA ne cherche pas une vérité : il calcule la suite la plus probable. Comprendre ce fonctionnement permet d'en mesurer les limites.",
     refs:["art4","dc12","dc52"],
     rappels:[
       ["Elle prédit la suite","Un modèle de langage a été entraîné sur d'immenses volumes de textes. Il calcule la suite la plus probable, mot après mot. Il ne consulte pas une base de vérités."],
       ["Plausible n'est pas vrai","Une réponse peut être fluide, sûre d'elle et fausse. On parle d'hallucination quand l'IA invente un fait, une source ou un chiffre."],
       ["Ses sources ont des limites","Ses connaissances s'arrêtent à une date. Quand un outil cherche sur le web ou dans vos documents, c'est cette source qu'il faut vérifier."]
     ]},
-  { id:"pieges", n:"Salle 2", titre:"Les pièges", objectif:"Repérer les erreurs inventées, les biais et les fuites",
-    intro:"Un communiqué cite une étude introuvable. Une campagne ne montre qu'un seul type de peau. Et la formule est sortie. Trois pièges à repérer.",
+  { id:"pieges", n:"Module 2", titre:"Identifier les risques", objectif:"Erreurs inventées, biais et fuites de données",
+    intro:"Trois risques reviennent dans tous les métiers : une information inventée, un biais reproduit, une donnée qui sort de l'entreprise.",
     refs:["art4","dc12","dc42"],
     rappels:[
       ["Les erreurs inventées","Sources, chiffres et citations peuvent être faux. On vérifie toujours dans la source d'origine avant de diffuser."],
       ["Les biais","L'IA reproduit les stéréotypes présents dans ses données. Un texte ou un visuel peut exclure ou caricaturer sans qu'on le demande."],
       ["Les fuites","Ce que vous collez dans un outil peut sortir de l'entreprise. Selon le service, le texte est conservé ou sert à entraîner le modèle."]
     ]},
-  { id:"coffre", n:"Salle 3", titre:"Le coffre", objectif:"Choisir l'outil selon la confidentialité de la donnée",
-    intro:"La formule a été copiée dans un outil grand public. Pour que cela n'arrive plus, chaque donnée doit aller dans le bon outil.",
+  { id:"coffre", n:"Module 3", titre:"Protéger les données", objectif:"Choisir l'outil selon la confidentialité de l'information",
+    intro:"Chaque information a un niveau de confidentialité, et chaque niveau autorise certains outils. Ce module s'appuie sur une charte type, remplacée par la vôtre lors du déploiement.",
     refs:["dc42","msData"],
     rappels:[
       ["Donnée publique","Déjà publiée : site, communiqués, offres d'emploi. Tous les outils autorisés, y compris ceux en test."],
@@ -314,8 +314,8 @@ var THEMES = [
       ["Donnée confidentielle","Formules, données clients, recherche non publiée, données personnelles. Aucun outil d'IA sans l'accord du service informatique."],
       ["Toujours","Jamais de compte personnel pour des données de la maison. Ces règles sont celles de Maison Lysène : chez vous, ce seront celles de votre charte."]
     ]},
-  { id:"consigne", n:"Salle 4", titre:"La consigne", objectif:"Écrire une consigne claire : rôle, contexte, tâche, format",
-    intro:"Dernière salle. Pour rédiger la réponse de crise, l'équipe doit savoir parler à l'IA.",
+  { id:"consigne", n:"Module 4", titre:"Rédiger des consignes efficaces", objectif:"Rôle, contexte, tâche et format",
+    intro:"La qualité d'une réponse dépend d'abord de la qualité de la demande. Une consigne complète tient en quatre éléments.",
     refs:["dc31","msPrompt"],
     rappels:[
       ["Rôle","Qui doit parler. « Tu es chargé de relation client. »"],
@@ -539,10 +539,10 @@ function hud(){
   if(!S.user){h.hidden=true;return;}
   h.hidden=false;
   document.getElementById("hud-player").textContent=S.user.prenom+" "+S.user.nom;
-  document.getElementById("hud-xp").innerHTML=S.xp+"<small>points</small>";
+  
   document.getElementById("hud-keys").innerHTML=THEMES.map(function(t){
     var got=S.rooms[t.id]&&S.rooms[t.id].done;
-    return '<span class="keyslot'+(got?" got":"")+'" title="'+esc(t.titre)+'">'+icon("key",14)+'</span>';
+    return '<span class="keyslot'+(got?" got":"")+'" title="'+esc(t.n+" · "+t.titre)+'">'+(got?icon("check",14):'<span style="font-size:12px;font-weight:600">'+(THEMES.indexOf(t)+1)+'</span>')+'</span>';
   }).join("");
 }
 function gainXP(n){S.xp+=n;hud();}
@@ -553,13 +553,13 @@ function screenWelcome(){
   app.innerHTML=
   '<div class="stack">'+
   '<section class="dark hero stack">'+
-    '<span class="eyebrow">Parcours en ligne · Niveau 1 · Socle commun</span>'+
-    '<h1>La formule a fuité.</h1>'+
-    '<p class="muted" style="max-width:62ch;font-size:18px">À dix jours du lancement du sérum Aube, une partie de sa formule a été copiée dans un outil d\'IA grand public. Traversez quatre salles, gagnez une clé dans chacune, puis passez le test final. À la fin, une attestation à votre nom.</p>'+
+    '<span class="eyebrow">Parcours de formation · Niveau 1</span>'+
+    '<h1>Socle commun de l\'intelligence artificielle</h1>'+
+    '<p class="muted" style="max-width:62ch;font-size:18px">Quarante minutes pour comprendre l\'IA générative, en repérer les risques et l\'utiliser en sécurité. Les mises en situation s\'appuient sur un cas fictif : le lancement d\'un sérum chez Maison Lysène. Les questions s\'adaptent à votre niveau, et une attestation nominative valide le parcours.</p>'+
     '<div class="steps">'+
-      '<div class="step"><b>5 min</b><span>Test de départ</span></div>'+
-      '<div class="step"><b>4 salles</b><span>Questions adaptées à votre niveau</span></div>'+
-      '<div class="step"><b>5 min</b><span>Test final</span></div>'+
+      '<div class="step"><b>5 min</b><span>Évaluation de départ</span></div>'+
+      '<div class="step"><b>4 modules</b><span>Adaptés à votre niveau</span></div>'+
+      '<div class="step"><b>5 min</b><span>Évaluation finale</span></div>'+
       '<div class="step"><b>'+CONFIG.seuil+' %</b><span>Pour obtenir l\'attestation</span></div>'+
     '</div>'+
   '</section>'+
@@ -574,7 +574,7 @@ function screenWelcome(){
         ["Recherche et développement","Marketing et communication","Ventes et relation client","Production et qualité","Fonctions support"].map(function(s){return '<option>'+s+'</option>';}).join("")+
       '</select></div>'+
       '<div class="field full"><span class="err" id="err" role="alert"></span></div>'+
-      '<div class="field full row"><button class="btn" type="submit">Entrer dans la première épreuve '+icon("arrow")+'</button></div>'+
+      '<div class="field full row"><button class="btn" type="submit">Commencer l\'évaluation de départ '+icon("arrow")+'</button></div>'+
     '</form>'+
     '<p class="hint">Seuls votre identité, pour l\'attestation, et votre service, pour les statistiques, sont enregistrés. Aucun résultat individuel n\'est transmis à votre employeur.</p>'+
   '</section></div>';
@@ -597,10 +597,10 @@ function screenWelcome(){
 function screenDiagIntro(){
   scrollTop();
   app.innerHTML='<section class="card stack">'+
-    '<span class="eyebrow">Première épreuve · Test de départ</span>'+
+    '<span class="eyebrow">Évaluation de départ</span>'+
     '<h2>Huit situations, cinq minutes.</h2>'+
     '<p style="max-width:62ch">Ce test situe votre niveau sur chacun des quatre thèmes. Il ne compte pas pour l\'attestation. Répondez sans chercher : c\'est votre point de départ qui nous intéresse.</p>'+
-    '<div class="row"><button class="btn" id="go">'+icon("clock")+' Lancer le chrono</button></div></section>';
+    '<div class="row"><button class="btn" id="go">'+icon("clock")+' Commencer</button></div></section>';
   document.getElementById("go").onclick=function(){runTest("diag",DIAG);};
 }
 
@@ -632,7 +632,7 @@ function runTest(kind,list){
     if(i>=list.length) return finish();
     var q=list[i];
     renderQuestion({
-      q:q, head:'<span class="chip">'+(kind==="diag"?"Test de départ":"Test final")+'</span><span class="progress" aria-hidden="true"><i style="width:'+pct(i,list.length)+'%"></i></span><span class="muted" style="font-size:14px">'+(i+1)+' / '+list.length+'</span><span class="timer" id="timer">'+icon("clock",16)+' '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,"0")+'</span>',
+      q:q, head:'<span class="chip">'+(kind==="diag"?"Évaluation de départ":"Évaluation finale")+'</span><span class="progress" aria-hidden="true"><i style="width:'+pct(i,list.length)+'%"></i></span><span class="muted" style="font-size:14px">'+(i+1)+' / '+list.length+'</span><span class="timer" id="timer">'+icon("clock",16)+' '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,"0")+'</span>',
       silent:true,
       done:function(ok){store.answers.push({q:q,ok:ok});if(ok) store.correct++;i++;show();}
     });
@@ -651,7 +651,7 @@ function levelRows(before,after){
       bars+='<i class="'+cls+'"></i>';
     }
     var tag=a!=null?(NIVEAUX[a]):NIVEAUX[b];
-    return '<div class="lv"><span class="name">'+esc(t.objectif)+'</span><span class="bar3">'+bars+'</span><span class="tag">'+tag+'</span></div>';
+    return '<div class="lv"><span class="name">'+esc(t.titre)+'</span><span class="bar3">'+bars+'</span><span class="tag">'+tag+'</span></div>';
   }).join("")+'</div>';
 }
 
@@ -661,10 +661,10 @@ function screenProfile(){
   app.innerHTML='<div class="stack"><section class="card stack">'+
     '<span class="eyebrow">Votre point de départ</span>'+
     '<h2>'+n+' bonne'+(n>1?"s":"")+' réponse'+(n>1?"s":"")+' sur 8. Votre parcours est prêt.</h2>'+
-    '<p class="muted" style="max-width:62ch">Dans chaque salle, les questions commencent à votre niveau. Elles montent quand vous réussissez et redescendent quand vous vous trompez.</p>'+
+    '<p class="muted" style="max-width:62ch">Dans chaque module, les questions commencent à votre niveau. Elles montent quand vous réussissez et redescendent quand vous vous trompez.</p>'+
     levelRows(S.before)+
   '</section>'+
-  '<div class="row"><button class="btn" id="go">Voir les salles '+icon("arrow")+'</button></div></div>';
+  '<div class="row"><button class="btn" id="go">Voir mon parcours '+icon("arrow")+'</button></div></div>';
   document.getElementById("go").onclick=screenMap;
 }
 
@@ -674,27 +674,27 @@ function screenMap(){
   var doneCount=THEMES.filter(function(t){return S.rooms[t.id]&&S.rooms[t.id].done;}).length;
   var nextIdx=doneCount;
   var html='<section class="dark stack">'+
-    '<div class="stack" style="gap:6px"><span class="eyebrow">Maison Lysène · J-10 avant le lancement</span>'+
-    '<h2>'+(doneCount<4?"Quatre salles, une clé par salle.":"Les quatre salles sont terminées.")+'</h2>'+
-    '<p class="muted">'+doneCount+' salle'+(doneCount>1?"s":"")+' terminée'+(doneCount>1?"s":"")+' sur 4 · environ 8 minutes chacune, dans l’ordre</p></div>'+
+    '<div class="stack" style="gap:6px"><span class="eyebrow">Votre parcours</span>'+
+    '<h2>'+(doneCount<4?"Quatre modules, à suivre dans l’ordre.":"Les quatre modules sont validés.")+'</h2>'+
+    '<p class="muted">'+doneCount+' module'+(doneCount>1?"s":"")+' validé'+(doneCount>1?"s":"")+' sur 4 · environ 8 minutes par module</p></div>'+
     '<div class="map">'+THEMES.map(function(t,idx){
       var r=S.rooms[t.id], done=r&&r.done, locked=idx>nextIdx;
-      var state=done?icon("key",16)+' Terminée · votre niveau : '+NIVEAUX[r.reached]
-              :(locked?icon("lock",16)+' Accessible après la salle '+idx:'Commencer · questions de niveau '+NIVEAUX[S.before[t.id]]+' '+icon("arrow",16));
+      var state=done?icon("check",16)+' Validé · niveau atteint : '+NIVEAUX[r.reached]
+              :(locked?icon("lock",16)+' Disponible après le module '+idx:'Commencer · niveau de départ : '+NIVEAUX[S.before[t.id]]+' '+icon("arrow",16));
       return '<button class="room'+(done?" done":"")+'" data-t="'+t.id+'"'+(locked||done?" disabled":"")+'>'+
         '<span class="n">'+t.n+'</span><h3>'+t.titre+'</h3><p>'+esc(t.objectif)+'</p><span class="state">'+state+'</span></button>';
     }).join("")+'</div>'+
     '<div class="vault'+(doneCount===4?" open":"")+'">'+icon(doneCount===4?"unlock":"lock",28)+
-      '<div style="flex:1;min-width:200px"><h3>Test final</h3><p class="muted" style="font-size:14px">Huit situations en cinq minutes, pour mesurer votre progression. Accessible une fois les quatre salles terminées.</p></div>'+
-      '<button class="btn" id="final"'+(doneCount<4?" disabled":"")+'>Passer le test final</button></div>'+
+      '<div style="flex:1;min-width:200px"><h3>Évaluation finale</h3><p class="muted" style="font-size:14px">Huit situations en cinq minutes, pour mesurer votre progression. Disponible une fois les quatre modules validés.</p></div>'+
+      '<button class="btn" id="final"'+(doneCount<4?" disabled":"")+'>Passer l\'évaluation finale</button></div>'+
   '</section>';
   app.innerHTML=html;
   app.querySelectorAll(".room").forEach(function(b){b.onclick=function(){screenRoomIntro(b.getAttribute("data-t"));};});
   document.getElementById("final").onclick=function(){
     scrollTop();
-    app.innerHTML='<section class="card stack"><span class="eyebrow">Test final</span><h2>Dernière épreuve.</h2>'+
+    app.innerHTML='<section class="card stack"><span class="eyebrow">Évaluation finale</span><h2>Huit situations, cinq minutes.</h2>'+
       '<p style="max-width:62ch">Huit situations, cinq minutes, sans correction en direct. Ce test mesure votre progression depuis le départ.</p>'+
-      '<div class="row"><button class="btn" id="go">'+icon("clock")+' Lancer le chrono</button></div></section>';
+      '<div class="row"><button class="btn" id="go">'+icon("clock")+' Commencer</button></div></section>';
     document.getElementById("go").onclick=function(){runTest("final",FINAL);};
   };
 }
@@ -706,10 +706,10 @@ function screenRoomIntro(tid){
   app.innerHTML='<div class="stack"><section class="dark stack">'+
     '<span class="eyebrow">'+t.n+' · '+t.titre+'</span><h2>'+esc(t.objectif)+'</h2><p class="muted" style="max-width:62ch">'+esc(t.intro)+'</p>'+
     '<div class="refs">'+t.refs.map(function(r){return '<span class="ref" style="background:transparent;color:rgba(243,240,233,.75);border-color:rgba(243,240,233,.25)">'+esc(REFS[r])+'</span>';}).join("")+'</div></section>'+
-    '<section class="stack"><span class="eyebrow">À retenir avant d\'entrer</span><div class="recaps">'+
+    '<section class="stack"><span class="eyebrow">L\'essentiel</span><div class="recaps">'+
       t.rappels.map(function(r){return '<div class="recap"><span class="eyebrow">'+esc(r[0])+'</span><p>'+esc(r[1])+'</p></div>';}).join("")+
     '</div></section>'+
-    '<div class="row"><button class="btn" id="go">Entrer dans la salle '+icon("arrow")+'</button><button class="btn ghost" id="back">Retour aux salles</button></div></div>';
+    '<div class="row"><button class="btn" id="go">Commencer le module '+icon("arrow")+'</button><button class="btn ghost" id="back">Retour au parcours</button></div></div>';
   document.getElementById("go").onclick=function(){runRoom(tid);};
   document.getElementById("back").onclick=screenMap;
 }
@@ -735,7 +735,6 @@ function runRoom(tid){
     var q=pickNext(r,tid); if(!q) return roomDone(tid);
     r.asked.push(q.id);
     var head='<span class="chip">'+t.n+' · '+t.titre+'</span><span class="chip lvl">Niveau '+NIVEAUX[q.level]+'</span>'+
-      (S.streak>=2?'<span class="chip combo">'+icon("flame",14)+' Série de '+S.streak+'</span>':'')+
       '<span class="progress" aria-hidden="true"><i style="width:'+pct(r.n,CONFIG.questionsParSalle)+'%"></i></span>'+
       '<span class="muted" style="font-size:14px">'+(r.n+1)+' / '+CONFIG.questionsParSalle+'</span>';
     renderQuestion({q:q,head:head,refs:t.refs,done:function(ok){
@@ -756,11 +755,11 @@ function roomDone(tid){
   scrollTop();
   var up=r.reached>(S.before[tid]||1);
   app.innerHTML='<section class="dark hero stack" style="align-items:flex-start">'+
-    '<span class="keyslot got" style="width:64px;height:64px">'+icon("key",30)+'</span>'+
-    '<span class="eyebrow">'+t.n+' terminée · +'+bonus+' points</span>'+
-    '<h2>Clé '+(THEMES.indexOf(t)+1)+' sur 4 obtenue.</h2>'+
+    '<span class="keyslot got" style="width:64px;height:64px">'+icon("check",30)+'</span>'+
+    '<span class="eyebrow">'+t.n+' · '+esc(t.titre)+'</span>'+
+    '<h2>Module '+(THEMES.indexOf(t)+1)+' sur 4 validé.</h2>'+
     '<p class="muted">'+r.correct+' bonne'+(r.correct>1?"s":"")+' réponse'+(r.correct>1?"s":"")+' sur '+r.n+'. Niveau de départ : '+NIVEAUX[S.before[tid]]+'. Niveau atteint : '+NIVEAUX[r.reached]+'.'+(up?" Vous avez progressé.":"")+'</p>'+
-    '<div class="row"><button class="btn" id="go">Retour aux salles '+icon("arrow")+'</button></div></section>';
+    '<div class="row"><button class="btn" id="go">Retour au parcours '+icon("arrow")+'</button></div></section>';
   document.getElementById("go").onclick=screenMap;
 }
 
@@ -810,7 +809,7 @@ function renderQuestion(o){
       return;
     }
     var fb=document.getElementById("fb");
-    fb.innerHTML='<div class="feedback '+(ok?"good":"bad")+'"><strong>'+icon(ok?"check":"x",16)+' '+(ok?"Bonne réponse":"Pas tout à fait")+(gain?' · <span class="gain">+'+gain+' points</span>':'')+'</strong><p>'+esc(q.explain)+'</p>'+
+    fb.innerHTML='<div class="feedback '+(ok?"good":"bad")+'"><strong>'+icon(ok?"check":"x",16)+' '+(ok?"Bonne réponse":"Pas tout à fait")+''+'</strong><p>'+esc(q.explain)+'</p>'+
       (o.refs?'<div class="refs">'+o.refs.map(function(r){return '<span class="ref">'+esc(REFS[r])+'</span>';}).join("")+'</div>':'')+'</div>';
     var acts=document.getElementById("actions");
     acts.innerHTML='<button class="btn" id="cont">Continuer '+icon("arrow")+'</button>';
@@ -930,14 +929,14 @@ function screenResult(){
     '<span class="eyebrow">Parcours terminé</span>'+
     '<h2>'+(passed?"Bravo "+esc(S.user.prenom)+", vous avez obtenu votre attestation.":"Vous y êtes presque, "+esc(S.user.prenom)+".")+'</h2>'+
     '<div class="scores">'+
-      '<div class="score"><b>'+diagPct+' %</b><span>Test de départ</span></div>'+
-      '<div class="score"><b>'+finalPct+' %</b><span>Test final</span></div>'+
-      '<div class="score"><b>'+globalPct+' %</b><span>Score retenu (salles et test final) · seuil '+CONFIG.seuil+' %</span></div>'+
+      '<div class="score"><b>'+diagPct+' %</b><span>Évaluation de départ</span></div>'+
+      '<div class="score"><b>'+finalPct+' %</b><span>Évaluation finale</span></div>'+
+      '<div class="score"><b>'+globalPct+' %</b><span>Score retenu (modules et évaluation finale) · seuil '+CONFIG.seuil+' %</span></div>'+
     '</div>'+
     '<div class="stack" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Vos niveaux, avant et après</span>'+
     '<span class="legend"><span><i style="background:var(--accent-clair)"></i>Départ</span><span><i style="background:var(--accent)"></i>Progression</span></span></div>'+
     levelRows(S.before,S.after)+'</div>'+
-    '<p class="muted">'+S.xp+' points · '+minutes+' minute'+(minutes>1?"s":"")+' de parcours'+(stored?"":" · Résultat non enregistré dans ce navigateur")+'</p>'+
+    '<p class="muted">'+minutes+' minute'+(minutes>1?"s":"")+' de parcours'+(stored?"":" · Résultat non enregistré dans ce navigateur")+'</p>'+
   '</section>';
   if(passed){
     html+='<section class="attest" aria-label="Attestation">'+
@@ -945,13 +944,13 @@ function screenResult(){
       '<p class="muted">CharabIA atteste que</p>'+
       '<p class="who">'+esc(S.user.prenom)+' '+esc(S.user.nom)+'</p>'+
       '<p style="max-width:62ch">a suivi le parcours en ligne « Socle commun de l\'intelligence artificielle » et a obtenu un score de '+globalPct+' %, pour un seuil fixé à '+CONFIG.seuil+' %.</p>'+
-      '<table><tbody>'+THEMES.map(function(t){return '<tr><td>'+esc(t.objectif)+'</td><td>'+NIVEAUX[S.after[t.id]]+'</td></tr>';}).join("")+'</tbody></table>'+
+      '<table><tbody>'+THEMES.map(function(t){return '<tr><td>'+esc(t.titre)+'</td><td>'+NIVEAUX[S.after[t.id]]+'</td></tr>';}).join("")+'</tbody></table>'+
       '<p class="hint">Parcours conçu au regard de l\'article 4 du règlement européen sur l\'IA (maîtrise de l\'IA), du référentiel européen DigComp 2.2 et des bonnes pratiques de Microsoft pour Copilot. Cette attestation de suivi n\'est pas une certification professionnelle enregistrée.</p>'+
       '<div class="sign"><span>Délivrée le '+dateTxt+'<br>Durée du parcours : '+minutes+' min</span><span style="text-align:right">Pour CharabIA<br><b style="color:var(--encre)">Alexis Souffez et Alice Sauri</b>, co-fondateurs</span></div>'+
     '</section>';
   } else {
     html+='<section class="card stack"><h3>Votre score est de '+globalPct+' %. Il faut '+CONFIG.seuil+' % pour l\'attestation.</h3>'+
-      '<p style="max-width:62ch">Reprenez les salles où votre niveau est resté « Découverte », puis repassez le test final.</p>'+
+      '<p style="max-width:62ch">Reprenez les modules où votre niveau est resté « Découverte », puis repassez l\'évaluation finale.</p>'+
       '<div class="row"><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
   }
   html+='<div class="row">'+(passed?'<button class="btn" id="pdf">Télécharger l\'attestation (PDF)</button>':'')+'<button class="btn ghost" id="home">Revenir à l\'accueil</button></div></div>';
@@ -992,7 +991,7 @@ function screenDash(){
         return '<tr><td>'+esc(k)+'</td><td class="num">'+s.n+'</td><td class="num">'+d+' %</td><td class="num">'+f+' %</td><td class="num '+(g>0?"up":(g<0?"down":""))+'">'+(g>0?"+":"")+g+' pts</td><td class="num">'+s.a+'</td></tr>';}).join("")+
     '</tbody></table></div></section>'+
     '<section class="card stack"><div class="row" style="justify-content:space-between"><h3>Niveau moyen par thème</h3><span class="legend"><span>1 Découverte · 2 Pratique · 3 Expert</span></span></div><div class="scroll"><table class="dash"><thead><tr><th>Thème</th><th class="num">Avant</th><th class="num">Après</th></tr></thead><tbody>'+
-      themeAvg.map(function(x){return '<tr><td>'+esc(x.t.objectif)+'</td><td class="num">'+x.b.toFixed(1)+'</td><td class="num">'+x.a.toFixed(1)+'</td></tr>';}).join("")+
+      themeAvg.map(function(x){return '<tr><td>'+esc(x.t.titre)+'</td><td class="num">'+x.b.toFixed(1)+'</td><td class="num">'+x.a.toFixed(1)+'</td></tr>';}).join("")+
     '</tbody></table></div></section>'+
     '<div class="row"><button class="btn ghost" id="csv">Copier les résultats (format tableur)</button><button class="btn ghost" id="clear">Effacer les résultats de test</button></div>';
   }
