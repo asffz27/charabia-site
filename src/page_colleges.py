@@ -150,21 +150,17 @@ def fondamental(title, text, refs):
         </div>'''
 
 
-def cadre(cover_top, cover_title, cover_foot, title, source, stat=None, stat_txt=""):
+def cadre(img, alt, title, source, stat=None, stat_txt=""):
     statblock = ""
     if stat:
-        statblock = (f'<div style="margin-top:auto;padding-top:18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap">'
+        statblock = (f'<div style="padding-top:18px;border-top:1px solid rgba(11,13,24,0.12);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap">'
                      f'<span style="font-size:clamp(36px,4vw,48px);font-weight:700;letter-spacing:-0.04em;line-height:1;color:#1B45F2;font-variant-numeric:tabular-nums">{stat}</span>'
-                     f'<span style="flex:1 1 140px;font-size:14.5px;line-height:1.45;color:#3A3642">{stat_txt}</span></div>')
-    return f'''<div style="background:#F3F0E9;padding:24px;display:flex;flex-direction:column;gap:18px">
-          <div aria-hidden="true" style="width:120px;aspect-ratio:210/297;background:#fff;border:1px solid rgba(11,13,24,0.14);border-radius:4px;box-shadow:0 6px 18px rgba(11,13,24,0.10);padding:12px 11px;display:flex;flex-direction:column;justify-content:space-between">
-            <span style="font-size:7.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#585463">{cover_top}</span>
-            <span style="font-size:12px;font-weight:700;line-height:1.15;letter-spacing:-0.01em;color:#0B0D18">{cover_title}</span>
-            <span style="font-size:7.5px;color:#585463">{cover_foot}</span>
-          </div>
+                     f'<span style="flex:1 1 140px;align-self:center;font-size:14.5px;line-height:1.45;color:#3A3642">{stat_txt}</span></div>')
+    return f'''<div style="background:#F3F0E9;padding:28px;display:flex;flex-direction:column;gap:20px">
+          <img src="assets/{img}" alt="{alt}" width="140" height="198" loading="lazy" style="display:block;width:140px;height:198px;object-fit:cover;border-radius:4px;border:1px solid rgba(11,13,24,0.12);box-shadow:0 8px 22px rgba(11,13,24,0.12);background:#fff">
           <div>
-            <div style="font-size:18px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;margin-bottom:6px">{title}</div>
-            <div style="font-size:14px;line-height:1.5;color:#585463">{source}</div>
+            <div style="font-size:18px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;min-height:2.5em;margin-bottom:6px">{title}</div>
+            <div style="font-size:14px;line-height:1.5;color:#585463;min-height:4.5em">{source}</div>
           </div>
           {statblock}
         </div>'''
@@ -298,9 +294,9 @@ BODY = f'''<div style="background:#F3F0E9;min-height:100svh;overflow-x:hidden">
       <h2 style="margin:0 0 14px;font-size:clamp(30px,4.2vw,58px);line-height:1.03;letter-spacing:-0.04em;font-weight:600;text-wrap:pretty">Comprendre l’IA sans écran<span aria-hidden="true">*</span>, consolider les fondamentaux</h2>
       <p style="margin:0 0 28px;font-size:18px;line-height:1.6;color:#585463">Des ateliers qui s’inscrivent dans le respect des grands cadres de référence de l’usage de l’IA en éducation.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:rgba(11,13,24,0.14);border:1px solid rgba(11,13,24,0.14);border-radius:22px;overflow:hidden;margin-bottom:clamp(48px,6vw,72px)">
-        {cadre("Ministère de l’Éducation nationale", "L’IA en éducation&nbsp;: cadre d’usage", "Juin 2025", "Cadre d’usage de l’IA en éducation", "Ministère de l’Éducation nationale, juin 2025")}
-        {cadre("Gouvernement du Québec", "Cadre de référence de la compétence numérique", "Québec", "Cadre de référence de la compétence numérique", "Gouvernement du Québec", "12/12", "dimensions mobilisées par nos ateliers")}
-        {cadre("Pix", "Les compétences numériques en intelligence artificielle", "Version 2.0 · Mai 2026", "Les compétences numériques en intelligence artificielle", "Référentiel Pix, version 2.0, mai 2026", "33/41", "compétences de niveaux Novice et Indépendant couvertes ou amorcées par l’ensemble des ateliers CharabIA")}
+        {cadre("cadre-men.webp", "Couverture du document L’IA en éducation : cadre d’usage", "Cadre d’usage de l’IA en éducation", "Ministère de l’Éducation nationale, de l’Enseignement supérieur et de la Recherche, juin 2025")}
+        {cadre("cadre-quebec.webp", "Couverture du Cadre de référence de la compétence numérique", "Cadre de référence de la compétence numérique", "Gouvernement du Québec, 2026", "12/12", "dimensions mobilisées par nos ateliers")}
+        {cadre("cadre-pix.webp", "Couverture du référentiel Les compétences numériques en intelligence artificielle", "Les compétences numériques en intelligence artificielle", "Référentiel Pix, version 2.0, mai 2026", "33/41", "compétences de niveaux Novice et Indépendant couvertes ou amorcées par l’ensemble des ateliers CharabIA")}
       </div>
       <h3 style="margin:0 0 24px;font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-0.03em;font-weight:600;text-wrap:pretty">Trois fondamentaux travaillés en équipe, jeu après jeu.</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">
