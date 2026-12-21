@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation des animateurs · CharabIA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/icone-c.ico?v=3" sizes="48x48">
+<link rel="icon" href="/icone-c.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-c-180.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Habillage aligné sur le site CharabIA : bandeaux pleine largeur (dégradé bleu ou crème), séparés par un filet.
+   Boutons nuit sur crème, crème sur fond sombre. Le bleu est réservé aux petits titres et aux liens. */
+:root{
+  --nuit:#0B0D18;--creme:#F3F0E9;--sable:#EAE6DC;
+  --encre:#0B0D18;--encre-2:#585463;--trait:rgba(11,13,24,.14);--trait-fort:rgba(11,13,24,.28);
+  --accent:#1B45F2;--accent-clair:#A9BEFF;--accent-vif:#5C86FF;
+  --ok:#1E7A4B;--ok-fond:#E3F1E8;--ko:#B3261E;--ko-fond:#F8E4E2;
+  --display:"Archivo Black",system-ui,sans-serif;
+  --font:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-0.04em}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-0.04em}
+h3{font-size:22px;line-height:1.2;letter-spacing:-0.025em}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+.eyebrow{font-size:17px;font-weight:600;color:var(--accent)}
+.dark .eyebrow{color:rgba(243,240,233,.9)}
+.muted{color:var(--encre-2)}
+.dark .muted{color:rgba(243,240,233,.86)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--creme)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.measure{max-width:none}
+.lead{font-size:clamp(20px,2.3vw,30px);line-height:1.3;font-weight:500;letter-spacing:-0.022em}
+.warn{font-size:17px;line-height:1.5;color:rgba(243,240,233,.88);border-left:2px solid rgba(243,240,233,.6);padding-left:14px}
+details summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:12px}
+
+/* En-tête : la barre translucide du site */
+.nav-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:8px 20px;padding:12px 20px;min-height:64px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(11,13,24,.62);border-bottom:1px solid rgba(243,240,233,.1)}
+.nav-bar.solid{background:#0B0D18}
+.nav-logo{display:flex;align-items:center;margin-right:auto;text-decoration:none}
+.nav-link{color:rgba(243,240,233,.78);font-size:15.5px;font-weight:500;text-decoration:none;padding:10px 12px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.nav-link:hover{color:#F3F0E9;background:rgba(243,240,233,.1)}
+.nav-cta{color:#F3F0E9;font-size:15.5px;font-weight:600;text-decoration:none;padding:9px 20px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;background:rgba(243,240,233,.12);border:1px solid rgba(243,240,233,.35)}
+.nav-cta:hover{background:rgba(243,240,233,.22)}
+.wm{display:inline-flex;align-items:baseline;font-family:var(--display);line-height:.8;letter-spacing:-0.015em;color:var(--creme)}
+.wm .s6{font-size:.6em}.wm .s5{font-size:.55em}.wm .ac{color:var(--accent-vif)}.wm .ai{font-size:1.06em;color:var(--accent-vif)}
+.wm.sombre{color:var(--nuit)}.wm.sombre .ac,.wm.sombre .ai{color:var(--accent)}
+
+/* Bandeaux */
+main{padding:112px 0 88px}
+.stack{display:flex;flex-direction:column;gap:24px}
+.card{padding:56px 0;border-top:1px solid var(--trait)}
+#app>.card:first-child,#app>.stack>.card:first-child,#app>.stack>.stack:first-child+.card{border-top:0}
+#app>.stack:not(.card){gap:0}
+#app>.stack>.stack:first-child{padding-bottom:8px}
+.dark{position:relative;color:var(--creme);margin:0 calc(50% - 50vw);padding:clamp(88px,10vw,132px) max(24px,calc(50vw - 546px)) clamp(48px,5vw,64px);
+  background:#0b1a6e url(/assets/attestation-fond.jpg) center/cover no-repeat;overflow:hidden}
+.dark:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(5,6,12,.34) 0%,rgba(5,6,12,.38) 44%,rgba(5,6,12,.82) 100%)}
+.dark>*{position:relative;z-index:2}
+.dark>.sg{position:absolute;inset:0;z-index:0}
+.dark.full{min-height:100svh;justify-content:flex-end}
+.dark.full:last-child{margin-bottom:-88px}
+#app>.dark:first-child,#app>.stack>.dark:first-child{margin-top:-112px}
+#app>.stack>.dark:not(:first-child){margin-top:56px;margin-bottom:-88px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2,.profile,.scores,.ladder,.mods{display:grid;gap:1px;background:var(--trait);border:1px solid var(--trait);border-radius:22px;overflow:hidden}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid2>*{background:var(--creme);padding:32px 28px;border:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid transparent;background:var(--nuit);color:var(--creme);font-size:15.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:#262A3D}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{background:var(--sable);color:var(--encre-2);cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--encre);border-color:var(--trait-fort)}
+.btn.ghost:hover{background:var(--sable)}
+.dark .btn{background:var(--creme);color:var(--nuit)}
+.dark .btn:hover{background:#fff}
+.dark .btn.ghost{background:rgba(243,240,233,.1);color:var(--creme);border-color:rgba(243,240,233,.55)}
+.dark .btn.ghost:hover{background:rgba(243,240,233,.2)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:inherit}
+.dark a{color:var(--creme)}
+
+/* Formulaire */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:15px;font-weight:600}
+input,select{min-height:50px;border:1px solid var(--trait-fort);border-radius:12px;padding:0 14px;background:#FBFAF7;color:var(--encre)}
+input:focus,select:focus{border-color:var(--nuit);outline:none;box-shadow:0 0 0 3px rgba(27,69,242,.2)}
+.err{color:var(--ko);font-size:15px;min-height:20px}
+.hint{font-size:14px;color:var(--encre-2)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:400;line-height:1.5}
+.check input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--nuit)}
+
+/* Étapes de l'accueil */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:12px}
+.step{border-top:1px solid rgba(243,240,233,.4);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.step b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.step strong{font-size:17px;font-weight:600}
+.step span{font-size:15px;color:rgba(243,240,233,.86)}
+.tagline{font-size:14px;font-weight:600}
+.tagline.free{color:var(--encre-2)}
+.tagline.count{color:var(--accent)}
+.dark .tagline.free{color:rgba(243,240,233,.7)}
+.dark .tagline.count{color:var(--accent-clair)}
+
+/* Questions */
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.chip{font-size:15px;font-weight:600}
+.lvlchip{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--encre)}
+.lvlchip .pips{display:inline-flex;gap:3px}
+.lvlchip .pips i{width:16px;height:6px;border-radius:2px;background:var(--trait-fort)}
+.lvlchip .pips i.on{background:var(--nuit)}
+.progress{flex:1;min-width:120px;height:4px;background:var(--trait);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--nuit);border-radius:99px;transition:width .25s}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.timer.low{color:var(--ko)}
+.comp{font-size:15px;color:var(--encre-2);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.scenario{background:var(--sable);border-radius:12px;padding:14px 16px;font-size:16px}
+.prompt{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600;letter-spacing:-0.03em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:16px 18px;border-radius:14px;border:1px solid var(--trait-fort);background:#FBFAF7;color:var(--encre);font-size:16.5px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--nuit)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--trait-fort);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--encre-2)}
+.opt.sel{border-color:var(--nuit);background:var(--sable)}
+.opt.sel .k{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+.opt.good{border-color:var(--ok);background:var(--ok-fond)}
+.opt.good .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--ko-fond)}
+.opt.bad .k{background:var(--ko);border-color:var(--ko);color:#fff}
+.opt[disabled]{cursor:default}
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--trait)}
+.sortrow:last-child{border-bottom:0}
+.sortbox{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.seg{display:flex;border:1px solid var(--trait-fort);border-radius:99px;overflow:hidden;background:#FBFAF7}
+.seg button{border:0;background:transparent;padding:8px 14px;min-height:44px;font-size:14.5px;cursor:pointer;color:var(--encre-2)}
+.seg button+button{border-left:1px solid var(--trait-fort)}
+.seg button.on{background:var(--nuit);color:var(--creme)}
+.seg button.good{background:var(--ok);color:#fff}
+.seg button.bad{background:var(--ko);color:#fff}
+.seg button[disabled]{cursor:default}
+.tag-ok,.tag-ko{font-size:14px;font-weight:600}
+.tag-ok{color:var(--ok)}.tag-ko{color:var(--ko)}
+.pieces{display:flex;flex-direction:column;gap:8px}
+.piece{text-align:left;padding:12px 14px;min-height:48px;border-radius:12px;border:1px dashed var(--trait-fort);background:#FBFAF7;cursor:pointer;color:var(--encre);font-size:15.5px}
+.piece:hover:not([disabled]){border-color:var(--nuit)}
+.built{min-height:64px;border-radius:14px;background:var(--sable);padding:12px;display:flex;flex-direction:column;gap:8px}
+.built .piece{border-style:solid}
+.built .num{font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.empty{color:var(--encre-2);font-size:15px;padding:8px 4px}
+.slot{display:flex;flex-direction:column;gap:8px}
+.slot h4{margin:0;font-size:15px;font-weight:600;color:var(--encre-2)}
+.slot .opts{gap:8px}
+.slot .opt{min-height:48px;padding:12px 14px}
+.preview{background:var(--nuit);color:var(--creme);border-radius:14px;padding:16px 18px;font-size:16px}
+.preview .ph{color:rgba(243,240,233,.6)}
+.feedback{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.feedback.good{background:var(--ok-fond)}
+.feedback.bad{background:var(--ko-fond)}
+.feedback strong{font-size:17px;display:inline-flex;gap:6px;align-items:center}
+.refs{display:flex;gap:6px;flex-wrap:wrap}
+.ref{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--trait-fort);color:var(--encre-2)}
+
+/* Positionnement */
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--trait-fort);display:grid;place-items:center;color:#fff}
+.dots i.cur{border-color:var(--nuit);border-width:2px}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}
+.dots i.ko{background:var(--ko);border-color:var(--ko)}
+.dots i.pop{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.streak{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.profile{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pcard{background:var(--creme);padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.pcard .n{font-size:15px;font-weight:600;color:var(--accent)}
+.pcard h3{font-size:19px}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gauge i{height:8px;border-radius:2px;background:var(--trait);transform-origin:left}
+.gauge i.on{background:var(--nuit);animation:fill .45s ease-out both}
+.gauge i.on:nth-child(2){animation-delay:.15s}.gauge i.on:nth-child(3){animation-delay:.3s}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lvltxt{font-size:15px;font-weight:600}
+.lk{font-size:15.5px;font-weight:600;color:var(--encre);text-underline-offset:4px}
+.bigscore{font-family:var(--display);font-size:clamp(64px,10vw,120px);line-height:.85;letter-spacing:-0.03em}
+
+/* Parcours linéaire */
+.steplist{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait)}
+.st{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--trait);color:var(--encre-2)}
+.st .sn{font-family:var(--display);font-size:30px;line-height:1;color:var(--trait-fort)}
+.st h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-0.03em;color:var(--encre-2)}
+.st.done .sn,.st.cur .sn,.st.done h3,.st.cur h3{color:var(--encre)}
+.st .lk{font-size:15.5px;font-weight:600;color:var(--encre)}
+/* Modules */
+.mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mod{background:var(--creme);padding:32px 28px;color:var(--encre);display:flex;flex-direction:column;gap:12px;min-height:240px;text-decoration:none;transition:background .2s}
+a.mod:hover{background:var(--sable)}
+.mod .n{font-size:15px;font-weight:600;color:var(--accent)}
+.mod h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-0.03em}
+.mod p{font-size:15.5px;color:var(--encre-2)}
+.mod .state{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.mod.locked{border:1px dashed var(--trait-fort);border-radius:22px;margin-top:24px;min-height:0}
+.trio{display:flex;gap:6px;flex-wrap:wrap}
+.trio span{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--trait-fort);color:var(--encre-2)}
+.trio span.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+.meter{display:flex;flex-direction:column;gap:10px}
+.meter .bar{position:relative;height:10px;border-radius:99px;background:var(--trait);overflow:visible}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--nuit);border-radius:99px}
+.meter .bar b{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--accent)}
+
+/* Notions : une liste à filets, comme les ateliers du site */
+.notions{display:flex;flex-direction:column;border-top:1px solid var(--trait)}
+.notion{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.6fr);gap:8px 28px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--trait)}
+.notion .num{font-family:var(--display);font-size:26px;line-height:1}
+.notion h3{font-size:21px;color:var(--accent)}
+.notion p{font-size:16px;line-height:1.6;color:var(--encre-2)}
+.notion .lvltxt{grid-column:3}
+.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rung{background:var(--creme);padding:24px;display:flex;flex-direction:column;gap:6px}
+.rung b{font-size:17px}
+.rung span{font-size:15px;color:var(--encre-2)}
+.rules{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none;max-width:68ch}
+.rules li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.rules li svg{display:none}
+.rules li{padding-left:18px;position:relative}
+.rules li:before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:currentColor}
+
+/* Bilan par compétence */
+.comps{display:flex;flex-direction:column;border-top:1px solid var(--trait)}
+.crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(140px,1fr) 130px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--trait)}
+.crow .lvltxt{text-align:right}
+.review{display:flex;flex-direction:column;border-top:1px solid var(--trait)}
+.rv{padding:20px 0;border-bottom:1px solid var(--trait);display:flex;flex-direction:column;gap:8px}
+.rv .ans{font-size:16px}
+.scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scores.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.score{background:var(--creme);padding:26px 24px}
+.score b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.score span{font-size:15px;color:var(--encre-2)}
+
+/* Fenêtre d'alerte */
+.modal{position:fixed;inset:0;background:rgba(11,13,24,.72);display:grid;place-items:center;padding:20px;z-index:30}
+.modal .card{max-width:540px;background:var(--creme);border:0;border-radius:22px;padding:32px}
+.banner{background:var(--sable);border-radius:12px;padding:12px 16px;font-size:15px;display:flex;gap:10px;align-items:center;max-width:760px}
+.dark .banner{background:rgba(243,240,233,.14);color:var(--creme)}
+
+/* Attestation : même composition que l'accueil du site (dégradé bleu, voile sombre, grand logo, texte en bas) */
+.attest{position:relative;aspect-ratio:297/210;border-radius:8px;overflow:hidden;color:var(--creme);container-type:inline-size;
+  background:#0b1a6e url(/assets/attestation-fond.jpg) center/cover no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.attest:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,6,12,.34) 0%,rgba(5,6,12,.38) 44%,rgba(5,6,12,.8) 100%)}
+.attest .in{position:relative;height:100%;box-sizing:border-box;padding:5.2cqw 6cqw 4.4cqw;display:flex;flex-direction:column}
+.attest .top{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;font-size:max(11px,1.35cqw);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,240,233,.78)}
+.attest .top b{font-family:var(--display);font-weight:400;letter-spacing:.06em;color:var(--creme);margin-left:.8em}
+.attest .logo-xl{margin-top:4cqw;display:flex;align-items:baseline;font-family:var(--display);font-size:13.5cqw;line-height:.78;letter-spacing:-0.02em;text-shadow:.03em .04em 0 #93A9F7}
+.attest .logo-xl .s6{font-size:.6em}.attest .logo-xl .s5{font-size:.55em}.attest .logo-xl .ai{font-size:1.06em;color:var(--accent-vif)}.attest .logo-xl .ac{color:var(--accent-vif)}
+.attest .txt{margin-top:auto;display:flex;flex-direction:column;gap:1.1cqw;max-width:80cqw}
+.attest .lead{font-size:max(12px,1.7cqw);color:rgba(243,240,233,.75)}
+.attest .who{font-size:max(26px,5cqw);line-height:1.02;font-weight:600;letter-spacing:-0.03em}
+.attest .title{font-size:max(15px,2.5cqw);line-height:1.25;font-weight:500;letter-spacing:-0.022em}
+.attest .facts{margin-top:3cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw}
+.attest .fact{border-top:1px solid rgba(243,240,233,.45);padding-top:1cqw;display:flex;flex-direction:column;gap:.3cqw}
+.attest .fact span{font-size:max(10px,1.15cqw);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,240,233,.72)}
+.attest .fact b{font-size:max(13px,1.9cqw);font-weight:600}
+.attest .foot{margin-top:2.4cqw;display:flex;justify-content:space-between;gap:2cqw;font-size:max(10px,1.2cqw);color:rgba(243,240,233,.72)}
+
+table.dash{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.dash th{text-align:left;font-size:14px;color:var(--encre-2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--trait-fort);white-space:nowrap}
+table.dash td{padding:10px 12px;border-bottom:1px solid var(--trait);vertical-align:top}
+table.dash td.num,table.dash th.num{text-align:right}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nuit);color:var(--creme);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:40}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+footer{border-top:1px solid var(--trait);padding:28px 0 44px;font-size:14px;color:var(--encre-2)}
+footer a{color:var(--encre-2)}
+.legal h3{margin-top:12px}
+.legal p,.legal li{max-width:70ch;color:var(--encre-2)}
+
+@media (max-width:760px){
+  .steps,.profile{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mods,.grid2{grid-template-columns:1fr}
+  .attest{aspect-ratio:auto;min-height:520px}
+  .attest .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .form,.ladder,.scores,.steps{grid-template-columns:1fr}
+  .crow{grid-template-columns:1fr auto}
+  .notion{grid-template-columns:40px 1fr}
+  .notion p,.notion .lvltxt{grid-column:2}
+  .crow .gauge{grid-column:1/-1;order:3}
+  .sortrow{grid-template-columns:1fr}
+  .card{padding:28px 0}
+  .dark{padding-top:72px}
+  .nav-link{display:none}
+}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  header.top,footer,.toast,.noprint,.confetti,.modal,main>.wrap>.stack>*:not(.attest){display:none!important}
+  html,body{background:#fff}
+  main{padding:0}.wrap{max-width:none;padding:0}
+  .attest{border-radius:0;width:297mm;height:210mm;aspect-ratio:auto;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.toc{display:grid;gap:36px}
+.sec h3{font-size:20px;margin-bottom:12px}
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(11,13,24,.1);border-radius:8px;overflow:hidden}
+.lessons li{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--creme,#F3F0E9);padding:16px 20px;min-height:56px}
+.lessons li a{color:inherit;text-decoration:none;font-weight:500;flex:1}
+.lessons li a:hover{color:#1B45F2}
+.lessons li em{font-style:normal;font-size:14px;color:#585463;white-space:nowrap}
+.lessons li.ok em{color:#1B45F2;font-weight:500}
+.lessons li.soon{color:#8a8693}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.keys li{padding-left:22px;position:relative;line-height:1.6}
+.keys li:before{content:"";position:absolute;left:2px;top:.7em;width:7px;height:7px;border-radius:50%;background:#1B45F2}
+.video{margin:0;display:grid;gap:12px}
+.video figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.video figcaption span{font-size:14px;color:#585463}
+.video .vtag{color:#1B45F2!important;font-weight:500}
+.frame{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0B0D18}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.more{border-top:1px solid rgba(11,13,24,.12);padding-top:20px}
+.more summary{font-weight:500;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.more[open] summary{margin-bottom:20px}
+.eps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(11,13,24,.1);border-radius:8px;overflow:hidden}
+.ep{background:var(--creme,#F3F0E9);padding:24px;display:grid;gap:10px;align-content:start}
+.ep .num{font-family:'Archivo Black',system-ui,sans-serif;font-size:28px;color:#1B45F2;line-height:1}
+.ep h3{font-size:19px}
+.ep p{margin:0;line-height:1.55}
+@media (max-width:640px){.eps{grid-template-columns:1fr}.lessons li{padding:14px 16px}}
+</style>
+</head>
+<body>
+<nav class="nav-bar" aria-label="Navigation de la formation">
+  <a href="#/" class="nav-logo" aria-label="CharabIA, accueil de la formation"><span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span></a>
+  <a href="/" class="nav-link" id="navsite">Retour au site</a>
+</nav>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>CharabIA · Formation des animateurs</span><span>Vidéos : 3Blue1Brown (Grant Sanderson)</span></div></footer>
+<script>(function(){
+"use strict";
+var STOCK="charabia-benevoles-v1", SEUIL=80;
+var app=document.getElementById("app");
+
+/* ============ Contenu du cours ============ */
+function V(id,titre,duree,facultatif){return {type:"video",id:id,titre:titre,duree:duree,facultatif:!!facultatif};}
+function P(items){return {type:"points",items:items};}
+function T(txt){return {type:"lead",txt:txt};}
+function E(liste){return {type:"epreuves",liste:liste};}
+
+var Q_IA=[{"id": "m1a", "theme": "moteur", "type": "choice", "prompt": "Que désigne l’expression « grand modèle de langage » (LLM) ?", "options": ["Un moteur de recherche qui interroge le web en temps réel", "Un programme entraîné sur d’immenses corpus de textes pour prédire du texte", "Une base de données de réponses rédigées par des experts", "Un logiciel de traduction qui applique des règles de grammaire"], "answer": 1, "explain": "Un grand modèle de langage apprend des régularités statistiques dans d’immenses volumes de textes. À l’usage, il produit du texte en prédisant la suite la plus probable.", "refs": ["tech", "aia3"], "competence": "m1c1", "niveau": 1, "niveauLibelle": "Débutant", "usage": "entrainement"}, {"id": "m1b", "theme": "moteur", "type": "choice", "prompt": "Concrètement, comment un assistant comme Copilot rédige-t-il sa réponse ?", "options": ["Il choisit, fragment après fragment, une suite probable", "Il recopie la page web la plus pertinente qu’il trouve", "Il assemble des phrases préenregistrées par Microsoft selon le sujet détecté", "Il raisonne comme un humain puis rédige le résultat"], "answer": 0, "explain": "Le modèle génère sa réponse pas à pas. À chaque étape, il calcule une probabilité pour chaque fragment possible et en retient un.", "refs": ["tech"], "competence": "m1c1", "niveau": 1, "niveauLibelle": "Débutant", "usage": "evaluation"}, {"id": "m1c", "theme": "moteur", "type": "choice", "prompt": "Qu’est-ce qu’un « token » pour un modèle de langage ?", "options": ["Un jeton d’accès qui protège la connexion à l’outil pendant la session", "Un crédit payant consommé à chaque question posée", "Un fragment de texte : un mot, une partie de mot ou un signe", "Une phrase complète que le modèle analyse d’un bloc avant de répondre"], "answer": 2, "explain": "Le modèle ne lit ni lettres ni phrases : il découpe le texte en fragments appelés tokens. Ses limites et ses coûts se comptent en tokens.", "refs": ["tech"], "competence": "m1c2", "niveau": 1, "niveauLibelle": "Débutant", "usage": "evaluation"}, {"id": "m1e", "theme": "moteur", "type": "choice", "prompt": "Qu’appelle-t-on une « hallucination » ?", "options": ["Une réponse inventée mais présentée comme un fait", "Une image générée à partir d’une description écrite par l’utilisateur", "Un refus de répondre déclenché par les filtres de sécurité de l’éditeur", "Une réponse trop longue qui s’éloigne progressivement du sujet posé"], "answer": 0, "explain": "Une hallucination est une information fausse formulée avec la même aisance qu’une information juste : une source, un chiffre, une citation.", "refs": ["owasp9", "dc12"], "competence": "m1c4", "niveau": 1, "niveauLibelle": "Débutant", "usage": "evaluation"}, {"id": "m1h", "theme": "moteur", "type": "choice", "prompt": "Que règle le paramètre de « température » d’un modèle ?", "options": ["La vitesse à laquelle le modèle produit sa réponse", "La part de hasard dans le choix des mots suivants", "La longueur maximale de la réponse produite", "Le niveau de politesse du ton employé"], "answer": 1, "explain": "Une température basse privilégie les mots les plus probables : réponses plus prévisibles. Une température haute laisse plus de place à des choix moins probables : réponses plus variées.", "refs": ["techSamp"], "competence": "m1c3", "niveau": 2, "niveauLibelle": "Intermédiaire", "usage": "evaluation"}, {"id": "m1i", "theme": "moteur", "type": "choice", "prompt": "Qu’est-ce que la « fenêtre de contexte » ?", "options": ["La quantité de texte que le modèle prend en compte à la fois", "La zone de l’écran où s’affiche la conversation et les fichiers joints", "La période pendant laquelle l’historique est conservé", "Le nombre de personnes qui peuvent travailler en même temps sur l’outil"], "answer": 0, "explain": "La fenêtre de contexte se mesure en tokens : consigne, documents joints, historique et réponse. Au-delà, une partie du texte n’est plus prise en compte.", "refs": ["techCtx"], "competence": "m1c2", "niveau": 2, "niveauLibelle": "Intermédiaire", "usage": "evaluation"}, {"id": "m1q", "theme": "moteur", "type": "choice", "prompt": "Après le pré-entraînement, pourquoi les éditeurs ajustent-ils un modèle avec des retours humains ?", "options": ["Pour lui apprendre les faits survenus après la date de coupure de ses données", "Pour qu’il suive les consignes et réponde de façon utile", "Pour réduire la taille du modèle et son coût d’usage", "Pour lui permettre de naviguer seul sur internet et de vérifier ses réponses"], "answer": 1, "explain": "Le pré-entraînement apprend à prédire du texte. L’ajustement par retours humains apprend à suivre des consignes et à refuser certaines demandes. Il n’ajoute pas de connaissances récentes.", "refs": ["tech"], "competence": "m1c5", "niveau": 3, "niveauLibelle": "Expert", "usage": "evaluation"}, {"id": "m1g", "theme": "moteur", "type": "choice", "prompt": "Vrai ou faux : quand vous discutez avec un assistant, le modèle apprend en direct de vos messages et se modifie.", "options": ["Vrai", "Faux"], "answer": 1, "explain": "Pendant l’utilisation, les paramètres du modèle ne changent pas. Certains outils gardent une mémoire des échanges, mais c’est une fonction à part, pas un réentraînement.", "refs": ["tech"], "competence": "m1c5", "niveau": 1, "niveauLibelle": "Débutant", "usage": "entrainement"}].concat([
+ {type:"choice",prompt:"Dans la vidéo sur les réseaux de neurones, comment un réseau apprend-il ?",options:["En ajustant ses paramètres pour réduire son erreur sur des exemples","En recopiant les réponses saisies par des programmeurs","En cherchant la bonne réponse sur internet","En mémorisant chaque question qu’on lui pose"],answer:0,explain:"L’apprentissage ajuste petit à petit les poids du réseau pour réduire une mesure d’erreur calculée sur des exemples. C’est la descente de gradient."},
+ {type:"choice",prompt:"À quoi sert le mécanisme d’attention dans un transformeur ?",options:["À permettre à chaque mot de tenir compte des autres mots du texte","À vérifier que la réponse est vraie avant de l’afficher","À choisir la langue de la réponse","À limiter la longueur de la réponse"],answer:0,explain:"L’attention ajuste la représentation de chaque mot en fonction du contexte : « avocat » ne veut pas dire la même chose près de « tribunal » ou près de « salade »."}
+]);
+var Q_AT=[
+ {type:"choice",prompt:"Quelle épreuve de Koh LantIA montre que la qualité d’un prompt détermine la qualité de la réponse ?",options:["Le Grimoire des Invocations","La Carte des Savoirs Engloutis","Le Temple des Algorithmes","Les Chroniques du Trésor Invisible"],answer:0,explain:"Les élèves associent des cartes pour former des paires prompt et réponse."},
+ {type:"choice",prompt:"Dans quelle épreuve de Koh LantIA les élèves font-ils des mots croisés sur le vocabulaire de l’IA ?",options:["La Carte des Savoirs Engloutis","Le Grimoire des Invocations","Le Temple des Algorithmes","Les Chroniques du Trésor Invisible"],answer:0,explain:"Ils restituent les notions clés (algorithme, données, entraînement, prompt) vues en début d’atelier."},
+ {type:"choice",prompt:"Que doit retenir un élève après le Temple des Algorithmes ?",options:["Une machine calcule mais ne comprend pas","Une IA ne se trompe jamais en mathématiques","Il faut toujours demander à l’IA","Les mathématiques ne servent plus à rien"],answer:0,explain:"L’énigme apprend à savoir quand demander de l’aide et quand réfléchir par soi-même."},
+ {type:"choice",prompt:"Dans SpatIAl, qu’apprend le jeu Trajectoire ?",options:["Si les données de départ sont fausses, le résultat l’est aussi","Une IA connaît toujours le bon chemin","Les étoiles servent à entraîner les modèles","Il faut éviter les données"],answer:0,explain:"Une IA relie des données pour retrouver un chemin ou faire une prédiction. Des données fausses donnent un résultat faux."},
+ {type:"choice",prompt:"Quel jeu des deux ateliers sert à faire repérer les stéréotypes et les biais ?",options:["La génération d’une image à partir d’un récit lu à voix haute","Les mots croisés","L’énigme mathématique","Le tri des réponses corrompues"],answer:0,explain:"Les Chroniques du Trésor Invisible (Koh LantIA) et Mémoire visuelle (SpatIAl) font débattre des biais visibles dans les images générées."}
+];
+
+var SECTIONS=[
+ {id:"intro",titre:"Introduction",lecons:[
+  {id:"bienvenue",titre:"Bienvenue chez les animateurs",duree:5,blocs:[
+   T("Vous allez animer des ateliers CharabIA auprès de collégiens."),
+   P(["Notre mission : former les citoyens de demain à l’intelligence artificielle, pour que l’IA ne creuse pas davantage les inégalités.",
+      "Un atelier dure 2 heures, pour 15 élèves, autour d’un plateau de jeu sans écran : la BoxIA.",
+      "Deux ateliers existent aujourd’hui : Koh LantIA et SpatIAl.",
+      "Ce cours a trois parties : comprendre l’IA, connaître les ateliers, puis les animer. Il se termine par un quiz et un badge."])]}
+ ]},
+ {id:"ia",titre:"Comprendre l’IA générative",quiz:{id:"quiz-ia",titre:"Quiz · Comprendre l’IA générative",questions:Q_IA},lecons:[
+  {id:"llm",titre:"Ce qu’est un grand modèle de langage",duree:15,blocs:[
+   T("Un grand modèle de langage prédit le mot suivant, encore et encore."),
+   V("LPZh9BOjkQs","Large Language Models explained briefly","8 min"),
+   P(["Pour un texte donné, le modèle calcule une probabilité pour chaque mot qui pourrait venir ensuite.",
+      "Ses réglages, appelés paramètres, se comptent en centaines de milliards. Personne ne les règle à la main : ils sont ajustés pendant l’entraînement sur d’immenses quantités de texte.",
+      "Un second entraînement, avec des retours humains, lui apprend à répondre comme un assistant utile.",
+      "Le modèle tire chaque mot parmi les plus probables : la même question peut donc donner des réponses différentes. Un réglage, la température, dose cette part de hasard.",
+      "Le texte est découpé en tokens, des morceaux de mots. Le modèle ne lit qu’un nombre limité de tokens à la fois : c’est sa fenêtre de contexte."])]},
+  {id:"neurones",titre:"Les réseaux de neurones",duree:20,blocs:[
+   T("Un réseau de neurones apprend en corrigeant ses erreurs, un petit pas à la fois."),
+   P(["Un réseau est fait de couches de « neurones » : chacun contient un nombre, calculé à partir de la couche précédente.",
+      "Les connexions entre neurones ont des poids. Ce sont eux qui changent pendant l’apprentissage.",
+      "Pour apprendre, on mesure l’erreur du réseau sur des exemples, puis on ajuste les poids pour la réduire : c’est la descente de gradient, comme une bille qui descend une pente.",
+      "La rétropropagation calcule dans quel sens ajuster chaque poids."]),
+   V("aircAruvnKk","But what is a neural network?","19 min",true),
+   V("IHZwWFHWa-w","Gradient descent, how neural networks learn","21 min",true),
+   V("Ilg3gGewQ5U","What is backpropagation really doing?","14 min",true)]},
+  {id:"transformeurs",titre:"Transformeurs et attention",duree:15,blocs:[
+   T("Les modèles de langage actuels reposent sur une architecture appelée transformeur."),
+   P(["Le texte est découpé en morceaux, les tokens. Chacun devient une longue liste de nombres qui représente son sens.",
+      "L’attention permet à chaque token de tenir compte des autres : « avocat » n’a pas le même sens près de « tribunal » ou près de « salade ».",
+      "Ces opérations sont répétées dans de nombreuses couches. À la fin, le modèle obtient une probabilité pour chaque token suivant."]),
+   V("wjZofJX0v4M","Transformers, the tech behind LLMs","27 min",true),
+   V("eMlx5fFNoYc","Attention in transformers, step-by-step","26 min",true)]},
+  {id:"limites",titre:"Capacités et limites",duree:10,blocs:[
+   T("Plausible n’est pas vrai : c’est le message central de nos ateliers."),
+   P(["Le modèle optimise la vraisemblance, pas l’exactitude. Il peut inventer une source, un chiffre ou une citation avec aplomb.",
+      "Il reproduit les déséquilibres de ses données : des biais et des stéréotypes, visibles notamment dans les images générées.",
+      "Ses connaissances s’arrêtent à une date, et il ne se modifie pas pendant la conversation.",
+      "Ce qu’on lui confie peut sortir de notre contrôle : jamais de données personnelles dans un outil grand public."])]},
+  {id:"expliquer",titre:"Expliquer l’IA à des élèves de 6e",duree:10,blocs:[
+   T("Les élèves utilisent déjà ces outils. Notre rôle : leur faire comprendre ce qui se passe derrière."),
+   P(["Partez d’un jeu : faites compléter une phrase à la classe. Les élèves devinent le mot le plus probable, comme le modèle.",
+      "Utilisez les mots de la Carte des Savoirs Engloutis : algorithme, données, entraînement, prompt. Ce sont ceux que les élèves doivent retrouver.",
+      "Ramenez chaque épreuve à une idée simple : une machine calcule mais ne comprend pas, une IA peut se tromper, la qualité du prompt compte, l’IA n’est pas neutre."])]}
+ ]},
+ {id:"ateliers",titre:"Les ateliers CharabIA",quiz:{id:"quiz-at",titre:"Quiz · Les ateliers",questions:Q_AT},lecons:[
+  {id:"kohlantia",titre:"Koh LantIA : les épreuves",duree:10,blocs:[
+   T("Les élèves deviennent les aventuriers de l’île de Koh LantIA. Ils déjouent les pièges et réussissent chaque épreuve."),
+   E([["La Carte des Savoirs Engloutis","Des mots croisés sur le vocabulaire de l’IA.","Restituer les notions clés de l’IA (algorithme, données, entraînement, prompt) discutées en début d’atelier."],
+      ["Le Grimoire des Invocations","Associer des cartes pour former des paires cohérentes.","Associer un prompt à sa réponse. La qualité d’un prompt détermine la qualité de la réponse."],
+      ["Le Temple des Algorithmes","Une énigme mathématique à résoudre en équipe.","Une machine calcule mais ne comprend pas. Savoir quand demander de l’aide et quand réfléchir par soi-même."],
+      ["Les Chroniques du Trésor Invisible","Générer une image à partir d’un récit lu à voix haute.","Élaborer un prompt complet, puis détecter les stéréotypes et les biais produits par l’IA et en débattre."]])]},
+  {id:"spatial",titre:"SpatIAl : les épreuves",duree:10,blocs:[
+   T("Une tempête a corrompu VEGA, l’intelligence artificielle de la station. Les élèves la remettent en état, jeu après jeu."),
+   E([["Trajectoire","Retrouver la trajectoire qui relie la station spatiale à la Terre grâce aux étoiles.","Une IA relie des données pour retrouver un chemin ou faire une prédiction. Si les données de départ sont fausses, le résultat l’est aussi."],
+      ["Fiabilité","Analyser des réponses produites par l’IA et écarter les réponses corrompues.","Une IA peut produire des réponses inexactes, voire fausses. Il faut vérifier et mobiliser son esprit critique."],
+      ["Déduction","Résoudre une énigme mathématique en suivant les indices et les relances d’un guidage tutoré.","Développer un raisonnement progressif pour contrôler chaque réponse."],
+      ["Mémoire visuelle","Générer une image à partir d’un récit lu à voix haute.","Élaborer un prompt complet, puis détecter les stéréotypes et les biais produits par l’IA et en débattre."]])]},
+  {id:"preparer",titre:"Préparer l’atelier",bientot:true},
+  {id:"animer",titre:"Animer les deux heures",bientot:true},
+  {id:"conclure",titre:"Conclure et faire le bilan",bientot:true}
+ ]}
+];
+var FINAL={id:"final",titre:"Quiz final",questions:Q_IA.slice(0,6).concat(Q_AT.slice(0,4))};
+
+/* ============ Outils ============ */
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function go(h){if(location.hash===h) route(); else location.hash=h;}
+function top(){window.scrollTo({top:0,behavior:"auto"});}
+var S; try{S=JSON.parse(localStorage.getItem(STOCK))||{};}catch(e){S={};}
+S.vu=S.vu||{}; S.quiz=S.quiz||{};
+function save(){try{localStorage.setItem(STOCK,JSON.stringify(S));}catch(e){}}
+function newId(){var A="23456789ABCDEFGHJKMNPQRSTVWXYZ",b=new Uint8Array(8),s="";crypto.getRandomValues(b);for(var i=0;i<8;i++)s+=A[b[i]%A.length];return "ANIM-"+new Date().getFullYear()+"-"+s.slice(0,4)+"-"+s.slice(4);}
+
+/* Liste ordonnée des étapes (leçons disponibles, quiz de section, quiz final, badge) */
+var STEPS=[];
+SECTIONS.forEach(function(sec){
+  sec.lecons.forEach(function(l){ if(!l.bientot) STEPS.push({type:"lecon",sec:sec,l:l,href:"#/lecon/"+l.id,id:l.id}); });
+  if(sec.quiz) STEPS.push({type:"quiz",sec:sec,q:sec.quiz,href:"#/quiz/"+sec.quiz.id,id:sec.quiz.id});
+});
+STEPS.push({type:"quiz",q:FINAL,href:"#/quiz/final",id:"final"});
+function done(st){return st.type==="lecon"?!!S.vu[st.id]:!!(S.quiz[st.id]&&S.quiz[st.id].ok);}
+function nextStep(){for(var i=0;i<STEPS.length;i++) if(!done(STEPS[i])) return STEPS[i]; return {href:"#/badge",id:"badge"};}
+function stepIndex(id){for(var i=0;i<STEPS.length;i++) if(STEPS[i].id===id) return i; return -1;}
+function minutes(){var m=0;SECTIONS.forEach(function(s){s.lecons.forEach(function(l){m+=l.duree||0;});});return m;}
+
+/* ============ Accueil et sommaire ============ */
+function screenHome(){
+  var nx=nextStep(), started=Object.keys(S.vu).length>0;
+  var rows=SECTIONS.map(function(sec,si){
+    return '<div class="sec"><h3>'+(si+1)+'. '+esc(sec.titre)+'</h3><ol class="lessons">'+
+      sec.lecons.map(function(l){var ok=S.vu[l.id];
+        return '<li class="'+(l.bientot?"soon":(ok?"ok":""))+'">'+(l.bientot?'<span>'+esc(l.titre)+'</span><em>Bientôt</em>':'<a href="#/lecon/'+l.id+'">'+esc(l.titre)+'</a><em>'+(ok?"Vue":(l.duree?l.duree+" min":""))+'</em>')+'</li>';}).join("")+
+      (sec.quiz?'<li class="'+(S.quiz[sec.quiz.id]&&S.quiz[sec.quiz.id].ok?"ok":"")+'"><a href="#/quiz/'+sec.quiz.id+'">'+esc(sec.quiz.titre)+'</a><em>'+(S.quiz[sec.quiz.id]?S.quiz[sec.quiz.id].score+" %":"Quiz")+'</em></li>':'')+
+    '</ol></div>';}).join("")+
+    '<div class="sec"><h3>4. Conclusion</h3><ol class="lessons"><li class="'+(S.quiz.final&&S.quiz.final.ok?"ok":"")+'"><a href="#/quiz/final">Quiz final</a><em>'+(S.quiz.final?S.quiz.final.score+" %":SEUIL+" % pour le badge")+'</em></li><li><a href="#/badge">Badge Animateur CharabIA</a><em>'+(S.badge?"Obtenu":"")+'</em></li></ol></div>';
+  app.innerHTML='<div class="stack">'+
+    '<section class="dark stack full" style="gap:26px"><span class="eyebrow">Formation des bénévoles</span><h1>Animer un atelier CharabIA</h1>'+
+    '<p class="lead">Comprendre l’IA, connaître nos ateliers, les animer avec assurance. Environ '+Math.round(minutes()/10)*10+' minutes, plus les vidéos d’approfondissement.</p>'+
+    '<div class="row"><a class="btn" href="'+nx.href+'">'+(started?"Reprendre":"Commencer le cours")+'</a></div></section>'+
+    '<section class="card stack"><h2>Sommaire</h2><div class="toc">'+rows+'</div></section></div>';
+}
+
+/* ============ Leçon ============ */
+function blocHtml(b){
+  if(b.type==="lead") return '<p class="lead">'+esc(b.txt)+'</p>';
+  if(b.type==="points") return '<ul class="keys">'+b.items.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
+  if(b.type==="video") return '<figure class="video"><figcaption><span class="vtag">'+(b.facultatif?"Approfondissement":"À regarder")+'</span><b>'+esc(b.titre)+'</b><span>3Blue1Brown · '+b.duree+' · en anglais, sous-titres disponibles</span></figcaption>'+
+    '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+b.id+'?rel=0&cc_load_policy=1&hl=fr&cc_lang_pref=fr" title="'+esc(b.titre)+' (3Blue1Brown)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
+  if(b.type==="epreuves") return '<div class="eps">'+b.liste.map(function(e,k){return '<div class="ep"><span class="num">'+(k+1)+'</span><h3>'+esc(e[0])+'</h3><p><b>Le jeu.</b> '+esc(e[1])+'</p><p><b>Ce que l’élève apprend.</b> '+esc(e[2])+'</p></div>';}).join("")+'</div>';
+  return "";
+}
+function screenLecon(id){
+  var st=null;STEPS.forEach(function(x){if(x.id===id)st=x;}); if(!st) return go("#/");
+  var l=st.l, sec=st.sec, i=stepIndex(id), nx=STEPS[i+1];
+  var vids=l.blocs.filter(function(b){return b.type==="video"&&b.facultatif;});
+  var main=l.blocs.filter(function(b){return !(b.type==="video"&&b.facultatif);});
+  app.innerHTML='<div class="stack"><section class="stack" style="gap:12px"><span class="eyebrow">'+esc(sec.titre)+'</span><h2>'+esc(l.titre)+'</h2></section>'+
+    '<section class="card stack">'+main.map(blocHtml).join("")+
+    (vids.length?'<details class="more"><summary>Approfondir avec 3Blue1Brown ('+vids.length+' vidéo'+(vids.length>1?"s":"")+')</summary><div class="stack">'+vids.map(blocHtml).join("")+'</div></details>':'')+
+    '<div class="row"><button class="btn" id="next">'+(nx?(nx.type==="quiz"?"Passer au quiz":"Leçon suivante"):"Terminer")+'</button></div></section></div>';
+  document.getElementById("next").onclick=function(){S.vu[id]=true;save();go(nx?nx.href:"#/");};
+}
+
+/* ============ Quiz ============ */
+function screenQuiz(qid){
+  var q=null; STEPS.forEach(function(x){if(x.id===qid)q=x.q;}); if(!q) return go("#/");
+  var list=shuffle(q.questions), i=0, good=0, letters="ABCD";
+  function show(){
+    top();
+    if(i>=list.length){
+      var sc=Math.round(100*good/list.length), ok=sc>=SEUIL;
+      S.quiz[qid]={score:sc,ok:ok}; save();
+      var nx=nextStep();
+      app.innerHTML='<div class="stack"><section class="card stack"><span class="eyebrow">'+esc(q.titre)+'</span><span class="bigscore">'+sc+'<span style="font-size:.45em;color:var(--encre-2)"> %</span></span>'+
+        '<p class="lead">'+(ok?"Validé.":"Il faut "+SEUIL+" % pour valider. Relisez les leçons, puis recommencez.")+'</p>'+
+        '<div class="row">'+(ok?'<a class="btn" href="'+nx.href+'">'+(nx.id==="badge"?"Obtenir mon badge":"Continuer")+'</a>':'<button class="btn" id="again">Recommencer le quiz</button>')+'</div></section></div>';
+      var a=document.getElementById("again"); if(a) a.onclick=function(){screenQuiz(qid);};
+      return;
+    }
+    var x=list[i], order=x.options.length===2?[0,1]:shuffle(x.options.map(function(_,k){return k;}));
+    app.innerHTML='<section class="card stack"><div class="qhead"><span class="chip">'+esc(q.titre)+'</span><span class="progress" aria-hidden="true"><i style="width:'+Math.round(100*i/list.length)+'%"></i></span><span class="muted" style="font-size:14px">'+(i+1)+' / '+list.length+'</span></div>'+
+      '<p class="prompt" id="qp">'+esc(x.prompt)+'</p><div class="opts" role="radiogroup" aria-labelledby="qp">'+order.map(function(k,idx){return '<button class="opt" data-k="'+k+'" role="radio" aria-checked="false"><span class="k">'+letters[idx]+'</span><span>'+esc(x.options[k])+'</span></button>';}).join("")+'</div>'+
+      '<div id="fb" aria-live="polite"></div><div class="row" id="acts"></div></section>';
+    app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+      var k=+b.getAttribute("data-k"), ok=k===x.answer; if(ok) good++;
+      app.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});
+      b.classList.add(ok?"good":"bad"); if(!ok) app.querySelector('.opt[data-k="'+x.answer+'"]').classList.add("good");
+      document.getElementById("fb").innerHTML='<div class="feedback '+(ok?"good":"bad")+'"><strong>'+(ok?"Bonne réponse":"Pas tout à fait")+'</strong>'+(x.explain?'<p>'+esc(x.explain)+'</p>':'')+'</div>';
+      document.getElementById("acts").innerHTML='<button class="btn" id="cont">'+(i===list.length-1?"Voir mon score":"Question suivante")+'</button>';
+      var c=document.getElementById("cont"); c.focus({preventScroll:true}); c.onclick=function(){i++;show();};
+    };});
+  }
+  show();
+}
+
+/* ============ Badge ============ */
+function screenBadge(){
+  if(!(S.quiz.final&&S.quiz.final.ok)){
+    app.innerHTML='<section class="card stack"><span class="eyebrow">Badge Animateur CharabIA</span><h2>Encore quelques étapes</h2><p class="lead">Le badge s’obtient avec '+SEUIL+' % au quiz final.</p><div class="row"><a class="btn" href="'+nextStep().href+'">Continuer le cours</a></div></section>';
+    return;
+  }
+  if(!S.badge){
+    app.innerHTML='<section class="card stack"><span class="eyebrow">Badge Animateur CharabIA</span><h2>Votre nom sur le badge</h2>'+
+      '<form class="form" id="f" novalidate><div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div><div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name"></div>'+
+      '<div class="field full"><span class="err" id="err" role="alert"></span><div class="row"><button class="btn" type="submit">Obtenir mon badge</button></div></div></form></section>';
+    document.getElementById("f").onsubmit=function(e){e.preventDefault();
+      var p=document.getElementById("prenom").value.trim(), n=document.getElementById("nom").value.trim();
+      if(!p||!n){document.getElementById("err").textContent="Indiquez votre prénom et votre nom.";return;}
+      S.badge={prenom:p,nom:n,id:newId(),date:new Date().toISOString(),score:S.quiz.final.score}; save(); screenBadge();};
+    return;
+  }
+  var b=S.badge, date=new Date(b.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  app.innerHTML='<div class="stack"><section class="attest" aria-label="Badge Animateur CharabIA"><div class="in">'+
+    '<div class="top"><span>Badge de formation</span><span>N°<b>'+esc(b.id)+'</b></span></div>'+
+    '<div class="logo-xl" translate="no" aria-label="CharabIA"><span>C</span><span class="s6">H</span><span class="s5">A</span><span class="s5">R</span><span class="s5">A</span><span class="s5">B</span><span class="ai">i</span><span class="ac">A</span></div>'+
+    '<div class="txt"><span class="lead2">Animateur · Animatrice</span><span class="who">'+esc(b.prenom)+' '+esc(b.nom)+'</span><span class="title">a suivi la formation des bénévoles de CharabIA : comprendre l’IA générative, connaître les ateliers Koh LantIA et SpatIAl.</span></div>'+
+    '<div class="facts"><div class="fact"><span>Quiz final</span><b>'+b.score+' %</b></div><div class="fact"><span>Seuil</span><b>'+SEUIL+' %</b></div><div class="fact"><span>Délivré le</span><b>'+date+'</b></div><div class="fact"><span>Association</span><b>CharabIA</b></div></div>'+
+    '<div class="foot"><span>Badge interne de formation des bénévoles.</span><span>charabia-site.vercel.app</span></div></div></section>'+
+    '<div class="row noprint" style="margin-top:32px"><button class="btn" id="pdf">Télécharger le badge (PDF)</button></div></div>';
+  document.getElementById("pdf").onclick=function(){window.print();};
+}
+
+/* ============ Navigation ============ */
+function route(){
+  top();
+  var h=location.hash.replace(/^#\/?/,"").split("/");
+  if(h[0]==="lecon") screenLecon(h[1]);
+  else if(h[0]==="quiz") screenQuiz(h[1]);
+  else if(h[0]==="badge") screenBadge();
+  else screenHome();
+  var first=app.firstElementChild; if(first&&first.classList.contains("stack")) first=first.firstElementChild;
+  document.querySelector(".nav-bar").classList.toggle("solid",!(first&&first.classList.contains("dark")));
+  app.querySelectorAll(".dark").forEach(function(d){if(!d.querySelector(".sg")) d.insertAdjacentHTML("afterbegin",'<shader-gradient class="sg" aria-hidden="true"></shader-gradient>');});
+}
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>
+<script src="/js/shader-gradient.js"></script>
+</body>
+</html>
