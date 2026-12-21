@@ -40,7 +40,12 @@ a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .dark :focus-visible{outline-color:var(--creme)}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.measure{max-width:64ch}
+.measure{max-width:none}
+.lead{font-size:clamp(20px,2.3vw,30px);line-height:1.3;font-weight:500;letter-spacing:-0.022em}
+.warn{font-size:17px;line-height:1.5;color:rgba(243,240,233,.88);border-left:2px solid rgba(243,240,233,.6);padding-left:14px}
+details summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:12px}
 
 /* En-tête : la barre translucide du site */
 .nav-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:8px 20px;padding:12px 20px;min-height:64px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(11,13,24,.62);border-bottom:1px solid rgba(243,240,233,.1)}
@@ -125,8 +130,8 @@ input:focus,select:focus{border-color:var(--nuit);outline:none;box-shadow:0 0 0 
 .timer.low{color:var(--ko)}
 .comp{font-size:15px;color:var(--encre-2);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .scenario{background:var(--sable);border-radius:12px;padding:14px 16px;font-size:16px}
-.prompt{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600;letter-spacing:-0.03em;max-width:30ch}
-.opts{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.prompt{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600;letter-spacing:-0.03em}
+.opts{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:16px 18px;border-radius:14px;border:1px solid var(--trait-fort);background:#FBFAF7;color:var(--encre);font-size:16.5px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover:not([disabled]){border-color:var(--nuit)}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--trait-fort);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--encre-2)}
@@ -139,7 +144,7 @@ input:focus,select:focus{border-color:var(--nuit);outline:none;box-shadow:0 0 0 
 .opt[disabled]{cursor:default}
 .sortrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--trait)}
 .sortrow:last-child{border-bottom:0}
-.sortbox{max-width:860px;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.sortbox{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
 .seg{display:flex;border:1px solid var(--trait-fort);border-radius:99px;overflow:hidden;background:#FBFAF7}
 .seg button{border:0;background:transparent;padding:8px 14px;min-height:44px;font-size:14.5px;cursor:pointer;color:var(--encre-2)}
 .seg button+button{border-left:1px solid var(--trait-fort)}
@@ -149,10 +154,10 @@ input:focus,select:focus{border-color:var(--nuit);outline:none;box-shadow:0 0 0 
 .seg button[disabled]{cursor:default}
 .tag-ok,.tag-ko{font-size:14px;font-weight:600}
 .tag-ok{color:var(--ok)}.tag-ko{color:var(--ko)}
-.pieces{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.pieces{display:flex;flex-direction:column;gap:8px}
 .piece{text-align:left;padding:12px 14px;min-height:48px;border-radius:12px;border:1px dashed var(--trait-fort);background:#FBFAF7;cursor:pointer;color:var(--encre);font-size:15.5px}
 .piece:hover:not([disabled]){border-color:var(--nuit)}
-.built{min-height:64px;border-radius:14px;background:var(--sable);padding:12px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.built{min-height:64px;border-radius:14px;background:var(--sable);padding:12px;display:flex;flex-direction:column;gap:8px}
 .built .piece{border-style:solid}
 .built .num{font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
 .empty{color:var(--encre-2);font-size:15px;padding:8px 4px}
@@ -160,9 +165,9 @@ input:focus,select:focus{border-color:var(--nuit);outline:none;box-shadow:0 0 0 
 .slot h4{margin:0;font-size:15px;font-weight:600;color:var(--encre-2)}
 .slot .opts{gap:8px}
 .slot .opt{min-height:48px;padding:12px 14px}
-.preview{background:var(--nuit);color:var(--creme);border-radius:14px;padding:16px 18px;font-size:16px;max-width:760px}
+.preview{background:var(--nuit);color:var(--creme);border-radius:14px;padding:16px 18px;font-size:16px}
 .preview .ph{color:rgba(243,240,233,.6)}
-.feedback{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.feedback{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .feedback.good{background:var(--ok-fond)}
 .feedback.bad{background:var(--ko-fond)}
 .feedback strong{font-size:17px;display:inline-flex;gap:6px;align-items:center}
@@ -237,9 +242,10 @@ a.mod:hover{background:var(--sable)}
 .crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(140px,1fr) 130px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--trait)}
 .crow .lvltxt{text-align:right}
 .review{display:flex;flex-direction:column;border-top:1px solid var(--trait)}
-.rv{padding:20px 0;border-bottom:1px solid var(--trait);display:flex;flex-direction:column;gap:8px;max-width:860px}
+.rv{padding:20px 0;border-bottom:1px solid var(--trait);display:flex;flex-direction:column;gap:8px}
 .rv .ans{font-size:16px}
 .scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scores.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .score{background:var(--creme);padding:26px 24px}
 .score b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
 .score span{font-size:15px;color:var(--encre-2)}
@@ -317,7 +323,7 @@ footer a{color:var(--encre-2)}
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap row" style="justify-content:space-between">
   <span>CharabIA · Parcours « Socle commun de l’IA »</span>
-  <span class="row" style="gap:16px"><a href="#/confidentialite">Données personnelles</a><a href="#/resultats">Espace CharabIA</a><a href="/">Site de CharabIA</a></span>
+  <a href="#/confidentialite">Données personnelles</a>
 </div></footer>
 
 <script>
@@ -471,7 +477,7 @@ function renderQuestion(o){
     var fb=document.getElementById("fb");
     fb.innerHTML='<div class="feedback '+(ok?"good":"bad")+'"><strong>'+icon(ok?"check":"x",16)+(ok?"Bonne réponse":"Pas tout à fait")+'</strong>'+(q.explain?'<p>'+esc(q.explain)+'</p>':'')+refsHtml(q.refs)+'</div>';
     var acts=document.getElementById("actions");
-    acts.innerHTML='<button class="btn" id="cont">'+(o.nextLabel||"Continuer")+' '+icon("arrow")+'</button>';
+    acts.innerHTML='<button class="btn" id="cont">'+(o.nextLabel||"Continuer")+'</button>';
     var c=document.getElementById("cont"); c.focus({preventScroll:true});
     c.onclick=function(){o.done(ok,ans);};
     if(o.onAnswer) o.onAnswer(ok);
@@ -572,51 +578,42 @@ function screenWelcome(){
   var started=S.user&&S.diag;
   var html='<div class="stack">'+
   '<section class="dark stack full" style="gap:28px">'+
-    '<div class="stack" style="gap:16px"><span class="eyebrow">Parcours en ligne · gratuit · environ 1 heure</span>'+
+    '<span class="eyebrow">Parcours en ligne gratuit</span>'+
     '<h1>Socle commun de l’intelligence artificielle</h1>'+
-    '<p class="muted measure" style="font-size:18px">Comprendre l’IA générative, en identifier les risques, protéger les données et rédiger des consignes efficaces. À la clé, une attestation CharabIA à partir de '+CONFIG.seuil+' % de bonnes réponses.</p></div>'+
+    '<p class="lead">Une heure pour comprendre l’IA générative et l’utiliser sans risque.</p>'+
     '<div class="steps">'+
-      '<div class="step"><b>1</b><strong>Positionnement</strong><span>8 questions pour situer votre point de départ.</span><span class="tagline free">Ne compte pas</span></div>'+
-      '<div class="step"><b>2</b><strong>Notions et entraînement</strong><span>Dans chaque module, 5 notions à lire et des questions corrigées pour vous entraîner.</span><span class="tagline free">Ne compte pas</span></div>'+
-      '<div class="step"><b>3</b><strong>Évaluations</strong><span>15 questions par module, puis 20 questions finales.</span><span class="tagline count">Compte pour l’attestation</span></div>'+
-      '<div class="step"><b>4</b><strong>Attestation</strong><span>'+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+', soit '+CONFIG.seuil+' %.</span></div>'+
+      '<div class="step"><b>1</b><strong>Positionnement</strong><span>8 questions</span></div>'+
+      '<div class="step"><b>2</b><strong>Quatre modules</strong><span>Notions, entraînement, évaluation</span></div>'+
+      '<div class="step"><b>3</b><strong>Évaluation finale</strong><span>20 questions</span></div>'+
+      '<div class="step"><b>4</b><strong>Attestation</strong><span>'+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+'</span></div>'+
     '</div>'+
-  '</section>';
-  if(started){
-    html+='<section class="card stack"><span class="eyebrow">Bon retour, '+esc(S.user.prenom)+'</span><h3>Votre parcours est enregistré sur ce navigateur.</h3>'+
-      '<div class="row" style="gap:20px"><a class="btn" href="#/parcours">Reprendre mon parcours '+icon("arrow")+'</a><button class="linkbtn lk" id="restart">Recommencer avec un autre nom</button></div></section>';
-  }
-  html+='<section class="card stack">'+
-    '<div class="stack" style="gap:8px"><h2>Comment le score est calculé</h2>'+
-    '<p class="measure">Chaque module évalue <b>5 compétences</b>. Pour chacune, <b>3 questions</b> montent d’un niveau à l’autre : débutant, intermédiaire, expert. Votre niveau dans la compétence est le dernier palier réussi sans faute. Les 20 compétences sont décrites dans <a href="#/notions">la page des notions</a> : ce sont elles qu’il faut maîtriser pour atteindre les '+CONFIG.seuil+' %.</p></div>'+
-    '<div class="ladder">'+
-      '<div class="rung">'+lvlChip(1)+'<b>Je reconnais la notion</b><span>Définitions et réflexes de base.</span></div>'+
-      '<div class="rung">'+lvlChip(2)+'<b>Je l’applique</b><span>Cas concrets de travail.</span></div>'+
-      '<div class="rung">'+lvlChip(3)+'<b>Je l’explique et j’arbitre</b><span>Mécanismes, cas limites et règles.</span></div>'+
-    '</div>'+
+    (started?'<div class="row"><a class="btn" href="#/parcours">Reprendre mon parcours</a></div>':'<div class="row"><a class="btn" href="#commencer">Commencer</a></div>')+
   '</section>';
   if(!started){
-    html+='<section class="card stack">'+
-      '<div class="stack" style="gap:8px"><h2>Commencer</h2><p class="muted">Votre nom figurera sur l’attestation.</p></div>'+
+    html+='<section class="card stack" id="commencer"><h2>Votre nom pour l’attestation</h2>'+
       '<form class="form" id="f" novalidate>'+
         '<div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required></div>'+
         '<div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" required></div>'+
-        '<div class="field"><label for="org">Organisation <span class="muted">(facultatif)</span></label><input id="org" autocomplete="organization"></div>'+
-        '<div class="field"><label for="code">Code de session <span class="muted">(facultatif)</span></label><input id="code" autocomplete="off"><span class="hint">Si votre organisation vous en a donné un.</span></div>'+
-        '<div class="field full"><label class="check"><input type="checkbox" id="rgpd" required><span>J’ai lu <a href="#/confidentialite" target="_blank" rel="noopener">la notice sur mes données personnelles</a>. Mes réponses, mes scores et les sorties de fenêtre pendant les évaluations sont enregistrés par CharabIA pour délivrer l’attestation, et conservés '+CONFIG.conservation+'.</span></label></div>'+
-        '<div class="field full"><span class="err" id="err" role="alert"></span><div class="row"><button class="btn" type="submit">Commencer le positionnement '+icon("arrow")+'</button></div></div>'+
+        '<div class="field"><label for="org">Organisation, si besoin</label><input id="org" autocomplete="organization"></div>'+
+        '<div class="field"><label for="code">Code de session, si besoin</label><input id="code" autocomplete="off"></div>'+
+        '<div class="field full"><label class="check"><input type="checkbox" id="rgpd" required><span>J’accepte que CharabIA enregistre mes résultats pour délivrer l’attestation (<a href="#/confidentialite" target="_blank" rel="noopener">notice</a>).</span></label></div>'+
+        '<div class="field full"><span class="err" id="err" role="alert"></span><div class="row"><button class="btn" type="submit">Commencer</button></div></div>'+
       '</form></section>';
+  } else {
+    html+='<section class="card"><button class="linkbtn lk" id="restart">Recommencer avec un autre nom</button></section>';
   }
   html+='</div>';
   app.innerHTML=html;
+  var a=app.querySelector('a[href="#commencer"]');
+  if(a) a.onclick=function(e){e.preventDefault();document.getElementById("commencer").scrollIntoView({behavior:"smooth"});setTimeout(function(){document.getElementById("prenom").focus({preventScroll:true});},450);};
   var r=document.getElementById("restart");
   if(r){var armed=false;r.onclick=function(){if(!armed){armed=true;r.textContent="Confirmer : effacer ce parcours";return;}S=blank();save();screenWelcome();};}
   var f=document.getElementById("f");
   if(f) f.onsubmit=function(e){
     e.preventDefault();
     var v=function(id){return document.getElementById(id).value.trim();}, err=document.getElementById("err");
-    if(!v("prenom")||!v("nom")){err.textContent="Indiquez votre prénom et votre nom : ils figureront sur l’attestation.";document.getElementById(v("prenom")?"nom":"prenom").focus();return;}
-    if(!document.getElementById("rgpd").checked){err.textContent="Cochez la case pour confirmer que vous avez lu la notice.";document.getElementById("rgpd").focus();return;}
+    if(!v("prenom")||!v("nom")){err.textContent="Indiquez votre prénom et votre nom.";document.getElementById(v("prenom")?"nom":"prenom").focus();return;}
+    if(!document.getElementById("rgpd").checked){err.textContent="Cochez la case pour continuer.";document.getElementById("rgpd").focus();return;}
     S=blank(); S.user={prenom:v("prenom"),nom:v("nom"),org:v("org"),code:v("code").toUpperCase(),debut:new Date().toISOString()}; save();
     go("#/positionnement");
   };
@@ -624,15 +621,10 @@ function screenWelcome(){
 
 /* ============ Positionnement ============ */
 function screenDiagIntro(){
-  app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px">'+
-    '<span class="eyebrow">Étape 1 · Positionnement</span><h2>Où en êtes-vous avec l’IA ?</h2>'+
-    '<p class="muted measure" style="font-size:18px">Huit questions, deux par module, pour situer votre point de départ. Elles ne comptent pas pour l’attestation : il n’y a ni chrono ni piège.</p>'+
-    '<ul class="rules">'+
-      '<li>'+icon("check")+'<span>Après chaque réponse, vous voyez tout de suite si c’est juste, avec une courte explication.</span></li>'+
-      '<li>'+icon("target")+'<span>À la fin, votre profil de départ module par module, et le module par lequel commencer.</span></li>'+
-      '<li>'+icon("flame")+'<span>Enchaînez les bonnes réponses : votre série s’affiche en direct.</span></li>'+
-    '</ul>'+
-    '<div class="row"><button class="btn" id="go">C’est parti '+icon("arrow")+'</button><span class="muted" style="font-size:14px">Environ 3 minutes</span></div>'+
+  app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:24px">'+
+    '<span class="eyebrow">Étape 1 sur 4</span><h2>Où en êtes-vous avec l’IA ?</h2>'+
+    '<p class="lead">8 questions pour vous situer. Elles ne comptent pas.</p>'+
+    '<div class="row"><button class="btn" id="go">C’est parti</button></div>'+
   '</section></div>';
   document.getElementById("go").onclick=function(){runDiag();};
 }
@@ -665,11 +657,10 @@ function screenProfile(){
   if(!S.diag) return go("#/positionnement");
   var per=S.diag.niveaux;
   app.innerHTML='<div class="stack">'+
-    '<section class="card stack"><span class="eyebrow">Votre point de départ</span>'+
-      '<div class="row" style="align-items:flex-end;gap:24px"><span class="bigscore">'+S.diag.good+'<span style="font-size:.45em;color:var(--encre-2)">/'+DIAG.length+'</span></span>'+
-      '<p class="measure" style="font-size:18px">'+(S.diag.good>=6?"Belle entrée en matière. Les évaluations iront plus loin.":S.diag.good>=3?"Vous avez des bases. Le parcours va les structurer et les compléter.":"Vous partez de loin, et c’est pour cela que le parcours existe.")+' Ce profil ne compte pas : il sert seulement à vous situer.</p></div>'+
+    '<section class="stack" style="gap:16px"><span class="eyebrow">Votre point de départ</span><span class="bigscore">'+S.diag.good+'<span style="font-size:.45em;color:var(--encre-2)">/'+DIAG.length+'</span></span></section>'+
+    '<section class="card stack">'+
       '<div class="profile">'+THEMES.map(function(t){return '<div class="pcard"><span class="n">'+esc(t.n)+'</span><h3>'+esc(t.titre)+'</h3>'+gauge(per[t.id])+'<span class="lvltxt">'+(per[t.id]?NIV[per[t.id]]:"À découvrir")+'</span></div>';}).join("")+'</div>'+
-      '<div class="row"><a class="btn" href="#/module/'+THEMES[0].id+'">Commencer le module 1 '+icon("arrow")+'</a></div>'+
+      '<div class="row"><a class="btn" href="#/module/'+THEMES[0].id+'">Commencer le module 1</a></div>'+
     '</section></div>';
 }
 function gauge(n){return '<span class="gauge" role="img" aria-label="Niveau : '+NIV[n]+'">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?"on":"")+'"></i>';}).join("")+'</span>';}
@@ -690,21 +681,18 @@ function screenMap(){
   var nx=nextStep();
   var rows=THEMES.map(function(t,k){var m=S.mods[t.id], done=m&&m.done, cur=nx.id===t.id;
     return '<li class="st'+(done?" done":"")+(cur?" cur":"")+'"><span class="sn">'+(k+1)+'</span><div><h3>'+esc(t.titre)+'</h3><p class="muted">'+(done?m.good+'/15 · niveau '+NIV[m.niveau].toLowerCase():esc(t.objectif))+'</p></div>'+
-      (done?'<a class="lk" href="#/bilan/'+t.id+'">Revoir</a>':(cur?'<a class="btn" href="'+nx.href+'">'+(S.train[t.id]&&S.train[t.id].seen?"Reprendre":"Commencer")+' '+icon("arrow")+'</a>':''))+'</li>';}).join("");
+      (done?'<a class="lk" href="#/bilan/'+t.id+'">Revoir</a>':(cur?'<a class="btn" href="'+nx.href+'">'+(S.train[t.id]&&S.train[t.id].seen?"Reprendre":"Commencer")+'</a>':''))+'</li>';}).join("");
   var fDone=S.final&&S.final.done, fCur=nx.id==="final";
   rows+='<li class="st'+(fDone?" done":"")+(fCur?" cur":"")+'"><span class="sn">5</span><div><h3>Évaluation finale</h3><p class="muted">'+(fDone?S.final.good+'/20':'20 questions sur les quatre modules · 10 minutes')+'</p></div>'+
-    (fDone?'<a class="lk" href="#/resultat">Mon résultat</a>':(fCur?'<a class="btn" href="#/finale">Commencer '+icon("arrow")+'</a>':''))+'</li>';
+    (fDone?'<a class="lk" href="#/resultat">Mon résultat</a>':(fCur?'<a class="btn" href="#/finale">Commencer</a>':''))+'</li>';
   app.innerHTML='<div class="stack"><section class="stack" style="gap:14px"><h2>Mon parcours</h2>'+meter()+'</section>'+
     '<section class="card" style="padding-top:32px"><ol class="steplist">'+rows+'</ol></section></div>';
 }
 
 /* ============ Module : notions, entraînement, évaluation ============ */
 function evalRules(n,min){
-  return '<ul class="rules">'+
-    '<li>'+icon("clock")+'<span><b>'+n+' questions en '+min+' minutes.</b> Pas de correction pendant l’évaluation : vous la découvrez à la fin, question par question.</span></li>'+
-    '<li>'+icon("eye")+'<span><b>Restez sur cette fenêtre.</b> Si vous changez d’onglet, de fenêtre ou d’application, la question en cours est comptée fausse. La deuxième fois, l’évaluation s’arrête et doit être recommencée.</span></li>'+
-    '<li>'+icon("shield")+'<span>La copie de texte est désactivée pendant l’évaluation. Une seule tentative est enregistrée par évaluation.</span></li>'+
-  '</ul>';
+  return '<p class="lead">'+n+' questions · '+min+' minutes · correction à la fin</p>'+
+    '<p class="warn">Restez sur cette page. Si vous la quittez, la question compte faux. La deuxième fois, l’évaluation s’arrête.</p>';
 }
 function screenModule(tid){
   var t=theme(tid); if(!t) return go("#/parcours");
@@ -712,13 +700,10 @@ function screenModule(tid){
   S.train[tid]=S.train[tid]||{n:0,good:0}; S.train[tid].seen=true; save();
   var m=S.mods[tid];
   app.innerHTML='<div class="stack">'+
-    '<section class="stack" style="gap:12px"><span class="eyebrow">'+esc(t.n)+'</span><h2>'+esc(t.titre)+'</h2><p class="muted measure" style="font-size:18px">'+esc(t.intro)+'</p></section>'+
-    '<section class="card stack"><h3>Les 5 notions à maîtriser</h3>'+
+    '<section class="stack" style="gap:12px"><span class="eyebrow">'+esc(t.n)+' · Les 5 notions à retenir</span><h2>'+esc(t.titre)+'</h2></section>'+
+    '<section class="card stack">'+
       '<div class="notions">'+t.competences.map(function(c,k){return '<div class="notion"><span class="num">'+(k+1)+'</span><h3>'+esc(c.titre)+'</h3><p>'+esc(c.notion)+'</p>'+(m&&m.done?'<span class="lvltxt">Votre niveau : '+NIV[m.comp[c.id]]+'</span>':'')+'</div>';}).join("")+'</div>'+
-      '<p class="hint">Sources : '+t.refs.map(function(r){return esc(REFS[r]);}).join(" · ")+'</p>'+
-      (m&&m.done?'<div class="row"><a class="btn" href="#/bilan/'+tid+'">Voir mon bilan</a></div>':
-      '<div class="row" style="gap:20px"><a class="btn" href="#/entrainement/'+tid+'">Je m’entraîne '+icon("arrow")+'</a><a href="#/evaluation/'+tid+'" class="lk">Passer directement à l’évaluation</a></div>'+
-      '<p class="hint">L’entraînement ne compte pas : '+trainQs(tid).length+' questions corrigées une à une. L’évaluation compte : 15 questions en 9 minutes.</p>')+
+      '<div class="row">'+(m&&m.done?'<a class="btn" href="#/bilan/'+tid+'">Voir mon bilan</a>':'<a class="btn" href="#/entrainement/'+tid+'">Je m’entraîne</a>')+'</div>'+
     '</section></div>';
 }
 function screenTraining(tid){
@@ -729,10 +714,9 @@ function screenTraining(tid){
       S.train[tid]=S.train[tid]||{}; S.train[tid].n=(S.train[tid].n||0)+list.length; S.train[tid].good=good; save();
       var m=S.mods[tid];
       app.innerHTML='<div class="stack"><section class="card stack"><span class="eyebrow">Entraînement terminé · '+esc(t.n)+'</span>'+
-        '<div class="row" style="align-items:flex-end;gap:20px"><span class="bigscore">'+good+'<span style="font-size:.45em;color:var(--encre-2)">/'+list.length+'</span></span><p class="measure">'+(good>=list.length-1?"Vous êtes prêt pour l’évaluation.":"Relisez les notions où vous avez hésité, puis réessayez ou passez à l’évaluation.")+'</p></div>'+
-        '<p class="muted">Ce score ne compte pas. Il sert seulement à vous préparer.</p>'+
-        '<div class="row" style="gap:20px">'+(m&&m.done?'<a class="btn" href="#/parcours">Mon parcours</a>':'<a class="btn" href="#/evaluation/'+tid+'">Passer l’évaluation '+icon("arrow")+'</a>')+'<button class="linkbtn lk" id="again">Recommencer l’entraînement</button></div></section></div>';
-      document.getElementById("again").onclick=function(){screenTraining(tid);};
+        '<span class="bigscore">'+good+'<span style="font-size:.45em;color:var(--encre-2)">/'+list.length+'</span></span>'+
+        '<p class="lead">'+(good>=list.length-1?"Vous êtes prêt pour l’évaluation.":"Relisez vos erreurs, puis passez à l’évaluation.")+'</p>'+
+        '<div class="row">'+(m&&m.done?'<a class="btn" href="#/parcours">Mon parcours</a>':'<a class="btn" href="#/evaluation/'+tid+'">Passer l’évaluation</a>')+'</div></section></div>';
       return;
     }
     var q=list[i], c=t.competences.filter(function(x){return x.id===q.competence;})[0];
@@ -740,7 +724,6 @@ function screenTraining(tid){
     renderQuestion({q:q,mode:"feedback",
       head:'<span class="chip">Entraînement · '+esc(t.n)+'</span><span class="progress" aria-hidden="true"><i style="width:'+pct(i,list.length)+'%"></i></span><span class="muted" style="font-size:14px">'+(i+1)+' / '+list.length+'</span>',
       sub:lvlChip(q.niveau)+' · '+esc(c.titre),
-      before:'<p class="banner noprint" style="margin-bottom:16px">'+icon("book",16)+'Entraînement : la correction s’affiche après chaque réponse et rien n’est noté.</p>',
       onAnswer:function(ok){if(ok)good++;},
       done:function(){i++;show();}});
   }
@@ -753,9 +736,8 @@ function screenEvalIntro(tid){
   app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px">'+
     '<span class="eyebrow">Évaluation · '+esc(t.n)+'</span><h2>'+esc(t.titre)+'</h2>'+
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue après deux sorties de fenêtre. Vous recommencez depuis le début.</p>':'')+
-    '<p class="muted measure" style="font-size:18px">Les questions avancent compétence par compétence. Pour chacune : une question de niveau débutant, une de niveau intermédiaire, une de niveau expert.</p>'+
     evalRules(15,CONFIG.dureeModule/60)+
-    '<div class="row"><button class="btn" id="go">Commencer l’évaluation '+icon("arrow")+'</button></div>'+
+    '<div class="row"><button class="btn" id="go">Commencer l’évaluation</button></div>'+
   '</section></div>';
   document.getElementById("go").onclick=function(){runEval(tid);};
 }
@@ -818,12 +800,11 @@ function screenBilan(tid){
   var list=m.answers.map(function(a){return byId[a.id];});
   app.innerHTML='<div class="stack">'+
     '<section class="card stack"><span class="eyebrow">Bilan · '+esc(t.n)+'</span><h2>'+esc(t.titre)+'</h2>'+
-      '<div class="scores"><div class="score"><b>'+m.good+'/15</b><span>Bonnes réponses</span></div><div class="score"><b>'+NIV[m.niveau]+'</b><span>Niveau du module (médiane des 5 compétences)</span></div><div class="score"><b>'+(m.sorties||0)+'</b><span>Sortie'+((m.sorties||0)>1?"s":"")+' de fenêtre</span></div></div>'+
+      '<div class="scores two"><div class="score"><b>'+m.good+'/15</b><span>Bonnes réponses</span></div><div class="score"><b>'+NIV[m.niveau]+'</b><span>Niveau</span></div></div>'+
       '<div class="comps">'+t.competences.map(function(c){var n=m.comp[c.id];return '<div class="crow"><span>'+esc(c.titre)+'</span>'+gauge(n)+'<span class="lvltxt">'+NIV[n]+'</span></div>';}).join("")+'</div>'+
-      '<p class="hint">Votre niveau dans une compétence est le dernier palier réussi sans faute : débutant, puis intermédiaire, puis expert.</p>'+
-      '<div class="row"><a class="btn" href="'+nextStep().href+'">'+nextStep().label+' '+icon("arrow")+'</a></div>'+
+      '<div class="row"><a class="btn" href="'+nextStep().href+'">'+nextStep().label+'</a></div>'+
     '</section>'+
-    '<section class="card stack"><h3>La correction</h3>'+reviewHtml(list,m.answers)+'</section>'+
+    '<section class="card"><details><summary>Voir la correction</summary>'+reviewHtml(list,m.answers)+'</details></section>'+
   '</div>';
 }
 
@@ -835,9 +816,8 @@ function screenFinalIntro(){
   var interrupted=S.final&&S.final.interrompue;
   app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px"><span class="eyebrow">Évaluation finale</span><h2>Les quatre modules réunis</h2>'+
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue. Vous recommencez depuis le début.</p>':'')+
-    '<div class="row"><span class="muted">Vous avez déjà '+goodSoFar()+' bonnes réponses. Il vous en faut '+Math.max(0,BESOIN-goodSoFar())+' sur les 20 de cette évaluation pour l’attestation.</span></div>'+
     evalRules(20,CONFIG.dureeFinal/60)+
-    '<div class="row"><button class="btn" id="go">Commencer l’évaluation finale '+icon("arrow")+'</button></div></section></div>';
+    '<div class="row"><button class="btn" id="go">Commencer l’évaluation finale</button></div></section></div>';
   document.getElementById("go").onclick=function(){
     var list=shuffle(FINAL);
     runTest({list:list,duree:CONFIG.dureeFinal,label:"Évaluation finale",
@@ -889,9 +869,9 @@ function screenResult(){
   if(passed){
     html+=attestHtml()+'<div class="row noprint"><button class="btn" id="pdf">Télécharger l’attestation (PDF)</button></div>';
   } else {
-    html+='<section class="card stack"><h3>Il vous manque '+(BESOIN-total)+' bonne'+(BESOIN-total>1?"s":"")+' réponse'+(BESOIN-total>1?"s":"")+'.</h3><p class="measure">Relisez les notions des compétences restées au niveau « débutant » ou « à acquérir », entraînez-vous, puis recommencez le parcours.</p><div class="row"><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
+    html+='<section class="card stack"><h3>Il vous manque '+(BESOIN-total)+' bonne'+(BESOIN-total>1?"s":"")+' réponse'+(BESOIN-total>1?"s":"")+'.</h3><div class="row"><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
   }
-  html+='<section class="card stack noprint"><h3>Correction de l’évaluation finale</h3>'+reviewHtml(S.final.answers.map(function(a){return byId[a.id];}),S.final.answers)+'</section></div>';
+  html+='<section class="card noprint"><details><summary>Voir la correction de l’évaluation finale</summary>'+reviewHtml(S.final.answers.map(function(a){return byId[a.id];}),S.final.answers)+'</details></section></div>';
   app.innerHTML=html;
   if(passed&&!S.celebrated){S.celebrated=true;save();celebrate();}
   var pdf=document.getElementById("pdf"); if(pdf) pdf.onclick=function(){try{window.print();}catch(e){toast("L’impression n’est pas disponible ici.");}};
