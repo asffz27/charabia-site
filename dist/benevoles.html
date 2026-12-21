@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 /* Habillage aligné sur le site CharabIA : bandeaux pleine largeur (dégradé bleu ou crème), séparés par un filet.
    Boutons nuit sur crème, crème sur fond sombre. Le bleu est réservé aux petits titres et aux liens. */
@@ -349,13 +351,40 @@ footer a{color:var(--encre-2)}
 .poster .play:after{content:"";position:absolute;left:29px;top:23px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #0B0D18}
 .src{display:inline-block;color:#0B0D18;font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .ep .src{margin-top:4px}
+.poster iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s ease}
+.poster.ready iframe{opacity:1}
+.poster.loading .play{background:rgba(243,240,233,.92)}
+.poster.loading .play:after{left:20px;top:20px;width:32px;height:32px;border:4px solid rgba(11,13,24,.2);border-top-color:#0B0D18;border-radius:50%;box-sizing:border-box;animation:tourne .8s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.ile{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:40px;max-width:min(420px,calc(100vw - 340px));padding:0 16px 0 10px;border-radius:99px;border:1px solid rgba(243,240,233,.14);background:#05060C;color:#F3F0E9;font:500 14px/1 'Instrument Sans',system-ui,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.ile:hover,.ile[aria-expanded="true"]{border-color:rgba(243,240,233,.3)}
+.ile-anneau{flex:none;width:20px;height:20px;border-radius:50%;background:conic-gradient(#5C86FF calc(var(--p,0)*1%),rgba(243,240,233,.18) 0);-webkit-mask:radial-gradient(circle,transparent 6px,#000 6.5px);mask:radial-gradient(circle,transparent 6px,#000 6.5px)}
+.ile-lib{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ile-pct{flex:none;color:rgba(243,240,233,.62);font-variant-numeric:tabular-nums}
+.ile-panel{position:fixed;z-index:60;top:72px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;padding:20px;border-radius:24px;background:#0B0D18;color:#F3F0E9;border:1px solid rgba(243,240,233,.12);box-shadow:0 24px 64px rgba(5,6,12,.45);animation:ileIn .22s ease}
+@keyframes ileIn{from{opacity:0;transform:translate(-50%,-8px) scale(.97)}to{opacity:1;transform:translateX(-50%)}}
+.ile-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+.ile-tete span{color:rgba(243,240,233,.62);font-size:14px}
+.ile-barre{height:4px;border-radius:4px;background:rgba(243,240,233,.14);margin:12px 0 8px;overflow:hidden}
+.ile-barre i{display:block;height:100%;background:#5C86FF;border-radius:4px}
+.ile-sec{margin:16px 0 4px;font-size:13px;font-weight:600;color:rgba(243,240,233,.55)}
+.ile-panel a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 12px;margin:0 -12px;border-radius:12px;color:#F3F0E9;text-decoration:none;font-size:15px}
+.ile-panel a:hover{background:rgba(243,240,233,.07)}
+.ile-panel a.ici{background:rgba(243,240,233,.1)}
+.ile-panel a em{font-style:normal;font-size:13px;color:rgba(243,240,233,.55);white-space:nowrap}
+.ile-panel a.fait em{color:#A9BEFF}
+.ile-panel a.ile-som{margin-top:12px;border-top:1px solid rgba(243,240,233,.12);border-radius:0;padding-top:4px;color:rgba(243,240,233,.78)}
+@media (max-width:760px){.ile{position:static;transform:none;max-width:210px;height:40px}.ile-panel{top:68px}}
+@media (prefers-reduced-motion:reduce){.ile-panel{animation:none}.poster.loading .play:after{animation-duration:2s}}
 </style>
 </head>
 <body>
 <nav class="nav-bar" aria-label="Navigation de la formation">
   <a href="#/" class="nav-logo" aria-label="CharabIA, accueil de la formation"><span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span></a>
+  <button type="button" class="ile" id="ile" aria-expanded="false" aria-controls="ile-panel" aria-label="Progression et sommaire"><span class="ile-anneau" aria-hidden="true"></span><span class="ile-lib">Sommaire</span><span class="ile-pct">0 %</span></button>
   <a href="/" class="nav-link" id="navsite">Retour au site</a>
 </nav>
+<div class="ile-panel" id="ile-panel" hidden></div>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap row" style="justify-content:space-between"><span>CharabIA · Formation des animateurs</span><span>Vidéos : 3Blue1Brown (Grant Sanderson)</span></div></footer>
 <script>(function(){
@@ -572,6 +601,7 @@ function screenLecon(id){
 }
 
 /* ============ Quiz ============ */
+function revoir(qid){var r="#/";SECTIONS.forEach(function(sec){if(sec.quiz&&sec.quiz.id===qid){var l=sec.lecons.filter(function(x){return !x.bientot;})[0];if(l)r="#/lecon/"+l.id;}});return r;}
 function screenQuiz(qid){
   var q=null; STEPS.forEach(function(x){if(x.id===qid)q=x.q;}); if(!q) return go("#/");
   var list=shuffle(q.questions), i=0, good=0, letters="ABCD";
@@ -579,11 +609,11 @@ function screenQuiz(qid){
     top();
     if(i>=list.length){
       var sc=Math.round(100*good/list.length), ok=sc>=SEUIL;
-      S.quiz[qid]={score:sc,ok:ok}; save();
+      S.quiz[qid]={score:sc,ok:ok}; save(); majIle();
       var nx=nextStep();
       app.innerHTML='<div class="stack"><section class="card stack"><span class="eyebrow">'+esc(q.titre)+'</span><span class="bigscore">'+sc+'<span style="font-size:.45em;color:var(--encre-2)"> %</span></span>'+
         '<p class="lead">'+(ok?"Validé.":"Il faut "+SEUIL+" % pour valider. Relisez les leçons, puis recommencez.")+'</p>'+
-        '<div class="row">'+(ok?'<a class="btn" href="'+nx.href+'">'+(nx.id==="badge"?"Obtenir mon badge":"Continuer")+'</a>':'<button class="btn" id="again">Recommencer le quiz</button>')+'</div></section></div>';
+        '<div class="row">'+(ok?'<a class="btn" href="'+nx.href+'">'+(nx.id==="badge"?"Obtenir mon badge":"Continuer")+'</a>':'<button class="btn" id="again">Recommencer le quiz</button><a class="btn ghost" href="'+revoir(qid)+'">Revoir les leçons</a>')+'</div></section></div>';
       var a=document.getElementById("again"); if(a) a.onclick=function(){screenQuiz(qid);};
       return;
     }
@@ -631,7 +661,60 @@ function screenBadge(){
     '<div class="facts"><div class="fact"><span>Quiz final</span><b>'+b.score+' %</b></div><div class="fact"><span>Seuil</span><b>'+SEUIL+' %</b></div><div class="fact"><span>Délivré le</span><b>'+date+'</b></div><div class="fact"><span>Association</span><b>CharabIA</b></div></div>'+
     '<div class="foot"><span>Badge interne de formation des bénévoles.</span><span>charabia-site.vercel.app</span></div></div></section>'+
     '<div class="row noprint" style="margin-top:32px"><button class="btn" id="pdf">Télécharger le badge (PDF)</button></div></div>';
-  document.getElementById("pdf").onclick=function(){window.print();};
+  document.getElementById("pdf").onclick=function(){telechargerBadge(b,date,this);};
+}
+
+/* ============ Badge en PDF : dessiné sur un canvas puis mis en page A4 ============ */
+function chargerScript(src){return new Promise(function(ok,ko){var x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=ko;document.head.appendChild(x);});}
+function chargerImage(src){return new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i);};i.onerror=ko;i.src=src;});}
+function espace(ctx,t,x,y,sp,align){var w=0,k;for(k=0;k<t.length;k++)w+=ctx.measureText(t[k]).width+(k<t.length-1?sp:0);if(align==="right")x-=w;for(k=0;k<t.length;k++){ctx.fillText(t[k],x,y);x+=ctx.measureText(t[k]).width+sp;}}
+function dessinerBadge(b,date){
+  var W=3508,H=2480,c=document.createElement("canvas");c.width=W;c.height=H;var ctx=c.getContext("2d");
+  var SANS="'Instrument Sans',system-ui,sans-serif", DISP="'Archivo Black',system-ui,sans-serif";
+  return Promise.all([document.fonts.load("400 100px 'Archivo Black'"),document.fonts.load("600 100px 'Instrument Sans'"),document.fonts.load("500 100px 'Instrument Sans'"),chargerImage("/assets/attestation-fond.jpg")]).then(function(r){
+    var img=r[3],sc=Math.max(W/img.width,H/img.height);
+    ctx.fillStyle="#0b1a6e";ctx.fillRect(0,0,W,H);
+    ctx.drawImage(img,(W-img.width*sc)/2,(H-img.height*sc)/2,img.width*sc,img.height*sc);
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(5,6,12,.34)");g.addColorStop(.44,"rgba(5,6,12,.38)");g.addColorStop(1,"rgba(5,6,12,.8)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    var px=W*.06,top=W*.052,u=W/100,CREME="#F3F0E9";
+    ctx.textBaseline="alphabetic";
+    ctx.font="600 "+(1.35*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.78)";
+    espace(ctx,"BADGE DE FORMATION",px,top+1.35*u,.08*1.35*u);
+    ctx.font="400 "+(1.35*u)+"px "+DISP;ctx.fillStyle=CREME;
+    espace(ctx,b.id,W-px,top+1.35*u,.06*1.35*u,"right");
+    var idw=ctx.measureText(b.id).width+b.id.length*.06*1.35*u;
+    ctx.font="600 "+(1.35*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.78)";
+    espace(ctx,"N°",W-px-idw-1.1*u,top+1.35*u,.08*1.35*u,"right");
+    var fs=13.5*u,base=top+1.35*u+4*u+fs*.78,x=px;
+    var lettres=[["C",1,CREME],["H",.6,CREME],["A",.55,CREME],["R",.55,CREME],["A",.55,CREME],["B",.55,CREME],["i",1.06,"#5C86FF"],["A",1,"#5C86FF"]];
+    lettres.forEach(function(l){var f=fs*l[1];ctx.font="400 "+f+"px "+DISP;var w=ctx.measureText(l[0]).width;
+      ctx.fillStyle="#93A9F7";ctx.fillText(l[0],x+.03*f,base+.04*f);ctx.fillStyle=l[2];ctx.fillText(l[0],x,base);x+=w-.02*f;});
+    var bas=H-W*.044;
+    ctx.font="400 "+(1.2*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.72)";
+    ctx.textAlign="left";ctx.fillText("Badge interne de formation des bénévoles.",px,bas);
+    ctx.textAlign="right";ctx.fillText("charabia-site.vercel.app",W-px,bas);ctx.textAlign="left";
+    var fy=bas-2.4*u-1.2*u-1.9*u-.3*u-1.15*u-1*u, colw=(W-2*px-3*2*u)/4;
+    [["QUIZ FINAL",b.score+" %"],["SEUIL",SEUIL+" %"],["DÉLIVRÉ LE",date],["ASSOCIATION","CharabIA"]].forEach(function(f,k){
+      var cx=px+k*(colw+2*u);ctx.fillStyle="rgba(243,240,233,.45)";ctx.fillRect(cx,fy,colw,Math.max(2,u*.08));
+      ctx.font="600 "+(1.15*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.72)";espace(ctx,f[0],cx,fy+1*u+1.15*u,.08*1.15*u);
+      ctx.font="600 "+(1.9*u)+"px "+SANS;ctx.fillStyle=CREME;ctx.fillText(f[1],cx,fy+1*u+1.15*u+.5*u+1.9*u);});
+    var ty=fy-3*u;
+    ctx.font="500 "+(2.5*u)+"px "+SANS;ctx.fillStyle=CREME;ctx.fillText("a suivi la formation des bénévoles de CharabIA.",px,ty);
+    var nom=b.prenom+" "+b.nom,nf=5*u;ctx.font="600 "+nf+"px "+SANS;while(ctx.measureText(nom).width>W-2*px&&nf>2*u){nf-=.2*u;ctx.font="600 "+nf+"px "+SANS;}
+    var ny=ty-2.5*u*1.25-.6*u;ctx.fillText(nom,px,ny);
+    ctx.font="400 "+(1.7*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.75)";ctx.fillText({M:"Animateur",F:"Animatrice"}[b.civ]||"Animateur · Animatrice",px,ny-nf*1.02-.4*u);
+    return c;
+  });
+}
+function telechargerBadge(b,date,btn){
+  var lib=btn.textContent;btn.disabled=true;btn.textContent="Préparation du PDF…";
+  var nomFichier="badge-charabia-"+b.id;
+  Promise.all([dessinerBadge(b,date),window.jspdf?null:chargerScript("/js/jspdf.umd.min.js")]).then(function(r){
+    var c=r[0],pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+    pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,297,210);pdf.save(nomFichier+".pdf");
+  }).catch(function(){
+    return dessinerBadge(b,date).then(function(c){var a=document.createElement("a");a.download=nomFichier+".png";a.href=c.toDataURL("image/png");a.click();});
+  }).then(function(){btn.disabled=false;btn.textContent=lib;},function(){btn.disabled=false;btn.textContent="Réessayer le téléchargement";});
 }
 
 function envoi(b){
@@ -639,6 +722,35 @@ function envoi(b){
   var d={session:b.id,etape:"badge-benevole",prenom:b.prenom,nom:b.nom,civilite:{M:"Monsieur",F:"Madame",X:"Aucun"}[b.civ],email:b.email,occupation:b.occupation,score_finale:b.score,attestation:"oui",numero_attestation:b.id};
   try{fetch(SHEETS_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)}).catch(function(){});}catch(e){}
 }
+
+/* ============ Île de navigation : progression et sommaire ============ */
+var ile=document.getElementById("ile"), ilePanel=document.getElementById("ile-panel");
+function majIle(){
+  var tot=STEPS.length, n=STEPS.filter(done).length, pct=Math.round(100*n/tot);
+  var h=location.hash.replace(/^#\/?/,"").split("/"), cur=null;
+  STEPS.forEach(function(st){if(st.id===h[1])cur=st;});
+  var lib=cur?(cur.type==="lecon"?cur.l.titre:cur.q.titre):(h[0]==="badge"?"Badge":"Sommaire");
+  ile.querySelector(".ile-lib").textContent=lib;
+  ile.querySelector(".ile-pct").textContent=pct+" %";
+  ile.style.setProperty("--p",pct);
+  var html='<div class="ile-tete"><b>Votre progression</b><span>'+n+' étape'+(n>1?"s":"")+' sur '+tot+'</span></div><div class="ile-barre"><i style="width:'+pct+'%"></i></div>';
+  SECTIONS.forEach(function(sec){
+    html+='<div class="ile-sec">'+esc(sec.titre)+'</div>';
+    sec.lecons.forEach(function(l){
+      if(l.bientot) return;
+      html+='<a href="#/lecon/'+l.id+'" class="'+(S.vu[l.id]?"fait ":"")+(cur&&cur.id===l.id?"ici":"")+'"><span>'+esc(l.titre)+'</span><em>'+(S.vu[l.id]?"Vue":"")+'</em></a>';
+    });
+    if(sec.quiz){var r=S.quiz[sec.quiz.id];html+='<a href="#/quiz/'+sec.quiz.id+'" class="'+(r&&r.ok?"fait ":"")+(cur&&cur.id===sec.quiz.id?"ici":"")+'"><span>Quiz</span><em>'+(r?r.score+" %":"")+'</em></a>';}
+  });
+  var rf=S.quiz.final;
+  html+='<div class="ile-sec">Conclusion</div><a href="#/quiz/final" class="'+(rf&&rf.ok?"fait ":"")+(cur&&cur.id==="final"?"ici":"")+'"><span>Quiz final</span><em>'+(rf?rf.score+" %":"")+'</em></a><a href="#/badge" class="'+(S.badge?"fait":"")+'"><span>Badge Animateur CharabIA</span><em>'+(S.badge?"Obtenu":"")+'</em></a><a href="#/" class="ile-som">Retour au sommaire</a>';
+  ilePanel.innerHTML=html;
+}
+function ouvrirIle(o){ile.setAttribute("aria-expanded",o?"true":"false");ilePanel.hidden=!o;document.body.classList.toggle("ile-ouverte",o);if(o){var a=ilePanel.querySelector(".ici");if(a)a.scrollIntoView({block:"center"});}}
+ile.addEventListener("click",function(){ouvrirIle(ile.getAttribute("aria-expanded")!=="true");});
+document.addEventListener("click",function(e){if(ile.getAttribute("aria-expanded")==="true"&&!ile.contains(e.target)&&!ilePanel.contains(e.target))ouvrirIle(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ile.getAttribute("aria-expanded")==="true"){ouvrirIle(false);ile.focus();}});
+ilePanel.addEventListener("click",function(e){if(e.target.closest("a"))ouvrirIle(false);});
 
 /* ============ Navigation ============ */
 function route(){
@@ -648,15 +760,25 @@ function route(){
   else if(h[0]==="quiz") screenQuiz(h[1]);
   else if(h[0]==="badge") screenBadge();
   else screenHome();
+  majIle(); ouvrirIle(false);
   var first=app.firstElementChild; if(first&&first.classList.contains("stack")) first=first.firstElementChild;
   document.querySelector(".nav-bar").classList.toggle("solid",!(first&&first.classList.contains("dark")));
   app.querySelectorAll(".dark").forEach(function(d){if(!d.querySelector(".sg")) d.insertAdjacentHTML("afterbegin",'<shader-gradient class="sg" aria-hidden="true"></shader-gradient>');});
 }
 app.addEventListener("click",function(e){
   var p=e.target.closest&&e.target.closest(".poster"); if(!p) return;
-  var id=p.getAttribute("data-v"), f=document.createElement("div"); f.className="frame";
-  f.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&cc_load_policy=1" title="Vidéo 3Blue1Brown" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-  p.replaceWith(f);
+  if(p.classList.contains("loading")) return;
+  var id=p.getAttribute("data-v"); p.classList.add("loading");
+  var ifr=document.createElement("iframe");
+  ifr.src="https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";
+  ifr.title="Vidéo 3Blue1Brown"; ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; ifr.allowFullscreen=true; ifr.referrerPolicy="strict-origin-when-cross-origin";
+  ifr.onload=function(){p.classList.add("ready");};
+  p.appendChild(ifr);
+});
+var chauffe=false;
+app.addEventListener("pointerover",function(e){
+  if(chauffe||!(e.target.closest&&e.target.closest(".poster"))) return; chauffe=true;
+  ["https://www.youtube.com","https://www.google.com","https://i.ytimg.com","https://googlevideo.com","https://static.doubleclick.net"].forEach(function(h){var l=document.createElement("link");l.rel="preconnect";l.href=h;l.crossOrigin="";document.head.appendChild(l);});
 });
 window.addEventListener("hashchange",route);
 route();
