@@ -3,6 +3,7 @@
  * Script lié au Google Sheet qui reçoit les résultats du parcours.
  *
  * doPost : le parcours envoie une ligne à chaque étape (positionnement, module, finale, interruption).
+ *          La formation des bénévoles envoie une ligne « badge-benevole » quand un badge est délivré.
  * doGet  : l'espace CharabIA lit toutes les lignes, seulement avec la bonne clé d'accès.
  * purger : supprime les lignes de plus de 12 mois (sauf les attestations délivrées).
  *
@@ -12,7 +13,7 @@
 var FEUILLE = 'Résultats';
 var COLONNES = ['date', 'session', 'prenom', 'nom', 'organisation', 'code', 'etape', 'module', 'score', 'niveau',
   'competences', 'score_finale', 'score_total', 'pourcentage', 'attestation', 'numero_attestation', 'niveaux',
-  'sorties', 'sorties_total'];
+  'sorties', 'sorties_total', 'civilite', 'email', 'occupation'];
 var CONSERVATION_JOURS = 365;
 
 function feuille_() {

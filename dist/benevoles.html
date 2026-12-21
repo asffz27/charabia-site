@@ -323,11 +323,11 @@ footer a{color:var(--encre-2)}
 .lessons li.soon{color:#8a8693}
 .keys{margin:0;padding:0;list-style:none;display:grid;gap:14px}
 .keys li{padding-left:22px;position:relative;line-height:1.6}
-.keys li:before{content:"";position:absolute;left:2px;top:.7em;width:7px;height:7px;border-radius:50%;background:#1B45F2}
+.keys li:before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:#0B0D18}
 .video{margin:0;display:grid;gap:12px}
 .video figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .video figcaption span{font-size:14px;color:#585463}
-.video .vtag{color:#1B45F2!important;font-weight:500}
+
 .frame{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0B0D18}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .more{border-top:1px solid rgba(11,13,24,.12);padding-top:20px}
@@ -335,10 +335,20 @@ footer a{color:var(--encre-2)}
 .more[open] summary{margin-bottom:20px}
 .eps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(11,13,24,.1);border-radius:8px;overflow:hidden}
 .ep{background:var(--creme,#F3F0E9);padding:24px;display:grid;gap:10px;align-content:start}
-.ep .num{font-family:'Archivo Black',system-ui,sans-serif;font-size:28px;color:#1B45F2;line-height:1}
+.ep .num{font-family:'Archivo Black',system-ui,sans-serif;font-size:28px;color:#0B0D18;line-height:1}
 .ep h3{font-size:19px}
 .ep p{margin:0;line-height:1.55}
 @media (max-width:640px){.eps{grid-template-columns:1fr}.lessons li{padding:14px 16px}}
+
+.video figcaption{display:grid;gap:4px}
+.video figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.poster{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:8px;overflow:hidden;background:#0B0D18;cursor:pointer}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s ease}
+.poster:hover img{opacity:.85}
+.poster .play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#F3F0E9;box-shadow:0 4px 16px rgba(5,6,12,.3)}
+.poster .play:after{content:"";position:absolute;left:29px;top:23px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #0B0D18}
+.src{display:inline-block;color:#0B0D18;font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.ep .src{margin-top:4px}
 </style>
 </head>
 <body>
@@ -351,6 +361,7 @@ footer a{color:var(--encre-2)}
 <script>(function(){
 "use strict";
 var STOCK="charabia-benevoles-v1", SEUIL=80;
+var SHEETS_URL="__SHEETS_URL__";
 var app=document.getElementById("app");
 
 /* ============ Contenu du cours ============ */
@@ -377,19 +388,19 @@ var Q_CAS=[
  Q("Aux Pays-Bas, quel critère utilisé par l’algorithme de détection des fraudes aux allocations de garde d’enfants a été jugé discriminatoire ?",["La nationalité des demandeurs","Le revenu déclaré","L’âge des enfants","La commune de résidence"],"Ne pas avoir uniquement la nationalité néerlandaise augmentait le score de risque. Des milliers de familles ont été accusées à tort, et le gouvernement a démissionné en janvier 2021."),
  Q("En Australie, quel était le défaut central du dispositif Robodebt ?",["Il calculait des dettes à partir d’une moyenne annuelle des revenus au lieu des revenus réels","Il refusait les demandes écrites à la main","Il versait les aides en double","Il ne fonctionnait que la nuit"],"La moyenne lissée ne correspondait pas aux revenus réels de chaque quinzaine. Le dispositif a été jugé illégal, et une commission royale l’a sévèrement critiqué en 2023."),
  Q("En France, que reproche-t-on à l’algorithme de notation de la Caisse nationale des allocations familiales ?",["Il attribue des scores de risque plus élevés aux allocataires les plus précaires, qui sont donc plus contrôlés","Il calcule mal le montant des aides","Il publie les données des allocataires","Il remplace les conseillers au guichet"],"Des associations ont obtenu le code source en 2023, puis quinze organisations ont saisi le Conseil d’État en octobre 2024."),
- Q("En 2023 à New York, un avocat a cité devant le juge des décisions de justice qui n’existaient pas. Que montre ce cas ?",["Un outil d’IA générative peut inventer des sources crédibles : il faut toujours les vérifier","Les juges utilisent l’IA pour rendre leurs décisions","Les bases de données juridiques sont fausses","L’IA refuse de répondre aux questions juridiques"],"C’est une hallucination : le texte avait l’air sérieux mais les références étaient inventées. L’avocat a été sanctionné."),
+ Q("En 2023 à New York, des avocats ont cité devant le juge des décisions de justice qui n’existaient pas. Que montre ce cas ?",["Un outil d’IA générative peut inventer des sources crédibles : il faut toujours les vérifier","Les juges utilisent l’IA pour rendre leurs décisions","Les bases de données juridiques sont fausses","L’IA refuse de répondre aux questions juridiques"],"C’est une hallucination : le texte avait l’air sérieux mais les références étaient inventées. Les avocats ont été sanctionnés."),
  Q("Point commun à ces affaires, quelle leçon transmettre aux élèves ?",["Une décision calculée par une machine peut être fausse ou injuste : il faut pouvoir la contrôler et la contester","Il ne faut jamais utiliser d’ordinateur","Les machines sont toujours plus justes que les humains","Seuls les ingénieurs sont concernés"],"Dans chaque cas, des personnes ont subi les erreurs d’un système automatisé sans pouvoir facilement les contester.")
 ];
 var Q_ANIM=[
- Q("Avant l’arrivée de la classe, que faites-vous en priorité ?",["Vérifier le contenu de la box : plateau, coffre, cartes, lampes, feutres, diplômes","Préparer un diaporama de 40 diapositives","Installer une IA sur le téléphone de chaque élève","Relire le règlement intérieur du collège"],"Un élément manquant bloque un jeu entier. Le binôme vérifie le matériel de chaque box avant la séance."),
- Q("Pendant l’atelier, qui fait quoi ?",["Le binôme d’animateurs anime, le professeur supervise","Le professeur anime, les animateurs observent","Un seul animateur gère les deux demi-groupes","Les élèves s’organisent seuls"],"Chaque animateur suit un demi-groupe. Le professeur reste présent et garant du cadre de la classe."),
+ Q("Avant l’arrivée de la classe, que faites-vous en priorité ?",["Vérifier le matériel de la BoxIA : plateau de jeu, coffre, cartes, lampes, feutres, diplômes","Préparer un diaporama de 40 diapositives","Installer une IA sur le téléphone de chaque élève","Relire le règlement intérieur du collège"],"Un élément manquant bloque un jeu entier. Le binôme vérifie le matériel avant chaque atelier."),
+ Q("Pendant l’atelier, qui fait quoi ?",["Le binôme d’animateurs anime, le professeur supervise","Le professeur anime, les animateurs observent","Un seul animateur gère toute la classe","Les élèves s’organisent seuls"],"Le professeur reste présent et garant du cadre de la classe."),
  Q("Pendant le mini-cours, comment garder l’attention ?",["Poser régulièrement des questions simples et faire noter des mots-clés","Lire ses notes sans interruption pour tenir le temps","Montrer une vidéo de 20 minutes","Garder les questions pour la fin"],"Les mots-clés notés serviront tout de suite dans le premier jeu de vocabulaire."),
  Q("Un élève vous demande : « Est-ce que l’IA réfléchit comme nous ? » Que répondez-vous ?",["Non : elle calcule le mot ou l’image la plus probable à partir de ce qu’elle a appris, sans conscience","Oui, elle pense mais plus vite","Personne ne sait, c’est un mystère","Oui, si on lui parle poliment"],"L’activité « Le chat mange une… » permet de le faire sentir : les élèves devinent le mot le plus probable, comme le modèle."),
  Q("Lors du jeu de raisonnement, une équipe recopie la réponse donnée par l’IA sans pouvoir l’expliquer. Que faites-vous ?",["Vous lui demandez d’expliquer chaque étape : c’est l’explication qui fait gagner l’épreuve","Vous validez, la réponse est juste","Vous retirez l’accès à l’IA à toute la classe","Vous donnez la réponse aux autres équipes"],"L’objectif est un usage choisi de l’IA : comprendre les étapes, pas seulement obtenir le résultat."),
  Q("Une image générée par une équipe montre un stéréotype. Que faites-vous ?",["Vous en faites un sujet de discussion collective sur les biais","Vous l’effacez pour ne pas gêner la classe","Vous changez d’outil sans rien dire","Vous disqualifiez l’équipe"],"Ce moment est le cœur du jeu sur les images : faire repérer le biais et chercher d’où il vient."),
  Q("Un élève veut écrire son nom, son adresse ou mettre une photo de lui dans l’outil d’IA. Que faites-vous ?",["Vous l’en empêchez et expliquez qu’on ne confie pas ses données personnelles à ces outils","Vous le laissez faire, c’est un jeu","Vous utilisez plutôt les données d’un camarade","Vous demandez l’autorisation au professeur puis vous le laissez faire"],"C’est l’occasion de rappeler un réflexe simple de protection des données."),
  Q("Quelle formule de prompt enseignez-vous aux élèves ?",["Un rôle, une tâche, puis le contexte et les contraintes","Une seule phrase la plus courte possible","Beaucoup de formules de politesse","Des mots-clés sans verbe"],"Exemple : « Agis comme un guide de survie. Donne-moi trois objets pour mon sac. Je suis dans une jungle imaginaire, réponds en deux phrases. »"),
- Q("Comment se termine l’atelier ?",["Remise des diplômes, court questionnaire et temps de questions","Les élèves partent dès la fin du dernier jeu","Un contrôle noté","Une vidéo de conclusion"],"Le questionnaire porte sur ce que l’élève a appris, ce qui l’a surpris et ce qu’il veut approfondir.")
+ Q("Comment se termine l’atelier ?",["Remise des diplômes et des éventails mémo, court questionnaire et temps de questions","Les élèves partent dès la fin du dernier jeu","Un contrôle noté","Une vidéo de conclusion"],"Le questionnaire porte sur ce que l’élève a appris, ce qui l’a surpris et ce qu’il veut approfondir.")
 ];
 
 var SECTIONS=[
@@ -397,7 +408,7 @@ var SECTIONS=[
   {id:"bienvenue",titre:"Bienvenue chez les animateurs",duree:2,blocs:[
    T("Vous allez animer des ateliers CharabIA auprès de collégiens."),
    P(["Notre mission : initier les élèves à l’intelligence artificielle et développer leur esprit critique, en priorité dans les collèges en éducation prioritaire et en zone rurale.",
-      "Un atelier dure 2 heures. C’est un escape game sur un plateau de jeu, la BoxIA, animé par un binôme.",
+      "Un atelier dure deux heures. C’est un escape game pédagogique, joué en équipe autour d’un plateau de jeu et animé par un binôme.",
       "Ce cours a trois parties : comprendre l’IA, la voir à l’œuvre dans des cas réels, puis animer. Il se termine par un quiz et un badge."])]}
  ]},
  {id:"ia",titre:"Comprendre l’IA générative",quiz:{id:"quiz-ia",titre:"Quiz · Comprendre l’IA générative",questions:Q_IA},lecons:[
@@ -439,24 +450,25 @@ var SECTIONS=[
       "Modèle à poids ouverts : ses paramètres sont téléchargeables. On peut le faire tourner sur ses propres machines, mais on ne connaît pas forcément ses données d’entraînement, et la licence peut poser des conditions.",
       "Modèle open source : en 2024, l’Open Source Initiative a défini l’IA open source. Il faut pouvoir l’utiliser, l’étudier, la modifier et la partager, avec les paramètres, le code d’entraînement et une description détaillée des données.",
       "Open data : des données publiées pour être librement réutilisées. Elles peuvent nourrir un modèle ouvert comme un modèle fermé.",
-      "Pourquoi c’est important : un modèle ouvert peut être examiné par des chercheurs et installé chez soi, ce qui évite d’envoyer ses données à un éditeur extérieur."])]},
-  {id:"cas",titre:"Quand les algorithmes se trompent : cas réels",duree:6,blocs:[
+      "Pourquoi c’est important : un modèle ouvert peut être examiné par des chercheurs et installé chez soi, ce qui évite d’envoyer ses données à un éditeur extérieur."]),
+   {type:"lien",href:"https://opensource.org/ai/open-source-ai-definition",txt:"Lire la définition de l’Open Source Initiative (en anglais)"}]},
+  {id:"cas",titre:"Quand les algorithmes se trompent",duree:6,blocs:[
    T("Des cas réels pour illustrer vos propos devant les élèves."),
-   C([["Pays-Bas · allocations de garde d’enfants","L’administration fiscale a utilisé un modèle de risque pour repérer les fraudes. Ne pas avoir uniquement la nationalité néerlandaise augmentait le score. Des milliers de familles ont été accusées à tort. Le gouvernement a démissionné en janvier 2021.","Les biais : une donnée choisie par des humains rend le système discriminatoire."],
-      ["Australie · Robodebt","De 2016 à 2019, l’État a calculé automatiquement des dettes d’allocataires à partir d’une moyenne annuelle de leurs revenus. Des centaines de milliers de dettes étaient fausses. Le dispositif a été jugé illégal et une commission royale l’a condamné en 2023.","Une règle de calcul simple peut être fausse. La décision doit pouvoir être contestée."],
-      ["France · score de risque des CAF","La Caisse nationale des allocations familiales attribue à chaque allocataire un score de risque qui oriente les contrôles. Des associations ont obtenu le code en 2023 : les plus précaires obtiennent des scores plus élevés. Quinze organisations ont saisi le Conseil d’État en octobre 2024.","La transparence : sans le code, impossible de vérifier ce que fait l’algorithme."],
-      ["États-Unis · l’avocat et les fausses décisions","En 2023, un avocat de New York a cité devant le juge des décisions de justice inventées par un assistant d’IA générative. Il a été sanctionné.","Les hallucinations : vérifier chaque source, même quand le texte a l’air sérieux."]]),
-   P(["Avec les élèves, racontez le cas en deux phrases puis demandez : qui a été touché ? qui aurait pu s’en rendre compte ? comment l’éviter ?"])]}
+   C([["Pays-Bas · allocations de garde d’enfants","L’administration fiscale a utilisé un modèle de risque pour repérer les fraudes. Ne pas avoir uniquement la nationalité néerlandaise augmentait le score. Des milliers de familles ont été accusées à tort. Le gouvernement a démissionné en janvier 2021.","Les biais : une donnée choisie par des humains rend le système discriminatoire.","https://www.amnesty.org/en/latest/news/2021/10/xenophobic-machines-dutch-child-benefit-scandal/"],
+      ["Australie · Robodebt","De 2016 à 2019, l’État a calculé automatiquement des dettes d’allocataires à partir d’une moyenne annuelle de leurs revenus. Des centaines de milliers de dettes étaient fausses. Le dispositif a été jugé illégal et une commission royale l’a condamné en 2023.","Une règle de calcul simple peut être fausse. La décision doit pouvoir être contestée.","https://www.legalaid.vic.gov.au/learning-from-the-failures-of-robodebt"],
+      ["France · score de risque des CAF","La Caisse nationale des allocations familiales attribue à chaque allocataire un score de risque qui oriente les contrôles. Des associations ont obtenu le code en 2023 : les plus précaires obtiennent des scores plus élevés. Quinze organisations ont saisi le Conseil d’État en octobre 2024.","La transparence : sans le code, impossible de vérifier ce que fait l’algorithme.","https://www.amnesty.fr/liberte-d-expression/actualites/france-l-algorithme-de-la-caisse-nationale-des-allocations-familiales-cible-les-plus-precaire"],
+      ["États-Unis · les avocats et les fausses décisions","En 2023, deux avocats de New York ont cité devant le juge des décisions de justice inventées par ChatGPT. Ils ont été sanctionnés.","Les hallucinations : vérifier chaque source, même quand le texte a l’air sérieux.","https://leclaireur.fnac.com/article/315344-deux-avocats-sanctionnes-pour-avoir-utilise-chatgpt-au-tribunal/"]]),
+   {type:"p",txt:"Avec les élèves, racontez le cas en deux phrases puis demandez : qui a été touché ? qui aurait pu s’en rendre compte ? comment l’éviter ?"}]}
  ]},
  {id:"animer",titre:"Animer un atelier",quiz:{id:"quiz-anim",titre:"Quiz · Animer un atelier",questions:Q_ANIM},lecons:[
   {id:"format",titre:"Le format d’un atelier",duree:4,blocs:[
-   T("Deux heures, une classe de 6e, deux demi-groupes et un binôme d’animateurs."),
+   T("Deux heures, 15 élèves, un binôme d’animateurs."),
    E([["Lancement · 5 min","Accueillir les élèves, présenter le thème et les règles, former des équipes équilibrées."],
       ["Mini-cours · 20 min","Introduire les notions clés de l’IA de façon interactive."],
-      ["Jeux · 85 min","Deux demi-groupes de 6 ou 7 élèves, chacun avec une box et deux équipes rivales. Chaque épreuve réussie débloque la suivante."],
+      ["Jeux · 85 min","Les élèves jouent en équipes rivales autour du plateau de jeu. Chaque épreuve réussie débloque la suivante."],
       ["Clôture · 15 min","Bilan, questions, remise des diplômes et retours à chaud."]]),
    P(["Le binôme anime. Le professeur supervise.",
-      "Avant la séance, vérifiez le matériel de chaque box : plateau, pions, coffre avec cadenas, fiches imprimées, cartes, lampes à lumière bleue, feutres effaçables, diplômes et éventails."])]},
+      "Avant la séance, vérifiez le matériel de la BoxIA : plateau de jeu, pions, coffre avec cadenas, fiches, cartes, lampes à lumière bleue, feutres effaçables, diplômes et éventails mémo."])]},
   {id:"minicours",titre:"Le mini-cours",duree:5,blocs:[
    T("Vingt minutes pour donner aux élèves le vocabulaire dont ils auront besoin dans les jeux."),
    P(["Ce qu’est l’IA : un système qui réalise des tâches demandant normalement de l’intelligence humaine. Elle donne l’impression de comprendre, mais n’a aucune conscience.",
@@ -479,7 +491,7 @@ var SECTIONS=[
       "Faites expliquer : une équipe qui a la bonne réponse doit pouvoir dire comment elle l’a trouvée.",
       "Transformez chaque surprise en discussion : une erreur de l’IA ou une image biaisée sont les meilleurs moments de l’atelier.",
       "Aucune donnée personnelle d’élève dans les outils d’IA : ni nom, ni adresse, ni photo.",
-      "Terminez à l’heure : diplômes, questionnaire et questions des élèves."])]}
+      "Terminez à l’heure : diplômes, éventails mémo, questionnaire et questions des élèves."])]}
  ]}
 ];
 var FINAL={id:"final",titre:"Quiz final",questions:Q_IA.slice(0,4).concat(Q_OUV.slice(0,2),Q_CAS.slice(0,2),Q_ANIM.slice(2,6))};
@@ -528,10 +540,12 @@ function screenHome(){
 function blocHtml(b){
   if(b.type==="lead") return '<p class="lead">'+esc(b.txt)+'</p>';
   if(b.type==="points") return '<ul class="keys">'+b.items.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
-  if(b.type==="video") return '<figure class="video"><figcaption><span class="vtag">'+(b.facultatif?"Approfondissement":"À regarder")+'</span><b>'+esc(b.titre)+'</b><span>3Blue1Brown · '+b.duree+' · en anglais, sous-titres disponibles</span></figcaption>'+
-    '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+b.id+'?rel=0&cc_load_policy=1&hl=fr&cc_lang_pref=fr" title="'+esc(b.titre)+' (3Blue1Brown)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
+  if(b.type==="p") return '<p>'+esc(b.txt)+'</p>';
+  if(b.type==="lien") return '<a class="src" href="'+esc(b.href)+'" target="_blank" rel="noopener">'+esc(b.txt)+'</a>';
+  if(b.type==="video") return '<figure class="video"><button type="button" class="poster" data-v="'+b.id+'" aria-label="Lire la vidéo '+esc(b.titre)+'"><img src="https://i.ytimg.com/vi/'+b.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button>'+
+    '<figcaption><b>'+esc(b.titre)+'</b><span>3Blue1Brown · '+b.duree+' · en anglais · <a href="https://www.youtube.com/watch?v='+b.id+'" target="_blank" rel="noopener">Ouvrir sur YouTube</a></span></figcaption></figure>';
   if(b.type==="epreuves") return '<div class="eps">'+b.liste.map(function(e,k){return '<div class="ep"><span class="num">'+(k+1)+'</span><h3>'+esc(e[0])+'</h3>'+(e.length>2?'<p><b>Le jeu.</b> '+esc(e[1])+'</p><p><b>Ce que l’élève apprend.</b> '+esc(e[2])+'</p>':'<p>'+esc(e[1])+'</p>')+'</div>';}).join("")+'</div>';
-  if(b.type==="cas") return '<div class="eps">'+b.liste.map(function(e){return '<div class="ep"><h3>'+esc(e[0])+'</h3><p>'+esc(e[1])+'</p><p><b>À retenir.</b> '+esc(e[2])+'</p></div>';}).join("")+'</div>';
+  if(b.type==="cas") return '<div class="eps">'+b.liste.map(function(e){return '<div class="ep"><h3>'+esc(e[0])+'</h3><p>'+esc(e[1])+'</p><p><b>À retenir.</b> '+esc(e[2])+'</p>'+(e[3]?'<a class="src" href="'+esc(e[3])+'" target="_blank" rel="noopener">Lire l’article</a>':'')+'</div>';}).join("")+'</div>';
   return "";
 }
 function screenLecon(id){
@@ -585,13 +599,17 @@ function screenBadge(){
     return;
   }
   if(!S.badge){
-    app.innerHTML='<section class="card stack"><span class="eyebrow">Badge Animateur CharabIA</span><h2>Votre nom sur le badge</h2>'+
-      '<form class="form" id="f" novalidate><div class="field full"><label for="civ">Civilité</label><select id="civ"><option value="">Choisir</option><option value="M">Monsieur</option><option value="F">Madame</option><option value="X">Aucun</option></select></div><div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div><div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name"></div>'+
+    app.innerHTML='<section class="card stack"><span class="eyebrow">Badge Animateur CharabIA</span><h2>Vos informations</h2>'+
+      '<form class="form" id="f" novalidate><div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div><div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name"></div>'+
+      '<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email"></div><div class="field"><label for="occ">Occupation</label><input id="occ"></div>'+
+      '<div class="field full"><label for="civ">Civilité</label><select id="civ"><option value="">Choisir</option><option value="M">Monsieur</option><option value="F">Madame</option><option value="X">Aucun</option></select></div>'+
+      '<p class="muted field full">Ces informations sont transmises à CharabIA pour le suivi de ses bénévoles.</p>'+
       '<div class="field full"><span class="err" id="err" role="alert"></span><div class="row"><button class="btn" type="submit">Obtenir mon badge</button></div></div></form></section>';
     document.getElementById("f").onsubmit=function(e){e.preventDefault();
-      var c=document.getElementById("civ").value, p=document.getElementById("prenom").value.trim(), n=document.getElementById("nom").value.trim();
-      if(!c||!p||!n){document.getElementById("err").textContent="Indiquez votre civilité, votre prénom et votre nom.";return;}
-      S.badge={civ:c,prenom:p,nom:n,id:newId(),date:new Date().toISOString(),score:S.quiz.final.score}; save(); screenBadge();};
+      var g=function(x){return document.getElementById(x).value.trim();}, c=g("civ"), p=g("prenom"), n=g("nom"), m=g("email"), o=g("occ"), er=document.getElementById("err");
+      if(!p||!n||!m||!o||!c){er.textContent="Remplissez tous les champs.";return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent="Vérifiez votre adresse e-mail.";return;}
+      S.badge={civ:c,prenom:p,nom:n,email:m,occupation:o,id:newId(),date:new Date().toISOString(),score:S.quiz.final.score}; save(); envoi(S.badge); screenBadge();};
     return;
   }
   var b=S.badge, date=new Date(b.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
@@ -603,6 +621,12 @@ function screenBadge(){
     '<div class="foot"><span>Badge interne de formation des bénévoles.</span><span>charabia-site.vercel.app</span></div></div></section>'+
     '<div class="row noprint" style="margin-top:32px"><button class="btn" id="pdf">Télécharger le badge (PDF)</button></div></div>';
   document.getElementById("pdf").onclick=function(){window.print();};
+}
+
+function envoi(b){
+  if(SHEETS_URL.indexOf("__")===0) return;
+  var d={session:b.id,etape:"badge-benevole",prenom:b.prenom,nom:b.nom,civilite:{M:"Monsieur",F:"Madame",X:"Aucun"}[b.civ],email:b.email,occupation:b.occupation,score_finale:b.score,attestation:"oui",numero_attestation:b.id};
+  try{fetch(SHEETS_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)}).catch(function(){});}catch(e){}
 }
 
 /* ============ Navigation ============ */
@@ -617,6 +641,12 @@ function route(){
   document.querySelector(".nav-bar").classList.toggle("solid",!(first&&first.classList.contains("dark")));
   app.querySelectorAll(".dark").forEach(function(d){if(!d.querySelector(".sg")) d.insertAdjacentHTML("afterbegin",'<shader-gradient class="sg" aria-hidden="true"></shader-gradient>');});
 }
+app.addEventListener("click",function(e){
+  var p=e.target.closest&&e.target.closest(".poster"); if(!p) return;
+  var id=p.getAttribute("data-v"), f=document.createElement("div"); f.className="frame";
+  f.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&cc_load_policy=1" title="Vidéo 3Blue1Brown" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  p.replaceWith(f);
+});
 window.addEventListener("hashchange",route);
 route();
 })();
