@@ -375,6 +375,10 @@ footer a{color:var(--encre-2)}
 .ile-panel a.ile-som{margin-top:12px;border-top:1px solid rgba(243,240,233,.12);border-radius:0;padding-top:4px;color:rgba(243,240,233,.78)}
 @media (max-width:760px){.ile{position:static;transform:none;max-width:210px;height:44px}.ile-panel{top:68px}}
 @media (prefers-reduced-motion:reduce){.ile-panel{animation:none}.poster.loading .play:after{animation-duration:2s}}
+main{padding-bottom:56px}
+#app>.stack>.card:last-child,#app>.card:last-child{padding-bottom:0}
+.btn.prec{display:inline-flex;align-items:center;gap:8px}
+.btn.prec svg{flex:none}
 </style>
 </head>
 <body>
@@ -595,10 +599,12 @@ function screenLecon(id){
   app.innerHTML='<div class="stack"><section class="stack" style="gap:12px"><span class="eyebrow">'+esc(sec.titre)+'</span><h2>'+esc(l.titre)+'</h2></section>'+
     '<section class="card stack">'+main.map(blocHtml).join("")+
     (vids.length?'<details class="more"><summary>Approfondir avec 3Blue1Brown ('+vids.length+' vidéo'+(vids.length>1?"s":"")+')</summary><div class="stack">'+vids.map(blocHtml).join("")+'</div></details>':'')+
-    '<div class="row"><button class="btn" id="next">'+(nx?(nx.type==="quiz"?"Passer au quiz":"Leçon suivante"):"Terminer")+'</button></div></section></div>';
+    '<div class="row nav-lecon">'+retour(STEPS[i-1])+'<button class="btn" id="next">'+(nx?(nx.type==="quiz"?"Passer au quiz":"Leçon suivante"):"Terminer")+'</button></div></section></div>';
   document.getElementById("next").onclick=function(){S.vu[id]=true;save();go(nx?nx.href:"#/");};
 }
 
+var FLECHE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+function retour(st){return '<a class="btn ghost prec" href="'+(st?st.href:"#/")+'">'+FLECHE+'<span>'+(st?(st.type==="quiz"?"Quiz précédent":"Leçon précédente"):"Sommaire")+'</span></a>';}
 /* ============ Quiz ============ */
 function revoir(qid){var r="#/";SECTIONS.forEach(function(sec){if(sec.quiz&&sec.quiz.id===qid){var l=sec.lecons.filter(function(x){return !x.bientot;})[0];if(l)r="#/lecon/"+l.id;}});return r;}
 function screenQuiz(qid){
