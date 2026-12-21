@@ -61,8 +61,11 @@ main{padding:48px 0 88px}
 #app>.stack>.stack:first-child{padding-bottom:8px}
 .dark{position:relative;color:var(--creme);margin:0 calc(50% - 50vw);padding:clamp(88px,10vw,132px) max(24px,calc(50vw - 546px)) clamp(48px,5vw,64px);
   background:#0b1a6e url(/assets/attestation-fond.jpg) center/cover no-repeat;overflow:hidden}
-.dark:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,6,12,.34) 0%,rgba(5,6,12,.38) 44%,rgba(5,6,12,.82) 100%)}
-.dark>*{position:relative}
+.dark:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(5,6,12,.34) 0%,rgba(5,6,12,.38) 44%,rgba(5,6,12,.82) 100%)}
+.dark>*{position:relative;z-index:2}
+.dark>.sg{position:absolute;inset:0;z-index:0}
+.dark.full{min-height:calc(100svh - 68px);justify-content:flex-end}
+.dark.full:last-child{margin-bottom:-88px}
 #app>.dark:first-child,#app>.stack>.dark:first-child{margin-top:-48px}
 #app>.stack>.dark:not(:first-child){margin-top:56px;margin-bottom:-88px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -559,15 +562,15 @@ function celebrate(){
 function screenWelcome(){
   var started=S.user&&S.diag;
   var html='<div class="stack">'+
-  '<section class="dark stack" style="gap:28px">'+
+  '<section class="dark stack full" style="gap:28px">'+
     '<div class="stack" style="gap:16px"><span class="eyebrow">Parcours en ligne · gratuit · environ 1 heure</span>'+
     '<h1>Socle commun de l’intelligence artificielle</h1>'+
-    '<p class="muted measure" style="font-size:18px">Comprendre l’IA générative, en identifier les risques, protéger les données et rédiger des consignes efficaces. À la clé, une attestation CharabIA à partir de '+CONFIG.seuil+' % de bonnes réponses.</p></div>'+
+    '<p class="muted measure" style="font-size:18px">Comprendre l’IA générative, en identifier les risques, protéger les données et rédiger des consignes efficaces. À la clé, une attestation CharabIA à partir de '+CONFIG.seuil+' % de bonnes réponses.</p></div>'+
     '<div class="steps">'+
       '<div class="step"><b>1</b><strong>Positionnement</strong><span>8 questions pour situer votre point de départ.</span><span class="tagline free">Ne compte pas</span></div>'+
       '<div class="step"><b>2</b><strong>Notions et entraînement</strong><span>Dans chaque module, 5 notions à lire et des questions corrigées pour vous entraîner.</span><span class="tagline free">Ne compte pas</span></div>'+
       '<div class="step"><b>3</b><strong>Évaluations</strong><span>15 questions par module, puis 20 questions finales.</span><span class="tagline count">Compte pour l’attestation</span></div>'+
-      '<div class="step"><b>4</b><strong>Attestation</strong><span>'+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+', soit '+CONFIG.seuil+' %.</span></div>'+
+      '<div class="step"><b>4</b><strong>Attestation</strong><span>'+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+', soit '+CONFIG.seuil+' %.</span></div>'+
     '</div>'+
   '</section>';
   if(started){
@@ -576,7 +579,7 @@ function screenWelcome(){
   }
   html+='<section class="card stack">'+
     '<div class="stack" style="gap:8px"><h2>Comment le score est calculé</h2>'+
-    '<p class="measure">Chaque module évalue <b>5 compétences</b>. Pour chacune, <b>3 questions</b> montent d’un niveau à l’autre : débutant, intermédiaire, expert. Votre niveau dans la compétence est le dernier palier réussi sans faute. Les 20 compétences sont décrites dans <a href="#/notions">la page des notions</a> : ce sont elles qu’il faut maîtriser pour atteindre les '+CONFIG.seuil+' %.</p></div>'+
+    '<p class="measure">Chaque module évalue <b>5 compétences</b>. Pour chacune, <b>3 questions</b> montent d’un niveau à l’autre : débutant, intermédiaire, expert. Votre niveau dans la compétence est le dernier palier réussi sans faute. Les 20 compétences sont décrites dans <a href="#/notions">la page des notions</a> : ce sont elles qu’il faut maîtriser pour atteindre les '+CONFIG.seuil+' %.</p></div>'+
     '<div class="ladder">'+
       '<div class="rung">'+lvlChip(1)+'<b>Je reconnais la notion</b><span>Définitions et réflexes de base.</span></div>'+
       '<div class="rung">'+lvlChip(2)+'<b>Je l’applique</b><span>Cas concrets de travail.</span></div>'+
@@ -612,7 +615,7 @@ function screenWelcome(){
 
 /* ============ Positionnement ============ */
 function screenDiagIntro(){
-  app.innerHTML='<div class="stack"><section class="dark stack" style="gap:22px">'+
+  app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px">'+
     '<span class="eyebrow">Étape 1 · Positionnement</span><h2>Où en êtes-vous avec l’IA ?</h2>'+
     '<p class="muted measure" style="font-size:18px">Huit questions, deux par module, pour situer votre point de départ. Elles ne comptent pas pour l’attestation : il n’y a ni chrono ni piège.</p>'+
     '<ul class="rules">'+
@@ -753,7 +756,7 @@ function screenEvalIntro(tid){
   var t=theme(tid); if(!t||!S.user) return go("#/parcours");
   if(S.mods[tid]&&S.mods[tid].done) return go("#/bilan/"+tid);
   var interrupted=S.mods[tid]&&S.mods[tid].interrompue;
-  app.innerHTML='<div class="stack"><section class="dark stack" style="gap:22px">'+
+  app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px">'+
     '<span class="eyebrow">Évaluation · '+esc(t.n)+'</span><h2>'+esc(t.titre)+'</h2>'+
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue après deux sorties de fenêtre. Vous recommencez depuis le début.</p>':'')+
     '<p class="muted measure" style="font-size:18px">Les questions avancent compétence par compétence. Pour chacune : une question de niveau débutant, une de niveau intermédiaire, une de niveau expert.</p>'+
@@ -836,7 +839,7 @@ function screenFinalIntro(){
   if(modsDone()<THEMES.length) return go("#/parcours");
   if(S.final&&S.final.done) return go("#/resultat");
   var interrupted=S.final&&S.final.interrompue;
-  app.innerHTML='<div class="stack"><section class="dark stack" style="gap:22px"><span class="eyebrow">Évaluation finale</span><h2>Les quatre modules réunis</h2>'+
+  app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px"><span class="eyebrow">Évaluation finale</span><h2>Les quatre modules réunis</h2>'+
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue. Vous recommencez depuis le début.</p>':'')+
     '<div class="row"><span class="muted">Vous avez déjà '+goodSoFar()+' bonnes réponses. Il vous en faut '+Math.max(0,BESOIN-goodSoFar())+' sur les 20 de cette évaluation pour l’attestation.</span></div>'+
     evalRules(20,CONFIG.dureeFinal/60)+
@@ -871,8 +874,8 @@ function attestHtml(){
     '<div class="txt"><span class="lead">CharabIA atteste que</span><span class="who">'+esc(S.user.prenom)+' '+esc(S.user.nom)+'</span>'+
       '<span class="title">a validé le parcours « Socle commun de l’intelligence artificielle » : comprendre l’IA générative, identifier les risques, protéger les données, rédiger des consignes efficaces.</span></div>'+
     '<div class="facts">'+
-      '<div class="fact"><span>Score</span><b>'+p+' %</b></div>'+
-      '<div class="fact"><span>Seuil</span><b>'+CONFIG.seuil+' %</b></div>'+
+      '<div class="fact"><span>Score</span><b>'+p+' %</b></div>'+
+      '<div class="fact"><span>Seuil</span><b>'+CONFIG.seuil+' %</b></div>'+
       '<div class="fact"><span>Niveau</span><b>'+niveau+'</b></div>'+
       '<div class="fact"><span>Délivrée le</span><b>'+dateFr(S.attest.date)+'</b></div>'+
     '</div>'+
@@ -886,7 +889,7 @@ function screenResult(){
   var html='<div class="stack">'+
     '<section class="card stack"><span class="eyebrow">Parcours terminé</span>'+
       '<h2>'+(passed?"Bravo "+esc(S.user.prenom)+", vous obtenez votre attestation.":"Vous y êtes presque, "+esc(S.user.prenom)+".")+'</h2>'+
-      '<div class="scores"><div class="score"><b>'+p+' %</b><span>'+total+' bonnes réponses sur '+TOTAL_EVAL+' · seuil '+CONFIG.seuil+' %</span></div><div class="score"><b>'+S.final.good+'/20</b><span>Évaluation finale</span></div><div class="score"><b>'+(S.diag?S.diag.good:0)+'/8</b><span>Positionnement (ne compte pas)</span></div></div>'+
+      '<div class="scores"><div class="score"><b>'+p+' %</b><span>'+total+' bonnes réponses sur '+TOTAL_EVAL+' · seuil '+CONFIG.seuil+' %</span></div><div class="score"><b>'+S.final.good+'/20</b><span>Évaluation finale</span></div><div class="score"><b>'+(S.diag?S.diag.good:0)+'/8</b><span>Positionnement (ne compte pas)</span></div></div>'+
       '<div class="comps">'+THEMES.map(function(t){var m=S.mods[t.id];return '<div class="crow"><span><b>'+esc(t.n)+'</b> · '+esc(t.titre)+' <span class="muted">('+m.good+'/15)</span></span>'+gauge(m.niveau)+'<span class="lvltxt">'+NIV[m.niveau]+'</span></div>';}).join("")+'</div>'+
     '</section>';
   if(passed){
@@ -1010,8 +1013,13 @@ window.addEventListener("hashchange",function(){
   if(guard.armed&&guard.abort){ guard.abort(); toast("Évaluation interrompue : vous avez quitté la page."); }
   route();
 });
+/* Dégradé animé du site (même script que l'accueil) glissé dans chaque bandeau bleu. */
+new MutationObserver(function(){
+  app.querySelectorAll(".dark").forEach(function(d){if(!d.querySelector(".sg")) d.insertAdjacentHTML("afterbegin",'<shader-gradient class="sg" aria-hidden="true"></shader-gradient>');});
+}).observe(app,{childList:true,subtree:true});
 route();
 })();
 </script>
+<script src="/js/shader-gradient.js"></script>
 </body>
 </html>
