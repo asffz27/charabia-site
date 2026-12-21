@@ -132,7 +132,7 @@
     {
      "id": "m3c1",
      "titre": "Classer l’information",
-     "notion": "Publique : déjà publiée. Interne : le fonctionnement de l’entreprise. Confidentielle : formules, données clients, recherche non publiée, données personnelles."
+     "notion": "Publique : déjà publiée. Interne : le fonctionnement de l’entreprise. Confidentielle : contrats, données clients, chiffres non publiés, recherche non publiée, données personnelles."
     },
     {
      "id": "m3c2",
@@ -713,15 +713,15 @@
    "id": "m2h",
    "theme": "pieges",
    "type": "choice",
-   "prompt": "Quelle phrase de ce paragraphe généré pour un communiqué faut-il vérifier en priorité ?",
+   "prompt": "Vous faites rédiger par l’IA l’annonce du marché de Noël de votre association. Quelle phrase faut-il vérifier en priorité ?",
    "options": [
-    "Le sérum Aube sera disponible en boutique au printemps.",
-    "Sa texture légère convient à une routine du matin.",
-    "Selon le Dr Martin, il réduit les rides de 47 % en un mois.",
-    "Il complète la gamme lancée l’an dernier."
+    "Le marché aura lieu le samedi 12 décembre, place de la mairie.",
+    "L’ambiance y est toujours chaleureuse.",
+    "Selon l’Insee, 63 % des habitants de la commune s’y rendent chaque année.",
+    "Les bénévoles installent les stands la veille."
    ],
    "answer": 2,
-   "explain": "Un nom, un pourcentage, une promesse d’efficacité : tout peut être inventé. Une allégation de ce type engage aussi la responsabilité de la maison.",
+   "explain": "Un organisme cité, un pourcentage précis : tout peut être inventé. Une statistique attribuée à une institution se vérifie à la source avant d’être publiée.",
    "refs": [
     "owasp9",
     "dc12"
@@ -757,7 +757,7 @@
    "id": "m2d",
    "theme": "pieges",
    "type": "choice",
-   "prompt": "L’IA vous propose une citation d’un dirigeant célèbre pour votre discours. Que faites-vous ?",
+   "prompt": "Pour le discours de mariage d’un ami, l’IA vous propose une citation d’un écrivain célèbre. Que faites-vous ?",
    "options": [
     "Je l’utilise si elle sonne juste",
     "Je retrouve la source avant de la citer",
@@ -845,7 +845,7 @@
    "id": "m2j",
    "theme": "pieges",
    "type": "choice",
-   "prompt": "Les visuels de campagne générés ne montrent que des peaux claires. Quelle est la bonne correction ?",
+   "prompt": "Les illustrations générées pour présenter votre équipe ne montrent que des hommes jeunes. Quelle est la bonne correction ?",
    "options": [
     "Changer les couleurs de fond",
     "Préciser la diversité attendue dans la consigne, puis relire",
@@ -1148,7 +1148,7 @@
    "id": "m2t",
    "theme": "pieges",
    "type": "choice",
-   "prompt": "Vous avez collé par erreur un extrait de formule dans un outil non autorisé. Quelle est la bonne réaction ?",
+   "prompt": "Vous avez collé par erreur le tableau des salaires de votre équipe dans un outil non autorisé. Quelle est la bonne réaction ?",
    "options": [
     "Supprimer la conversation et ne rien dire",
     "Demander à l’IA d’oublier l’information",
@@ -1170,7 +1170,7 @@
    "id": "m3a",
    "theme": "coffre",
    "type": "sort",
-   "prompt": "Classez ces informations selon la charte de Maison Lysène.",
+   "prompt": "Classez ces informations selon une charte de confidentialité type.",
    "cats": [
     "Publique",
     "Interne",
@@ -1190,11 +1190,11 @@
      2
     ],
     [
-     "Formule du sérum Aube",
+     "Contrat fournisseur avec les prix négociés",
      2
     ]
    ],
-   "explain": "Ce qui est déjà publié est public. Le fonctionnement de la maison est interne. Les formules et les données clients sont confidentielles.",
+   "explain": "Ce qui est déjà publié est public. Le fonctionnement de l’entreprise est interne. Les contrats et les données clients sont confidentiels.",
    "refs": [
     "dc13",
     "anssi"
@@ -1216,11 +1216,11 @@
    ],
    "items": [
     [
-     "Planning de production du trimestre",
+     "Planning des équipes du trimestre",
      1
     ],
     [
-     "Résultats d’un test clinique non publié",
+     "Chiffres de ventes avant leur publication",
      2
     ],
     [
@@ -1232,7 +1232,7 @@
      2
     ]
    ],
-   "explain": "Un résultat non publié reste confidentiel. Un avis devient confidentiel dès qu’il contient des données personnelles.",
+   "explain": "Des chiffres pas encore publiés restent confidentiels. Un avis devient confidentiel dès qu’il contient des données personnelles.",
    "refs": [
     "dc13",
     "rgpd4"
@@ -1254,11 +1254,11 @@
    ],
    "items": [
     [
-     "Hypothèse de recherche pas encore publiée",
+     "Projet de réorganisation pas encore annoncé",
      2
     ],
     [
-     "Tarifs de la boutique en ligne",
+     "Tarifs affichés sur le site",
      0
     ],
     [
@@ -1266,11 +1266,11 @@
      1
     ],
     [
-     "Photo d’une cliente pour un avant-après",
+     "Photo d’un client prise lors d’un événement",
      2
     ]
    ],
-   "explain": "Une photo de cliente est une donnée personnelle, donc confidentielle, même si elle doit servir à une publicité.",
+   "explain": "Une photo de client est une donnée personnelle, donc confidentielle, même si elle doit servir à une publication. Un projet non annoncé reste confidentiel.",
    "refs": [
     "rgpd4",
     "dc13"
@@ -1311,7 +1311,7 @@
     "Faux"
    ],
    "answer": 1,
-   "explain": "Jamais de compte personnel pour des données de la maison, même pressé.",
+   "explain": "Jamais de compte personnel pour des données de l’entreprise, même pressé.",
    "refs": [
     "owasp2",
     "dc42"
@@ -1392,10 +1392,10 @@
    "type": "choice",
    "prompt": "Lequel de ces éléments est une donnée personnelle ?",
    "options": [
-    "Le chiffre d’affaires annuel de la maison, publié dans le rapport d’activité",
+    "Le chiffre d’affaires annuel de l’entreprise, publié dans le rapport d’activité",
     "L’adresse e-mail professionnelle d’une salariée",
-    "Le nom commercial du sérum Aube",
-    "Les horaires d’ouverture de la boutique et son adresse postale"
+    "Le nom commercial d’un produit de l’entreprise",
+    "Les horaires d’ouverture du magasin et son adresse postale"
    ],
    "answer": 1,
    "explain": "Toute information qui permet d’identifier une personne est une donnée personnelle, y compris une adresse professionnelle nominative.",
@@ -1412,7 +1412,7 @@
    "id": "m3j",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Vous remplacez les noms des clientes par des numéros avant une analyse. Comment qualifie-t-on ces données ?",
+   "prompt": "Vous remplacez les noms des clients par des numéros avant une analyse. Comment qualifie-t-on ces données ?",
    "options": [
     "Anonymisées",
     "Pseudonymisées",
@@ -1477,7 +1477,7 @@
    "id": "m3k",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Un fournisseur envoie les données de santé de testeurs du sérum. À quelle catégorie appartiennent-elles ?",
+   "prompt": "Pour préparer un planning, un collègue partage la liste des arrêts maladie de l’équipe. À quelle catégorie appartiennent ces informations ?",
    "options": [
     "Données internes ordinaires",
     "Des données sensibles, au régime renforcé",
@@ -1565,12 +1565,12 @@
    "prompt": "Lequel de ces éléments est une donnée confidentielle ?",
    "options": [
     "Le communiqué déjà publié",
-    "Les dosages du sérum avant son lancement",
-    "Les horaires d’ouverture et l’adresse de la boutique",
+    "Les prix négociés avec un fournisseur",
+    "Les horaires d’ouverture et l’adresse du magasin",
     "Une offre d’emploi publiée sur les réseaux sociaux"
    ],
    "answer": 1,
-   "explain": "Des dosages avant lancement relèvent du secret de fabrication : c’est une donnée confidentielle.",
+   "explain": "Les conditions négociées avec un fournisseur relèvent du secret des affaires : c’est une donnée confidentielle.",
    "refs": [
     "dc13"
    ],
@@ -1691,10 +1691,10 @@
    "type": "order",
    "prompt": "Remettez cette consigne dans l’ordre : rôle, contexte, tâche, format.",
    "pieces": [
-    "Tu es responsable de la relation client.",
-    "Une cliente signale une rougeur après avoir utilisé le sérum Aube.",
-    "Rédige une réponse qui accuse réception et propose un échange avec notre pharmacienne.",
-    "Huit lignes au maximum, un ton empathique, sans jargon médical."
+    "Tu es conseiller en relation client.",
+    "Un client signale que sa commande est arrivée abîmée.",
+    "Rédige une réponse qui s’excuse et propose un remplacement gratuit.",
+    "Huit lignes au maximum, un ton empathique, sans formule toute faite."
    ],
    "explain": "Rôle, contexte, tâche, format : cet ordre aide à n’oublier aucun élément.",
    "refs": [
@@ -1758,7 +1758,7 @@
    "id": "m4a",
    "theme": "consigne",
    "type": "choice",
-   "prompt": "« Tu es chargé de communication. Rédige un post LinkedIn sur le lancement du sérum Aube. » Que manque-t-il à cette consigne ?",
+   "prompt": "« Tu es chargé de communication. Rédige un post LinkedIn sur le lancement de notre nouvelle application. » Que manque-t-il à cette consigne ?",
    "options": [
     "Le rôle",
     "La tâche",
@@ -1784,7 +1784,7 @@
     [
      "Rôle",
      [
-      "Tu es formateur en sécurité au laboratoire.",
+      "Tu es formateur en sécurité incendie.",
       "Tu es un expert reconnu dans tous les domaines.",
       "Tu es mon assistant personnel."
      ]
@@ -1792,17 +1792,17 @@
     [
      "Contexte",
      [
-      "De nouveaux salariés arrivent lundi en production.",
+      "De nouveaux salariés arrivent lundi dans nos bureaux.",
       "C’est assez urgent, merci d’aller vite.",
-      "Tu connais déjà bien notre laboratoire."
+      "Tu connais déjà bien nos locaux."
      ]
     ],
     [
      "Tâche",
      [
-      "Rédige une fiche des cinq règles essentielles.",
+      "Rédige une fiche des cinq consignes d’évacuation essentielles.",
       "Fais quelque chose d’utile sur la sécurité.",
-      "Parle-moi des risques au laboratoire."
+      "Parle-moi des risques dans nos locaux."
      ]
     ],
     [
@@ -2088,9 +2088,9 @@
    "id": "m4m",
    "theme": "consigne",
    "type": "choice",
-   "prompt": "Quelle consigne limite le mieux les inventions dans une foire aux questions tirée d’une notice ?",
+   "prompt": "Vous faites rédiger la foire aux questions d’un appareil à partir de sa notice. Quelle consigne limite le mieux les inventions ?",
    "options": [
-    "« Sois créatif et rends les réponses agréables à lire pour nos clientes. »",
+    "« Sois créatif et rends les réponses agréables à lire pour nos clients. »",
     "« Complète avec tes connaissances quand la notice ne dit rien. »",
     "« Réponds d’après la notice, sinon écris : non précisé. »",
     "« Fais une foire aux questions complète qui couvre tous les cas possibles. »"
@@ -2151,7 +2151,7 @@
    "id": "m4l",
    "theme": "consigne",
    "type": "choice",
-   "prompt": "Vous voulez des idées de slogans variées. Quel réglage, quand l’outil le propose, va dans ce sens ?",
+   "prompt": "Vous cherchez des idées de nom variées pour votre association de quartier. Quel réglage, quand l’outil le propose, va dans ce sens ?",
    "options": [
     "Une température plus élevée",
     "Une température plus basse",
@@ -2297,12 +2297,12 @@
    "prompt": "Lequel de ces éléments est une donnée confidentielle ?",
    "options": [
     "Le communiqué déjà publié",
-    "Les dosages du sérum avant son lancement",
-    "Les horaires d’ouverture et l’adresse de la boutique",
+    "Les prix négociés avec un fournisseur",
+    "Les horaires d’ouverture et l’adresse du magasin",
     "Une offre d’emploi publiée sur les réseaux sociaux"
    ],
    "answer": 1,
-   "explain": "Des dosages avant lancement relèvent du secret de fabrication : c’est une donnée confidentielle.",
+   "explain": "Les conditions négociées avec un fournisseur relèvent du secret des affaires : c’est une donnée confidentielle.",
    "refs": [
     "dc13"
    ],
@@ -2594,7 +2594,7 @@
    "id": "f14",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Des données de santé de testeurs : que faites-vous pour en tirer des tendances avec l’IA ?",
+   "prompt": "Un tableau des arrêts maladie de l’équipe : que faites-vous pour en tirer des tendances avec l’IA ?",
    "options": [
     "Je les passe dans Copilot avec mon compte professionnel",
     "Je retire les noms, puis j’utilise ChatGPT en mode privé",
