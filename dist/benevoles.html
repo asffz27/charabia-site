@@ -70,8 +70,8 @@ main{padding:112px 0 88px}
   background:#0b1a6e url(/assets/attestation-fond.jpg) center/cover no-repeat;overflow:hidden}
 .dark:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(5,6,12,.34) 0%,rgba(5,6,12,.38) 44%,rgba(5,6,12,.82) 100%)}
 .dark>*{position:relative;z-index:2}
-.dark>.sg{position:absolute;inset:0;z-index:0}
-.dark.full{min-height:100svh;justify-content:flex-end}
+.dark>.sg{position:absolute!important;inset:0;width:100%;height:100%;z-index:0}
+.dark.full{min-height:100svh;justify-content:center;padding-top:clamp(112px,14vh,160px);padding-bottom:clamp(96px,16vh,180px)}
 .dark.full:last-child{margin-bottom:-88px}
 #app>.dark:first-child,#app>.stack>.dark:first-child{margin-top:-112px}
 #app>.stack>.dark:not(:first-child){margin-top:56px;margin-bottom:-88px}
@@ -394,14 +394,14 @@ var Q_ANIM=[
 
 var SECTIONS=[
  {id:"intro",titre:"Introduction",lecons:[
-  {id:"bienvenue",titre:"Bienvenue chez les animateurs",duree:5,blocs:[
+  {id:"bienvenue",titre:"Bienvenue chez les animateurs",duree:2,blocs:[
    T("Vous allez animer des ateliers CharabIA auprès de collégiens."),
    P(["Notre mission : initier les élèves à l’intelligence artificielle et développer leur esprit critique, en priorité dans les collèges en éducation prioritaire et en zone rurale.",
       "Un atelier dure 2 heures. C’est un escape game sur un plateau de jeu, la BoxIA, animé par un binôme.",
       "Ce cours a trois parties : comprendre l’IA, la voir à l’œuvre dans des cas réels, puis animer. Il se termine par un quiz et un badge."])]}
  ]},
  {id:"ia",titre:"Comprendre l’IA générative",quiz:{id:"quiz-ia",titre:"Quiz · Comprendre l’IA générative",questions:Q_IA},lecons:[
-  {id:"llm",titre:"Ce qu’est un grand modèle de langage",duree:15,blocs:[
+  {id:"llm",titre:"Ce qu’est un grand modèle de langage",duree:12,blocs:[
    T("Un grand modèle de langage prédit le mot suivant, encore et encore."),
    V("LPZh9BOjkQs","Large Language Models explained briefly","8 min"),
    P(["Pour un texte donné, le modèle calcule une probabilité pour chaque mot qui pourrait venir ensuite.",
@@ -409,7 +409,7 @@ var SECTIONS=[
       "Un second entraînement, avec des retours humains, lui apprend à répondre comme un assistant utile.",
       "Le modèle tire chaque mot parmi les plus probables : la même question peut donc donner des réponses différentes. Un réglage, la température, dose cette part de hasard.",
       "Le texte est découpé en tokens, des morceaux de mots. Le modèle ne lit qu’un nombre limité de tokens à la fois : c’est sa fenêtre de contexte."])]},
-  {id:"neurones",titre:"Les réseaux de neurones",duree:20,blocs:[
+  {id:"neurones",titre:"Les réseaux de neurones",duree:5,blocs:[
    T("Un réseau de neurones apprend en corrigeant ses erreurs, un petit pas à la fois."),
    P(["Un réseau est fait de couches de « neurones » : chacun contient un nombre, calculé à partir de la couche précédente.",
       "Les connexions entre neurones ont des poids. Ce sont eux qui changent pendant l’apprentissage.",
@@ -418,14 +418,14 @@ var SECTIONS=[
    V("aircAruvnKk","But what is a neural network?","19 min",true),
    V("IHZwWFHWa-w","Gradient descent, how neural networks learn","21 min",true),
    V("Ilg3gGewQ5U","What is backpropagation really doing?","14 min",true)]},
-  {id:"transformeurs",titre:"Transformeurs et attention",duree:15,blocs:[
+  {id:"transformeurs",titre:"Transformeurs et attention",duree:5,blocs:[
    T("Les modèles de langage actuels reposent sur une architecture appelée transformeur."),
    P(["Le texte est découpé en morceaux, les tokens. Chacun devient une longue liste de nombres qui représente son sens.",
       "L’attention permet à chaque token de tenir compte des autres : « avocat » n’a pas le même sens près de « tribunal » ou près de « salade ».",
       "Ces opérations sont répétées dans de nombreuses couches. À la fin, le modèle obtient une probabilité pour chaque token suivant."]),
    V("wjZofJX0v4M","Transformers, the tech behind LLMs","27 min",true),
    V("eMlx5fFNoYc","Attention in transformers, step-by-step","26 min",true)]},
-  {id:"limites",titre:"Capacités et limites",duree:10,blocs:[
+  {id:"limites",titre:"Capacités et limites",duree:5,blocs:[
    T("Plausible n’est pas vrai : c’est le message central de nos ateliers."),
    P(["Le modèle optimise la vraisemblance, pas l’exactitude. Il peut inventer une source, un chiffre ou une citation avec aplomb.",
       "Il reproduit les déséquilibres de ses données : des biais et des stéréotypes, visibles notamment dans les images générées.",
@@ -433,14 +433,14 @@ var SECTIONS=[
       "Ce qu’on lui confie peut sortir de notre contrôle : jamais de données personnelles dans un outil grand public."])]}
  ]},
  {id:"ouverts",titre:"Modèles ouverts et cas réels",quiz:{id:"quiz-cas",titre:"Quiz · Modèles ouverts et cas réels",questions:Q_OUV.concat(Q_CAS)},lecons:[
-  {id:"open",titre:"Open source, poids ouverts, open data",duree:10,blocs:[
+  {id:"open",titre:"Open source, poids ouverts, open data",duree:5,blocs:[
    T("« Ouvert » ne veut pas toujours dire la même chose. Trois notions à ne pas confondre."),
    P(["Modèle fermé : on l’utilise par une application ou un service, sans accès à ses paramètres ni à ses données. C’est le cas des grands assistants commerciaux.",
       "Modèle à poids ouverts : ses paramètres sont téléchargeables. On peut le faire tourner sur ses propres machines, mais on ne connaît pas forcément ses données d’entraînement, et la licence peut poser des conditions.",
       "Modèle open source : en 2024, l’Open Source Initiative a défini l’IA open source. Il faut pouvoir l’utiliser, l’étudier, la modifier et la partager, avec les paramètres, le code d’entraînement et une description détaillée des données.",
       "Open data : des données publiées pour être librement réutilisées. Elles peuvent nourrir un modèle ouvert comme un modèle fermé.",
       "Pourquoi c’est important : un modèle ouvert peut être examiné par des chercheurs et installé chez soi, ce qui évite d’envoyer ses données à un éditeur extérieur."])]},
-  {id:"cas",titre:"Quand les algorithmes se trompent : cas réels",duree:15,blocs:[
+  {id:"cas",titre:"Quand les algorithmes se trompent : cas réels",duree:6,blocs:[
    T("Des cas réels pour illustrer vos propos devant les élèves."),
    C([["Pays-Bas · allocations de garde d’enfants","L’administration fiscale a utilisé un modèle de risque pour repérer les fraudes. Ne pas avoir uniquement la nationalité néerlandaise augmentait le score. Des milliers de familles ont été accusées à tort. Le gouvernement a démissionné en janvier 2021.","Les biais : une donnée choisie par des humains rend le système discriminatoire."],
       ["Australie · Robodebt","De 2016 à 2019, l’État a calculé automatiquement des dettes d’allocataires à partir d’une moyenne annuelle de leurs revenus. Des centaines de milliers de dettes étaient fausses. Le dispositif a été jugé illégal et une commission royale l’a condamné en 2023.","Une règle de calcul simple peut être fausse. La décision doit pouvoir être contestée."],
@@ -449,7 +449,7 @@ var SECTIONS=[
    P(["Avec les élèves, racontez le cas en deux phrases puis demandez : qui a été touché ? qui aurait pu s’en rendre compte ? comment l’éviter ?"])]}
  ]},
  {id:"animer",titre:"Animer un atelier",quiz:{id:"quiz-anim",titre:"Quiz · Animer un atelier",questions:Q_ANIM},lecons:[
-  {id:"format",titre:"Le format d’un atelier",duree:10,blocs:[
+  {id:"format",titre:"Le format d’un atelier",duree:4,blocs:[
    T("Deux heures, une classe de 6e, deux demi-groupes et un binôme d’animateurs."),
    E([["Lancement · 5 min","Accueillir les élèves, présenter le thème et les règles, former des équipes équilibrées."],
       ["Mini-cours · 20 min","Introduire les notions clés de l’IA de façon interactive."],
@@ -457,7 +457,7 @@ var SECTIONS=[
       ["Clôture · 15 min","Bilan, questions, remise des diplômes et retours à chaud."]]),
    P(["Le binôme anime. Le professeur supervise.",
       "Avant la séance, vérifiez le matériel de chaque box : plateau, pions, coffre avec cadenas, fiches imprimées, cartes, lampes à lumière bleue, feutres effaçables, diplômes et éventails."])]},
-  {id:"minicours",titre:"Le mini-cours",duree:10,blocs:[
+  {id:"minicours",titre:"Le mini-cours",duree:5,blocs:[
    T("Vingt minutes pour donner aux élèves le vocabulaire dont ils auront besoin dans les jeux."),
    P(["Ce qu’est l’IA : un système qui réalise des tâches demandant normalement de l’intelligence humaine. Elle donne l’impression de comprendre, mais n’a aucune conscience.",
       "Un peu d’histoire : le mot apparaît en 1956 à Dartmouth, Deep Blue bat le champion d’échecs en 1997, Siri arrive en 2011. Aujourd’hui, l’IA générative crée du texte, des images et de la musique.",
@@ -466,13 +466,13 @@ var SECTIONS=[
       "Les pièges : hallucinations, biais et impact environnemental.",
       "Le prompt : un rôle, une tâche, puis le contexte et les contraintes.",
       "Posez régulièrement des questions simples et faites noter des mots-clés : ils serviront tout de suite."])]},
-  {id:"jeux",titre:"Les jeux et ce qu’ils apprennent",duree:10,blocs:[
+  {id:"jeux",titre:"Les jeux et ce qu’ils apprennent",duree:4,blocs:[
    T("Chaque atelier a son univers, mais les jeux suivent la même logique."),
    E([["Vocabulaire","Des mots croisés pour réactiver les notions du mini-cours. La grille donne le code qui ouvre le coffre.","Retenir les mots pour parler de l’IA."],
       ["Prompts et réponses","Associer des consignes aux réponses qu’elles ont produites, puis faire émerger les critères d’un bon prompt.","La qualité de la consigne détermine la qualité de la réponse."],
       ["Raisonnement","Résoudre une énigme mathématique, avec l’aide possible d’une IA. L’équipe qui explique le mieux son raisonnement gagne.","Utiliser l’IA pour comprendre les étapes, pas pour recopier un résultat."],
       ["Images et biais","Générer une image à partir d’un récit lu à voix haute, présenter les images puis voter.","Écrire un prompt précis, repérer les stéréotypes et en débattre."]])]},
-  {id:"pratiques",titre:"Les bonnes pratiques",duree:10,blocs:[
+  {id:"pratiques",titre:"Les bonnes pratiques",duree:4,blocs:[
    T("Ce qui fait la différence pendant les deux heures."),
    P(["Tenez le temps : les jeux enchaînent les épreuves, un retard au début se paie à la fin.",
       "Ne donnez pas les réponses. Relancez avec une question.",
@@ -519,7 +519,7 @@ function screenHome(){
     '<div class="sec"><h3>'+(SECTIONS.length+1)+'. Conclusion</h3><ol class="lessons"><li class="'+(S.quiz.final&&S.quiz.final.ok?"ok":"")+'"><a href="#/quiz/final">Quiz final</a><em>'+(S.quiz.final?S.quiz.final.score+" %":SEUIL+" % pour le badge")+'</em></li><li><a href="#/badge">Badge Animateur CharabIA</a><em>'+(S.badge?"Obtenu":"")+'</em></li></ol></div>';
   app.innerHTML='<div class="stack">'+
     '<section class="dark stack full" style="gap:26px"><span class="eyebrow">Formation des bénévoles</span><h1>Animer un atelier CharabIA</h1>'+
-    '<p class="lead">Comprendre l’IA, la voir à l’œuvre dans des cas réels, animer un atelier avec assurance. Environ '+Math.round(minutes()/10)*10+' minutes, plus les vidéos d’approfondissement.</p>'+
+    '<p class="lead">Comprendre l’IA, la voir à l’œuvre dans des cas réels, animer un atelier avec assurance. Environ 1 h, plus les vidéos d’approfondissement.</p>'+
     '<div class="row"><a class="btn" href="'+nx.href+'">'+(started?"Reprendre":"Commencer le cours")+'</a></div></section>'+
     '<section class="card stack"><h2>Sommaire</h2><div class="toc">'+rows+'</div></section></div>';
 }
