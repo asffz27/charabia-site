@@ -24,6 +24,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit}
 h1,h2,h3{margin:0;text-wrap:balance;font-weight:600}
@@ -41,19 +42,20 @@ a{color:var(--accent);text-underline-offset:3px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 .measure{max-width:64ch}
 
-/* En-tête */
-header.top{background:var(--nuit);color:var(--creme)}
-header.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{text-decoration:none;display:inline-flex}
+/* En-tête : la barre translucide du site */
+.nav-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:8px 20px;padding:12px 20px;min-height:64px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(11,13,24,.62);border-bottom:1px solid rgba(243,240,233,.1)}
+.nav-bar.solid{background:#0B0D18}
+.nav-logo{display:flex;align-items:center;margin-right:auto;text-decoration:none}
+.nav-link{color:rgba(243,240,233,.78);font-size:15.5px;font-weight:500;text-decoration:none;padding:10px 12px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.nav-link:hover{color:#F3F0E9;background:rgba(243,240,233,.1)}
+.nav-cta{color:#F3F0E9;font-size:15.5px;font-weight:600;text-decoration:none;padding:9px 20px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;background:rgba(243,240,233,.12);border:1px solid rgba(243,240,233,.35)}
+.nav-cta:hover{background:rgba(243,240,233,.22)}
 .wm{display:inline-flex;align-items:baseline;font-family:var(--display);line-height:.8;letter-spacing:-0.015em;color:var(--creme)}
 .wm .s6{font-size:.6em}.wm .s5{font-size:.55em}.wm .ac{color:var(--accent-vif)}.wm .ai{font-size:1.06em;color:var(--accent-vif)}
 .wm.sombre{color:var(--nuit)}.wm.sombre .ac,.wm.sombre .ai{color:var(--accent)}
-nav.top{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-nav.top a{color:rgba(243,240,233,.82);text-decoration:none;font-size:15.5px;font-weight:500;padding:10px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
-nav.top a:hover,nav.top a[aria-current="page"]{color:var(--creme);background:rgba(243,240,233,.1)}
 
 /* Bandeaux */
-main{padding:48px 0 88px}
+main{padding:112px 0 88px}
 .stack{display:flex;flex-direction:column;gap:24px}
 .card{padding:56px 0;border-top:1px solid var(--trait)}
 #app>.card:first-child,#app>.stack>.card:first-child,#app>.stack>.stack:first-child+.card{border-top:0}
@@ -64,9 +66,9 @@ main{padding:48px 0 88px}
 .dark:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(5,6,12,.34) 0%,rgba(5,6,12,.38) 44%,rgba(5,6,12,.82) 100%)}
 .dark>*{position:relative;z-index:2}
 .dark>.sg{position:absolute;inset:0;z-index:0}
-.dark.full{min-height:calc(100svh - 68px);justify-content:flex-end}
+.dark.full{min-height:100svh;justify-content:flex-end}
 .dark.full:last-child{margin-bottom:-88px}
-#app>.dark:first-child,#app>.stack>.dark:first-child{margin-top:-48px}
+#app>.dark:first-child,#app>.stack>.dark:first-child{margin-top:-112px}
 #app>.stack>.dark:not(:first-child){margin-top:56px;margin-bottom:-88px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .grid2,.profile,.scores,.ladder,.mods{display:grid;gap:1px;background:var(--trait);border:1px solid var(--trait);border-radius:22px;overflow:hidden}
@@ -186,8 +188,16 @@ input:focus,select:focus{border-color:var(--nuit);outline:none;box-shadow:0 0 0 
 .gauge i.on:nth-child(2){animation-delay:.15s}.gauge i.on:nth-child(3){animation-delay:.3s}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .lvltxt{font-size:15px;font-weight:600}
+.lk{font-size:15.5px;font-weight:600;color:var(--encre);text-underline-offset:4px}
 .bigscore{font-family:var(--display);font-size:clamp(64px,10vw,120px);line-height:.85;letter-spacing:-0.03em}
 
+/* Parcours linéaire */
+.steplist{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait)}
+.st{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--trait);color:var(--encre-2)}
+.st .sn{font-family:var(--display);font-size:30px;line-height:1;color:var(--trait-fort)}
+.st h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-0.03em;color:var(--encre-2)}
+.st.done .sn,.st.cur .sn,.st.done h3,.st.cur h3{color:var(--encre)}
+.st .lk{font-size:15.5px;font-weight:600;color:var(--encre)}
 /* Modules */
 .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mod{background:var(--creme);padding:32px 28px;color:var(--encre);display:flex;flex-direction:column;gap:12px;min-height:240px;text-decoration:none;transition:background .2s}
@@ -218,7 +228,9 @@ a.mod:hover{background:var(--sable)}
 .rung span{font-size:15px;color:var(--encre-2)}
 .rules{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none;max-width:68ch}
 .rules li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
-.rules li svg{flex:none;margin-top:4px}
+.rules li svg{display:none}
+.rules li{padding-left:18px;position:relative}
+.rules li:before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:currentColor}
 
 /* Bilan par compétence */
 .comps{display:flex;flex-direction:column;border-top:1px solid var(--trait)}
@@ -284,7 +296,7 @@ footer a{color:var(--encre-2)}
   .sortrow{grid-template-columns:1fr}
   .card{padding:28px 0}
   .dark{padding-top:72px}
-  nav.top a{padding:8px 10px;font-size:14px}
+  .nav-link{display:none}
 }
 @media print{
   @page{size:A4 landscape;margin:0}
@@ -297,14 +309,11 @@ footer a{color:var(--encre-2)}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#/" aria-label="CharabIA, accueil du parcours"><span class="wm" style="font-size:24px" translate="no"><span>C</span><span class="s6">H</span><span class="s5">A</span><span class="s5">R</span><span class="s5">A</span><span class="s5">B</span><span class="ai">i</span><span class="ac">A</span></span></a>
-  <nav class="top" aria-label="Parcours">
-    <a href="#/parcours" data-nav="parcours">Mon parcours</a>
-    <a href="#/notions" data-nav="notions">Les 20 notions</a>
-    <a href="#/mes-resultats" data-nav="mes-resultats">Mes résultats</a>
-  </nav>
-</div></header>
+<nav class="nav-bar" aria-label="Navigation du parcours">
+  <a href="#/" class="nav-logo" aria-label="CharabIA, accueil du parcours"><span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span></a>
+  <a href="/" class="nav-link" id="navsite">Retour au site</a>
+  <a href="#/parcours" class="nav-cta" id="navcta" hidden>Mon parcours</a>
+</nav>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap row" style="justify-content:space-between">
   <span>CharabIA · Parcours « Socle commun de l’IA »</span>
@@ -575,7 +584,7 @@ function screenWelcome(){
   '</section>';
   if(started){
     html+='<section class="card stack"><span class="eyebrow">Bon retour, '+esc(S.user.prenom)+'</span><h3>Votre parcours est enregistré sur ce navigateur.</h3>'+
-      '<div class="row"><a class="btn" href="#/parcours">Reprendre mon parcours '+icon("arrow")+'</a><button class="btn ghost" id="restart">Recommencer avec un autre nom</button></div></section>';
+      '<div class="row" style="gap:20px"><a class="btn" href="#/parcours">Reprendre mon parcours '+icon("arrow")+'</a><button class="linkbtn lk" id="restart">Recommencer avec un autre nom</button></div></section>';
   }
   html+='<section class="card stack">'+
     '<div class="stack" style="gap:8px"><h2>Comment le score est calculé</h2>'+
@@ -654,49 +663,39 @@ function endDiag(res,best){
 }
 function screenProfile(){
   if(!S.diag) return go("#/positionnement");
-  var per=S.diag.niveaux, sorted=THEMES.slice().sort(function(a,b){return per[a.id]-per[b.id];});
-  var first=sorted[0], strong=sorted[sorted.length-1];
+  var per=S.diag.niveaux;
   app.innerHTML='<div class="stack">'+
     '<section class="card stack"><span class="eyebrow">Votre point de départ</span>'+
-      '<div class="row" style="align-items:flex-end;gap:20px"><span class="bigscore">'+S.diag.good+'<span style="font-size:.45em;color:var(--encre-2)">/'+DIAG.length+'</span></span>'+
-      '<p class="measure">'+(S.diag.good>=6?"Belle entrée en matière. Les évaluations iront plus loin : les notions de niveau expert vous attendent.":S.diag.good>=3?"Vous avez des bases. Le parcours va les structurer et les compléter.":"Vous partez de loin, et c’est exactement pour cela que le parcours existe. Les notions et l’entraînement vous préparent avant chaque évaluation.")+'</p></div>'+
+      '<div class="row" style="align-items:flex-end;gap:24px"><span class="bigscore">'+S.diag.good+'<span style="font-size:.45em;color:var(--encre-2)">/'+DIAG.length+'</span></span>'+
+      '<p class="measure" style="font-size:18px">'+(S.diag.good>=6?"Belle entrée en matière. Les évaluations iront plus loin.":S.diag.good>=3?"Vous avez des bases. Le parcours va les structurer et les compléter.":"Vous partez de loin, et c’est pour cela que le parcours existe.")+' Ce profil ne compte pas : il sert seulement à vous situer.</p></div>'+
       '<div class="profile">'+THEMES.map(function(t){return '<div class="pcard"><span class="n">'+esc(t.n)+'</span><h3>'+esc(t.titre)+'</h3>'+gauge(per[t.id])+'<span class="lvltxt">'+(per[t.id]?NIV[per[t.id]]:"À découvrir")+'</span></div>';}).join("")+'</div>'+
-      '<p class="muted" style="font-size:14px">Deux questions par module ne suffisent pas à mesurer un niveau : ce profil sert seulement à vous orienter. Vos vrais niveaux viendront des évaluations.</p>'+
-    '</section>'+
-    '<section class="card stack"><div class="grid2">'+
-      '<div class="stack" style="gap:6px"><span class="eyebrow">Par où commencer</span><h3>'+esc(first.n+" · "+first.titre)+'</h3><p class="muted">C’est le module où vous avez le plus à gagner.</p></div>'+
-      '<div class="stack" style="gap:6px"><span class="eyebrow">Votre point fort</span><h3>'+esc(strong.n+" · "+strong.titre)+'</h3><p class="muted">Vous pouvez le garder pour la fin, ou le valider rapidement.</p></div>'+
-    '</div><div class="row"><a class="btn" href="#/module/'+first.id+'">Ouvrir ce module '+icon("arrow")+'</a><a class="btn ghost" href="#/parcours">Voir tous les modules</a></div></section>'+
-  '</div>';
+      '<div class="row"><a class="btn" href="#/module/'+THEMES[0].id+'">Commencer le module 1 '+icon("arrow")+'</a></div>'+
+    '</section></div>';
 }
 function gauge(n){return '<span class="gauge" role="img" aria-label="Niveau : '+NIV[n]+'">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?"on":"")+'"></i>';}).join("")+'</span>';}
 
 /* ============ Carte du parcours ============ */
 function meter(){
   var g=goodSoFar();
-  return '<div class="meter"><div class="row" style="justify-content:space-between"><span class="eyebrow">Vers l’attestation</span><span style="font-size:14px"><b>'+g+'</b> bonnes réponses sur '+TOTAL_EVAL+' · il en faut '+BESOIN+'</span></div>'+
-    '<div class="bar" role="img" aria-label="'+g+' sur '+BESOIN+' nécessaires"><i style="width:'+Math.min(100,pct(g,TOTAL_EVAL))+'%"></i><b style="left:'+CONFIG.seuil+'%"></b></div></div>';
+  return '<p class="muted"><b style="color:var(--encre)">'+g+'</b> bonnes réponses sur '+TOTAL_EVAL+'. Il en faut '+BESOIN+' pour l’attestation.</p>';
+}
+function nextStep(){
+  for(var i=0;i<THEMES.length;i++){var t=THEMES[i];if(!(S.mods[t.id]&&S.mods[t.id].done)) return {href:"#/module/"+t.id,label:"Continuer : "+t.n,id:t.id};}
+  if(!(S.final&&S.final.done)) return {href:"#/finale",label:"Passer l’évaluation finale",id:"final"};
+  return {href:"#/resultat",label:"Voir mon résultat",id:"res"};
 }
 function screenMap(){
   if(!S.user) return go("#/");
   if(!S.diag) return go("#/positionnement");
-  var done=modsDone();
-  var html='<div class="stack">'+
-    '<section class="stack" style="gap:8px"><span class="eyebrow">Mon parcours</span><h2>Quatre modules, puis l’évaluation finale</h2>'+
-    '<p class="muted measure">Dans chaque module : lisez les 5 notions, entraînez-vous autant que vous voulez, puis passez l’évaluation quand vous êtes prêt. Seules les évaluations comptent.</p></section>'+
-    '<section class="card">'+meter()+'</section>'+
-    '<div class="mods">'+THEMES.map(function(t){
-      var m=S.mods[t.id], tr=S.train[t.id];
-      var st='<div class="trio"><span class="'+(tr&&tr.seen?"on":"")+'">Notions</span><span class="'+(tr&&tr.n?"on":"")+'">Entraînement'+(tr&&tr.n?" · "+tr.n:"")+'</span><span class="'+(m&&m.done?"on":"")+'">Évaluation'+(m&&m.done?" · "+m.good+"/15":"")+'</span></div>';
-      return '<a class="mod'+(m&&m.done?" done":"")+'" href="#/module/'+t.id+'"><span class="n">'+esc(t.n)+'</span><h3>'+esc(t.titre)+'</h3><p>'+esc(t.objectif)+'</p><div class="state">'+st+
-        (m&&m.done?'<span>Niveau atteint : <b>'+NIV[m.niveau]+'</b></span>':'')+'</div></a>';}).join("")+
-    '</div>'+
-    (done<THEMES.length?
-      '<section class="mod locked"><span class="n">'+icon("lock",14)+' Évaluation finale</span><h3>20 questions sur les quatre modules · 10 minutes</h3><p>Elle s’ouvre quand les quatre évaluations de module sont terminées ('+done+'/4).</p></section>':
-      (S.final&&S.final.done?'<section class="card stack"><h3>Évaluation finale terminée : '+S.final.good+'/20</h3><div class="row"><a class="btn" href="#/resultat">Voir mon résultat '+icon("arrow")+'</a></div></section>':
-      '<section class="dark stack"><span class="eyebrow">Évaluation finale</span><h3>Les quatre modules sont validés. Place à l’évaluation finale.</h3><p class="muted">20 questions, 10 minutes, mêmes règles que les évaluations de module.</p><div class="row"><a class="btn" href="#/finale">Lire les consignes '+icon("arrow")+'</a></div></section>'))+
-  '</div>';
-  app.innerHTML=html;
+  var nx=nextStep();
+  var rows=THEMES.map(function(t,k){var m=S.mods[t.id], done=m&&m.done, cur=nx.id===t.id;
+    return '<li class="st'+(done?" done":"")+(cur?" cur":"")+'"><span class="sn">'+(k+1)+'</span><div><h3>'+esc(t.titre)+'</h3><p class="muted">'+(done?m.good+'/15 · niveau '+NIV[m.niveau].toLowerCase():esc(t.objectif))+'</p></div>'+
+      (done?'<a class="lk" href="#/bilan/'+t.id+'">Revoir</a>':(cur?'<a class="btn" href="'+nx.href+'">'+(S.train[t.id]&&S.train[t.id].seen?"Reprendre":"Commencer")+' '+icon("arrow")+'</a>':''))+'</li>';}).join("");
+  var fDone=S.final&&S.final.done, fCur=nx.id==="final";
+  rows+='<li class="st'+(fDone?" done":"")+(fCur?" cur":"")+'"><span class="sn">5</span><div><h3>Évaluation finale</h3><p class="muted">'+(fDone?S.final.good+'/20':'20 questions sur les quatre modules · 10 minutes')+'</p></div>'+
+    (fDone?'<a class="lk" href="#/resultat">Mon résultat</a>':(fCur?'<a class="btn" href="#/finale">Commencer '+icon("arrow")+'</a>':''))+'</li>';
+  app.innerHTML='<div class="stack"><section class="stack" style="gap:14px"><h2>Mon parcours</h2>'+meter()+'</section>'+
+    '<section class="card" style="padding-top:32px"><ol class="steplist">'+rows+'</ol></section></div>';
 }
 
 /* ============ Module : notions, entraînement, évaluation ============ */
@@ -713,19 +712,14 @@ function screenModule(tid){
   S.train[tid]=S.train[tid]||{n:0,good:0}; S.train[tid].seen=true; save();
   var m=S.mods[tid];
   app.innerHTML='<div class="stack">'+
-    '<section class="stack" style="gap:10px"><a href="#/parcours" class="muted" style="font-size:14px">← Mon parcours</a><span class="eyebrow">'+esc(t.n)+'</span><h2>'+esc(t.titre)+'</h2><p class="muted measure" style="font-size:18px">'+esc(t.intro)+'</p></section>'+
-    '<section class="card stack"><div class="row" style="justify-content:space-between"><h3>'+icon("book")+' Les 5 notions à maîtriser</h3><span class="tagline free" style="color:var(--encre-2)">À lire avant de commencer</span></div>'+
-      '<div class="notions">'+t.competences.map(function(c,k){return '<div class="notion"><span class="num">'+(k+1)+'</span><h3>'+esc(c.titre)+'</h3><p>'+esc(c.notion)+'</p>'+(m&&m.done?'<span class="lvltxt" style="color:var(--accent)">Votre niveau : '+NIV[m.comp[c.id]]+'</span>':'')+'</div>';}).join("")+'</div>'+
+    '<section class="stack" style="gap:12px"><span class="eyebrow">'+esc(t.n)+'</span><h2>'+esc(t.titre)+'</h2><p class="muted measure" style="font-size:18px">'+esc(t.intro)+'</p></section>'+
+    '<section class="card stack"><h3>Les 5 notions à maîtriser</h3>'+
+      '<div class="notions">'+t.competences.map(function(c,k){return '<div class="notion"><span class="num">'+(k+1)+'</span><h3>'+esc(c.titre)+'</h3><p>'+esc(c.notion)+'</p>'+(m&&m.done?'<span class="lvltxt">Votre niveau : '+NIV[m.comp[c.id]]+'</span>':'')+'</div>';}).join("")+'</div>'+
       '<p class="hint">Sources : '+t.refs.map(function(r){return esc(REFS[r]);}).join(" · ")+'</p>'+
-    '</section>'+
-    '<div class="grid2">'+
-      '<section class="card stack"><span class="tagline free" style="color:var(--encre-2);align-self:flex-start">Ne compte pas</span><h3>S’entraîner</h3><p class="muted">'+trainQs(tid).length+' questions corrigées une à une, avec l’explication et la source. Recommencez autant que vous voulez.</p><div class="row" style="margin-top:auto"><a class="btn ghost" href="#/entrainement/'+tid+'">S’entraîner</a></div></section>'+
-      '<section class="card stack"><span class="tagline count" style="align-self:flex-start">Compte pour l’attestation</span><h3>Passer l’évaluation</h3>'+
-        (m&&m.done?'<p>Terminée : <b>'+m.good+'/15</b>, niveau <b>'+NIV[m.niveau].toLowerCase()+'</b>.</p><div class="row" style="margin-top:auto"><a class="btn" href="#/bilan/'+tid+'">Voir le bilan et la correction</a></div>':
-        '<p class="muted">15 questions : les 5 compétences, chacune du niveau débutant au niveau expert. 9 minutes.</p><div class="row" style="margin-top:auto"><a class="btn" href="#/evaluation/'+tid+'">Lire les consignes '+icon("arrow")+'</a></div>')+
-      '</section>'+
-    '</div>'+
-  '</div>';
+      (m&&m.done?'<div class="row"><a class="btn" href="#/bilan/'+tid+'">Voir mon bilan</a></div>':
+      '<div class="row" style="gap:20px"><a class="btn" href="#/entrainement/'+tid+'">Je m’entraîne '+icon("arrow")+'</a><a href="#/evaluation/'+tid+'" class="lk">Passer directement à l’évaluation</a></div>'+
+      '<p class="hint">L’entraînement ne compte pas : '+trainQs(tid).length+' questions corrigées une à une. L’évaluation compte : 15 questions en 9 minutes.</p>')+
+    '</section></div>';
 }
 function screenTraining(tid){
   var t=theme(tid); if(!t||!S.user) return go("#/parcours");
@@ -737,7 +731,7 @@ function screenTraining(tid){
       app.innerHTML='<div class="stack"><section class="card stack"><span class="eyebrow">Entraînement terminé · '+esc(t.n)+'</span>'+
         '<div class="row" style="align-items:flex-end;gap:20px"><span class="bigscore">'+good+'<span style="font-size:.45em;color:var(--encre-2)">/'+list.length+'</span></span><p class="measure">'+(good>=list.length-1?"Vous êtes prêt pour l’évaluation.":"Relisez les notions où vous avez hésité, puis réessayez ou passez à l’évaluation.")+'</p></div>'+
         '<p class="muted">Ce score ne compte pas. Il sert seulement à vous préparer.</p>'+
-        '<div class="row">'+(m&&m.done?'':'<a class="btn" href="#/evaluation/'+tid+'">Passer l’évaluation '+icon("arrow")+'</a>')+'<button class="btn ghost" id="again">Recommencer l’entraînement</button><a class="btn ghost" href="#/module/'+tid+'">Relire les notions</a></div></section></div>';
+        '<div class="row" style="gap:20px">'+(m&&m.done?'<a class="btn" href="#/parcours">Mon parcours</a>':'<a class="btn" href="#/evaluation/'+tid+'">Passer l’évaluation '+icon("arrow")+'</a>')+'<button class="linkbtn lk" id="again">Recommencer l’entraînement</button></div></section></div>';
       document.getElementById("again").onclick=function(){screenTraining(tid);};
       return;
     }
@@ -761,7 +755,7 @@ function screenEvalIntro(tid){
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue après deux sorties de fenêtre. Vous recommencez depuis le début.</p>':'')+
     '<p class="muted measure" style="font-size:18px">Les questions avancent compétence par compétence. Pour chacune : une question de niveau débutant, une de niveau intermédiaire, une de niveau expert.</p>'+
     evalRules(15,CONFIG.dureeModule/60)+
-    '<div class="row"><button class="btn" id="go">Commencer l’évaluation '+icon("arrow")+'</button><a class="btn ghost" href="#/entrainement/'+tid+'">M’entraîner d’abord</a></div>'+
+    '<div class="row"><button class="btn" id="go">Commencer l’évaluation '+icon("arrow")+'</button></div>'+
   '</section></div>';
   document.getElementById("go").onclick=function(){runEval(tid);};
 }
@@ -827,7 +821,7 @@ function screenBilan(tid){
       '<div class="scores"><div class="score"><b>'+m.good+'/15</b><span>Bonnes réponses</span></div><div class="score"><b>'+NIV[m.niveau]+'</b><span>Niveau du module (médiane des 5 compétences)</span></div><div class="score"><b>'+(m.sorties||0)+'</b><span>Sortie'+((m.sorties||0)>1?"s":"")+' de fenêtre</span></div></div>'+
       '<div class="comps">'+t.competences.map(function(c){var n=m.comp[c.id];return '<div class="crow"><span>'+esc(c.titre)+'</span>'+gauge(n)+'<span class="lvltxt">'+NIV[n]+'</span></div>';}).join("")+'</div>'+
       '<p class="hint">Votre niveau dans une compétence est le dernier palier réussi sans faute : débutant, puis intermédiaire, puis expert.</p>'+
-      '<div class="row"><a class="btn" href="#/parcours">Continuer le parcours '+icon("arrow")+'</a></div>'+
+      '<div class="row"><a class="btn" href="'+nextStep().href+'">'+nextStep().label+' '+icon("arrow")+'</a></div>'+
     '</section>'+
     '<section class="card stack"><h3>La correction</h3>'+reviewHtml(list,m.answers)+'</section>'+
   '</div>';
@@ -843,7 +837,7 @@ function screenFinalIntro(){
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue. Vous recommencez depuis le début.</p>':'')+
     '<div class="row"><span class="muted">Vous avez déjà '+goodSoFar()+' bonnes réponses. Il vous en faut '+Math.max(0,BESOIN-goodSoFar())+' sur les 20 de cette évaluation pour l’attestation.</span></div>'+
     evalRules(20,CONFIG.dureeFinal/60)+
-    '<div class="row"><button class="btn" id="go">Commencer l’évaluation finale '+icon("arrow")+'</button><a class="btn ghost" href="#/notions">Relire les 20 notions</a></div></section></div>';
+    '<div class="row"><button class="btn" id="go">Commencer l’évaluation finale '+icon("arrow")+'</button></div></section></div>';
   document.getElementById("go").onclick=function(){
     var list=shuffle(FINAL);
     runTest({list:list,duree:CONFIG.dureeFinal,label:"Évaluation finale",
@@ -893,9 +887,9 @@ function screenResult(){
       '<div class="comps">'+THEMES.map(function(t){var m=S.mods[t.id];return '<div class="crow"><span><b>'+esc(t.n)+'</b> · '+esc(t.titre)+' <span class="muted">('+m.good+'/15)</span></span>'+gauge(m.niveau)+'<span class="lvltxt">'+NIV[m.niveau]+'</span></div>';}).join("")+'</div>'+
     '</section>';
   if(passed){
-    html+=attestHtml()+'<div class="row noprint"><button class="btn" id="pdf">Télécharger l’attestation (PDF)</button><a class="btn ghost" href="#/mes-resultats">Mes résultats détaillés</a></div>';
+    html+=attestHtml()+'<div class="row noprint"><button class="btn" id="pdf">Télécharger l’attestation (PDF)</button></div>';
   } else {
-    html+='<section class="card stack"><h3>Il vous manque '+(BESOIN-total)+' bonne'+(BESOIN-total>1?"s":"")+' réponse'+(BESOIN-total>1?"s":"")+'.</h3><p class="measure">Relisez les notions des compétences restées au niveau « débutant » ou « à acquérir », entraînez-vous, puis recommencez le parcours.</p><div class="row"><a class="btn ghost" href="#/notions">Revoir les notions</a><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
+    html+='<section class="card stack"><h3>Il vous manque '+(BESOIN-total)+' bonne'+(BESOIN-total>1?"s":"")+' réponse'+(BESOIN-total>1?"s":"")+'.</h3><p class="measure">Relisez les notions des compétences restées au niveau « débutant » ou « à acquérir », entraînez-vous, puis recommencez le parcours.</p><div class="row"><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
   }
   html+='<section class="card stack noprint"><h3>Correction de l’évaluation finale</h3>'+reviewHtml(S.final.answers.map(function(a){return byId[a.id];}),S.final.answers)+'</section></div>';
   app.innerHTML=html;
@@ -992,7 +986,8 @@ function screenPrivacy(){
 function route(){
   stopTimer(); disarmGuard(); top();
   var h=location.hash.replace(/^#\/?/,""), parts=h.split("/"), p=parts[0], arg=parts[1];
-  document.querySelectorAll("nav.top a").forEach(function(a){a.toggleAttribute("aria-current",a.getAttribute("data-nav")===p);if(a.getAttribute("data-nav")===p)a.setAttribute("aria-current","page");});
+  document.getElementById("navcta").hidden=!(S.user&&S.diag)||p==="parcours";
+  document.getElementById("navsite").hidden=!!(S.user&&S.diag);
   if(p==="positionnement"){ if(!S.user) return go("#/"); if(S.diag) return go("#/profil"); return screenDiagIntro(); }
   if(p==="profil") return screenProfile();
   if(p==="parcours") return S.user?screenMap():go("#/");
@@ -1015,6 +1010,8 @@ window.addEventListener("hashchange",function(){
 });
 /* Dégradé animé du site (même script que l'accueil) glissé dans chaque bandeau bleu. */
 new MutationObserver(function(){
+  var first=app.firstElementChild; if(first&&first.classList.contains("stack")) first=first.firstElementChild;
+  document.querySelector(".nav-bar").classList.toggle("solid",!(first&&first.classList.contains("dark")));
   app.querySelectorAll(".dark").forEach(function(d){if(!d.querySelector(".sg")) d.insertAdjacentHTML("afterbegin",'<shader-gradient class="sg" aria-hidden="true"></shader-gradient>');});
 }).observe(app,{childList:true,subtree:true});
 route();
