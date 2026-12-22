@@ -187,7 +187,7 @@
     {
      "id": "m4c4",
      "titre": "Cadrer pour limiter les erreurs",
-     "notion": "Indiquez à l’IA quoi faire si une information manque, par exemple écrire « non précisé ». Séparez clairement le texte à traiter de vos instructions avec des guillemets ou des balises. L’éditeur ou l’entreprise peut aussi fixer des règles qui s’appliquent à toute la conversation : c’est la consigne système."
+     "notion": "Indiquez à l’IA quoi faire si une information manque, par exemple écrire « non précisé ». Séparez aussi clairement le texte à traiter de vos instructions. Écrivez d’abord votre demande, puis placez le texte entre guillemets ou entre deux balises, par exemple <texte> au début et </texte> à la fin. Ainsi, l’IA sait quel texte elle doit traiter et ne prend pas une phrase de ce texte pour une instruction. Enfin, l’éditeur ou l’entreprise peut fixer des règles qui s’appliquent à toute la conversation : c’est la consigne système."
     },
     {
      "id": "m4c5",
