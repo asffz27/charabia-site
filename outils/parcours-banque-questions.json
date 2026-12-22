@@ -33,7 +33,8 @@
   "aia10": "Règlement européen sur l’IA, article 10 · données et gouvernance des données (biais)",
   "aia14": "Règlement européen sur l’IA, article 14 · contrôle humain et biais d’automatisation",
   "owasp4": "OWASP, risques des grands modèles de langage (2025) · empoisonnement des données et du modèle",
-  "usage": "Principe de bon usage · la personne qui publie reste responsable"
+  "usage": "Principe de bon usage · la personne qui publie reste responsable",
+  "googlePrompt": "Google · Guide des consignes pour Gemini dans Google Workspace : persona, tâche, contexte, format"
  },
  "THEMES": [
   {
@@ -137,7 +138,7 @@
     {
      "id": "m3c2",
      "titre": "Choisir l’outil autorisé",
-     "notion": "Jamais de compte personnel pour des données de l’entreprise. Copilot avec le compte professionnel convient aux données internes. Il respecte les droits d’accès existants : des droits trop larges deviennent visibles."
+     "notion": "Jamais de compte personnel pour des données de l’entreprise. L’assistant fourni par l’entreprise, utilisé avec le compte professionnel, convient aux données internes : par exemple Copilot, Gemini, Claude ou Le Chat dans leur version entreprise. Il respecte les droits d’accès existants : des droits trop larges deviennent visibles."
     },
     {
      "id": "m3c3",
@@ -171,7 +172,7 @@
     {
      "id": "m4c1",
      "titre": "Structurer une consigne",
-     "notion": "Rôle, contexte, tâche, format. Le guide Microsoft pour Copilot parle d’objectif, de contexte, d’attentes et de sources."
+     "notion": "Rôle, contexte, tâche, format. Les guides des éditeurs proposent des grilles proches : Google parle de persona, tâche, contexte et format, Microsoft d’objectif, de contexte, d’attentes et de sources."
     },
     {
      "id": "m4c2",
@@ -201,11 +202,11 @@
    "id": "m1b",
    "theme": "moteur",
    "type": "choice",
-   "prompt": "Concrètement, comment un assistant comme Copilot rédige-t-il sa réponse ?",
+   "prompt": "Concrètement, comment un assistant comme Claude, Gemini ou Le Chat rédige-t-il sa réponse ?",
    "options": [
     "Il choisit, fragment après fragment, une suite probable",
     "Il recopie la page web la plus pertinente qu’il trouve",
-    "Il assemble des phrases préenregistrées par Microsoft selon le sujet détecté",
+    "Il assemble des phrases préenregistrées par son éditeur selon le sujet détecté",
     "Il raisonne comme un humain puis rédige le résultat"
    ],
    "answer": 0,
@@ -586,7 +587,7 @@
    "id": "m1l",
    "theme": "moteur",
    "type": "choice",
-   "prompt": "Copilot répond à partir des documents de votre espace de travail. Comment s’appelle ce mécanisme ?",
+   "prompt": "Un assistant d’entreprise, par exemple Copilot ou Gemini, répond à partir des documents de votre espace de travail. Comment s’appelle ce mécanisme ?",
    "options": [
     "Un réentraînement du modèle sur vos fichiers",
     "Une recherche documentaire qui nourrit la réponse",
@@ -1289,7 +1290,7 @@
     "Aucun outil d’IA",
     "Tous les outils autorisés, y compris en test",
     "Seulement avec l’accord du service informatique",
-    "Seulement Copilot"
+    "Seulement l’assistant fourni par l’entreprise"
    ],
    "answer": 1,
    "explain": "La donnée est publique : tous les outils autorisés conviennent.",
@@ -1305,7 +1306,7 @@
    "id": "m3c",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Vrai ou faux : votre compte ChatGPT personnel peut servir pour une note interne si vous êtes pressé.",
+   "prompt": "Vrai ou faux : votre compte personnel sur un assistant (ChatGPT, Claude, Gemini…) peut servir pour une note interne si vous êtes pressé.",
    "options": [
     "Vrai",
     "Faux"
@@ -1325,7 +1326,7 @@
    "id": "m3i",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Pourquoi Copilot connecté avec le compte professionnel convient-il aux données internes ?",
+   "prompt": "Pourquoi l’assistant fourni par l’entreprise, utilisé avec le compte professionnel, convient-il aux données internes ?",
    "options": [
     "Il ne commet jamais d’erreur sur les documents de l’entreprise",
     "Les échanges restent couverts par le contrat de l’entreprise",
@@ -1346,15 +1347,15 @@
    "id": "m3s",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Copilot répond à un salarié avec des extraits d’un dossier des ressources humaines qu’il n’aurait pas dû voir. D’où vient le plus probablement le problème ?",
+   "prompt": "L’assistant de l’entreprise répond à un salarié avec des extraits d’un dossier des ressources humaines qu’il n’aurait pas dû voir. D’où vient le plus probablement le problème ?",
    "options": [
     "Une hallucination du modèle, qui a inventé ces extraits de toutes pièces",
     "Des droits d’accès trop larges sur ce dossier",
     "Une température trop haute qui a fait sortir des données au hasard",
-    "Un bug d’affichage passager côté Microsoft, sans conséquence réelle"
+    "Un bug d’affichage passager côté éditeur, sans conséquence réelle"
    ],
    "answer": 1,
-   "explain": "Copilot respecte les droits d’accès existants : il montre ce que la personne peut déjà ouvrir. Des droits trop larges deviennent visibles. La correction passe par la gestion des accès.",
+   "explain": "Les assistants reliés aux documents de l’entreprise respectent les droits d’accès existants : ils montrent ce que la personne peut déjà ouvrir. Des droits trop larges deviennent visibles. La correction passe par la gestion des accès.",
    "refs": [
     "msEdp",
     "owasp2"
@@ -1668,16 +1669,17 @@
    "id": "m4g",
    "theme": "consigne",
    "type": "choice",
-   "prompt": "Quels sont les quatre éléments d’une consigne selon le guide Microsoft pour Copilot ?",
+   "prompt": "Quels sont les quatre éléments d’une consigne complète ?",
    "options": [
-    "Objectif, contexte, attentes, source",
-    "Titre, date, signature, pièce jointe",
-    "Question, réponse, correction, note",
-    "Outil, langue, longueur, police"
+    "Un rôle, une tâche, un contexte, un format",
+    "Un titre, une date, une signature, une pièce jointe",
+    "Une question, une réponse, une correction, une note",
+    "Un outil, une langue, une longueur, une police"
    ],
    "answer": 0,
-   "explain": "Le guide propose de préciser l’objectif, le contexte, les attentes et les sources à utiliser. Le schéma rôle, contexte, tâche, format en est une variante.",
+   "explain": "Plusieurs éditeurs proposent cette grille sous des noms proches. Google parle de persona, tâche, contexte et format. Microsoft parle d’objectif, de contexte, d’attentes et de sources.",
    "refs": [
+    "googlePrompt",
     "msPrompt"
    ],
    "competence": "m4c1",
@@ -2217,7 +2219,7 @@
    "id": "d1",
    "theme": "moteur",
    "type": "choice",
-   "prompt": "Quand Copilot rédige une réponse, que fait-il ?",
+   "prompt": "Quand un assistant comme Claude, Gemini ou Le Chat rédige une réponse, que fait-il ?",
    "options": [
     "Il cherche la réponse exacte dans une base de données vérifiée",
     "Il prédit, mot après mot, une suite probable",
@@ -2577,7 +2579,7 @@
    "id": "f13",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Pourquoi Copilot avec le compte professionnel convient-il aux données internes ?",
+   "prompt": "Pourquoi un assistant d’entreprise utilisé avec le compte professionnel convient-il aux données internes ?",
    "options": [
     "Il ne commet jamais d’erreur sur les données internes",
     "Les échanges restent couverts par le contrat de l’entreprise",
@@ -2596,8 +2598,8 @@
    "type": "choice",
    "prompt": "Un tableau des arrêts maladie de l’équipe : que faites-vous pour en tirer des tendances avec l’IA ?",
    "options": [
-    "Je les passe dans Copilot avec mon compte professionnel",
-    "Je retire les noms, puis j’utilise ChatGPT en mode privé",
+    "Je les passe dans l’assistant de l’entreprise avec mon compte professionnel",
+    "Je retire les noms, puis j’utilise un assistant grand public en mode privé",
     "Aucun outil d’IA sans accord du service informatique",
     "Je les traite sur mon téléphone, hors du réseau"
    ],
