@@ -1179,7 +1179,7 @@
    ],
    "items": [
     [
-     "Communiqué de presse publié",
+     "Communiqué de presse déjà publié",
      0
     ],
     [
@@ -1187,7 +1187,7 @@
      1
     ],
     [
-     "Fichier clients avec adresses",
+     "Fichier clients avec leurs adresses postales",
      2
     ],
     [
@@ -1195,7 +1195,7 @@
      2
     ]
    ],
-   "explain": "Ce qui est déjà publié est public. Le fonctionnement de l’entreprise est interne. Les contrats et les données clients sont confidentiels.",
+   "explain": "Ce qui est déjà publié est public. Ce qui décrit le fonctionnement de l’entreprise est interne. Les contrats et les données clients sont confidentiels.",
    "refs": [
     "dc13",
     "anssi"
@@ -1217,23 +1217,23 @@
    ],
    "items": [
     [
-     "Planning des équipes du trimestre",
+     "Procédure interne de commande de fournitures",
      1
     ],
     [
-     "Chiffres de ventes avant leur publication",
+     "Chiffres de ventes du trimestre, pas encore publiés",
      2
     ],
     [
-     "Article publié sur le blog",
+     "Article déjà publié sur le blog de l’entreprise",
      0
     ],
     [
-     "Avis clients avec nom et e-mail",
+     "Export des avis clients avec leur nom et leur adresse e-mail",
      2
     ]
    ],
-   "explain": "Des chiffres pas encore publiés restent confidentiels. Un avis devient confidentiel dès qu’il contient des données personnelles.",
+   "explain": "Une procédure interne décrit le fonctionnement de l’entreprise : elle est interne. Des chiffres qui ne sont pas encore publiés sont confidentiels. Un fichier qui contient le nom et l’adresse e-mail de clients contient des données personnelles : il est confidentiel.",
    "refs": [
     "dc13",
     "rgpd4"
@@ -1255,23 +1255,23 @@
    ],
    "items": [
     [
-     "Projet de réorganisation pas encore annoncé",
+     "Projet de réorganisation pas encore annoncé aux salariés",
      2
     ],
     [
-     "Tarifs affichés sur le site",
+     "Tarifs affichés sur le site de l’entreprise",
      0
     ],
     [
-     "Note de service sur les congés",
+     "Note de service qui rappelle les règles de pose des congés",
      1
     ],
     [
-     "Photo d’un client prise lors d’un événement",
+     "Photo d’un client prise par un salarié lors d’un salon, pas encore publiée",
      2
     ]
    ],
-   "explain": "Une photo de client est une donnée personnelle, donc confidentielle, même si elle doit servir à une publication. Un projet non annoncé reste confidentiel.",
+   "explain": "Une photo sur laquelle on reconnaît un client est une donnée personnelle : elle est confidentielle, même si l’entreprise prévoit de la publier. Un projet qui n’est pas encore annoncé est confidentiel. Une note générale sur les règles de congés est interne.",
    "refs": [
     "rgpd4",
     "dc13"
@@ -1480,10 +1480,10 @@
    "type": "choice",
    "prompt": "Pour préparer un planning, un collègue partage la liste des arrêts maladie de l’équipe. À quelle catégorie appartiennent ces informations ?",
    "options": [
-    "Données internes ordinaires",
-    "Des données sensibles, au régime renforcé",
-    "Données publiques",
-    "Données techniques"
+    "Des données internes ordinaires, comme un planning",
+    "Des données de santé, protégées par des règles renforcées",
+    "Des données publiques, puisque toute l’équipe les connaît",
+    "Des données techniques liées à l’organisation du travail"
    ],
    "answer": 1,
    "explain": "Les données de santé font partie des catégories particulières de données. Leur traitement est encadré strictement.",
