@@ -336,15 +336,55 @@ body.eval .ile,body.eval .ile-panel{display:none!important}
 .ile-panel .bloque em{font-style:normal;font-size:13px}
 .ile-panel .bloque{display:flex;justify-content:space-between;min-height:44px;align-items:center;padding:0 12px;margin:0 -12px;color:rgba(243,240,233,.38);font-size:15px}
 .ile-panel .sous{padding-left:28px}
+.snv0:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+  .snv1:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+  .snv2:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+  .snv3:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+  .snv4:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+  .snv5:hover{background:rgba(243,240,233,0.3) !important;border-color:rgba(255,255,255,0.65) !important}
+  .nav-toggle { display: none; }
+  .nav-panel { display: none; }
+  @media (max-width: 980px) {
+    .nav-links { display: none !important; }
+    .nav-toggle { display: inline-flex; align-items: center; gap: 10px; background: rgba(243,240,233,0.12); border: 1px solid rgba(255,255,255,0.35); color: #F3F0E9; font: inherit; font-size: 15px; font-weight: 600; padding: 9px 16px; border-radius: 99px; cursor: pointer; min-height: 44px; }
+    .nav-toggle svg { display: block; }
+    .nav-toggle .ic-close { display: none; }
+    .nav-open .nav-toggle .ic-open { display: none; }
+    .nav-open .nav-toggle .ic-close { display: block; }
+    .nav-open .nav-panel { display: flex; }
+    .nav-panel { flex-direction: column; width: 100%; padding: 8px 0 14px; gap: 2px; }
+    .nav-panel a { color: rgba(243,240,233,0.82); font-size: 19px; font-weight: 500; padding: 13px 6px; border-bottom: 1px solid rgba(243,240,233,0.1); }
+    .nav-panel a[aria-current="page"] { color: #F3F0E9; font-weight: 600; }
+    .nav-panel a.nav-panel-cta { margin-top: 14px; border: 0; background: #1B45F2; color: #F3F0E9; text-align: center; border-radius: 99px; font-weight: 600; font-size: 16px; }
+    .nav-open.nav-bar { background: rgba(11,13,24,0.96) !important; }
+  }
+
+.ile{position:fixed!important;top:76px!important;left:50%!important;transform:translateX(-50%)!important;z-index:49;box-shadow:0 8px 24px rgba(5,6,12,.28);background:rgba(11,13,24,.86)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:min(440px,calc(100vw - 32px))!important}
+.ile-panel{top:128px!important}
+body.avec-ile main{padding-top:152px}
+.nav-bar a,.nav-bar a:hover{text-decoration:none!important}
+.nav-bar.solid{background:rgba(11,13,24,.94)!important}
+@media (max-width:760px){.ile{height:44px!important}.ile-panel{top:128px!important}}
 </style>
 </head>
 <body>
-<nav class="nav-bar" aria-label="Navigation du parcours">
-  <a href="#/" class="nav-logo" aria-label="CharabIA, accueil du parcours"><span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span></a>
-  <button type="button" class="ile" id="ile" aria-expanded="false" aria-controls="ile-panel" aria-label="Progression et sommaire" hidden><span class="ile-anneau" aria-hidden="true"></span><span class="ile-lib">Mon parcours</span><span class="ile-pct">0 %</span></button>
-  <a href="/" class="nav-link" id="navsite">Retour au site</a>
-  <a href="#/parcours" class="nav-cta" id="navcta" hidden>Mon parcours</a>
-</nav>
+<nav class="nav-bar" aria-label="Navigation principale" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;padding:12px 20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(11,13,24,0.62);border-bottom:1px solid rgba(243,240,233,0.1)">
+    <a href="/" aria-label="CharabIA, retour à l’accueil" style="display:flex;align-items:center;gap:11px;color:#F3F0E9;margin-right:auto">
+      <span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span>
+    </a>
+    <div class="nav-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px">
+      <a href="/" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="snv0">Accueil</a>
+      <a href="/qui-sommes-nous" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="snv1">Qui sommes-nous&nbsp;?</a>
+      <a href="/colleges" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="snv2">Collèges</a>
+      <a href="/entreprises" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="snv3">Entreprises</a>
+      <a href="/actualites" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="snv4">Actualités</a>
+      <a href="/parcours" aria-current="page" style="color:#F3F0E9;font-size:14.5px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,0.12)">Attestation</a>
+      <a class="nav-cta snv5" href="/contact" style="margin-left:8px;backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -8px 16px rgba(255,255,255,0.07), 0 4px 16px rgba(5,6,12,0.25);color:#F3F0E9;font-size:14.5px;font-weight:600;padding:9px 20px;border-radius:99px;transition:background 0.25s ease,border-color 0.25s ease;background:rgba(243,240,233,0.12);border:1px solid rgba(255,255,255,0.35)">Nous contacter</a>
+    </div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel"><svg class="ic-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl">Menu</span></button>
+    <div class="nav-panel" id="nav-panel"><a href="/">Accueil</a><a href="/qui-sommes-nous">Qui sommes-nous&nbsp;?</a><a href="/colleges">Collèges</a><a href="/entreprises">Entreprises</a><a href="/actualites">Actualités</a><a href="/parcours" aria-current="page">Attestation</a><a class="nav-panel-cta" href="/contact">Nous contacter</a></div>
+  </nav>
+<button type="button" class="ile" id="ile" aria-expanded="false" aria-controls="ile-panel" aria-label="Progression et sommaire" hidden><span class="ile-anneau" aria-hidden="true"></span><span class="ile-lib">Mon parcours</span><span class="ile-pct">0 %</span></button>
 <div class="ile-panel" id="ile-panel" hidden></div>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap row" style="justify-content:space-between">
@@ -609,9 +649,9 @@ function screenWelcome(){
     '<p class="lead">Une heure pour comprendre l’IA générative et l’utiliser sans risque. À la fin, une attestation CharabIA à télécharger.</p>'+
     '<div class="steps">'+
       '<div class="step"><b>1</b><strong>Positionnement</strong><span>8 questions</span></div>'+
-      '<div class="step"><b>2</b><strong>Quatre modules</strong><span>Notions, entraînement, évaluation</span></div>'+
+      '<div class="step"><b>2</b><strong>Quatre modules</strong><span>Chacun se termine par une évaluation de 15 questions</span></div>'+
       '<div class="step"><b>3</b><strong>Évaluation finale</strong><span>20 questions</span></div>'+
-      '<div class="step"><b>4</b><strong>Attestation</strong><span>'+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+'</span></div>'+
+      '<div class="step"><b>4</b><strong>Attestation</strong><span>'+CONFIG.seuil+' % de bonnes réponses sur les '+TOTAL_EVAL+' questions évaluées</span></div>'+
     '</div>'+
     (started?'<div class="row"><a class="btn" href="#/parcours">Reprendre mon parcours</a></div>':'<div class="row"><a class="btn" href="#commencer">Commencer</a></div>')+
   '</section>';
@@ -694,7 +734,7 @@ function gauge(n){return '<span class="gauge" role="img" aria-label="Niveau : '+
 /* ============ Carte du parcours ============ */
 function meter(){
   var g=goodSoFar();
-  return '<p class="muted"><b style="color:var(--encre)">'+g+'</b> bonnes réponses sur '+TOTAL_EVAL+'. Il en faut '+BESOIN+' pour l’attestation.</p>';
+  return '<p class="muted">L’attestation compte vos réponses aux quatre évaluations de module (4 × 15 questions) et à l’évaluation finale (20 questions), soit '+TOTAL_EVAL+' questions. Il faut '+BESOIN+' bonnes réponses ('+CONFIG.seuil+' %). Vous en avez <b style="color:var(--encre)">'+g+'</b>.</p>';
 }
 function nextStep(){
   for(var i=0;i<THEMES.length;i++){var t=THEMES[i];if(!(S.mods[t.id]&&S.mods[t.id].done)) return {href:"#/module/"+t.id,label:"Continuer : "+t.n,id:t.id};}
@@ -843,6 +883,7 @@ function screenFinalIntro(){
   app.innerHTML='<div class="stack"><section class="dark stack full" style="gap:22px"><span class="eyebrow">Évaluation finale</span><h2>Les quatre modules réunis</h2>'+
     (interrupted?'<p class="banner" style="background:var(--ko-fond);color:var(--ko)">'+icon("eye",16)+'Votre tentative précédente a été interrompue. Vous recommencez depuis le début.</p>':'')+
     evalRules(20,CONFIG.dureeFinal/60)+
+    (function(){var g=goodSoFar(),reste=Math.max(0,BESOIN-g);return '<p class="lead">Vous avez '+g+' bonnes réponses aux modules. '+(reste>20?'Même avec 20 sur 20, l’attestation ne sera pas atteinte : il en faut '+BESOIN+' au total. Vous pourrez recommencer le parcours.':(reste===0?'L’attestation est déjà acquise si vous terminez cette évaluation.':'Il vous en faut '+reste+' sur ces 20 questions pour obtenir l’attestation.'))+'</p>';})()+
     '<div class="row"><button class="btn" id="go">Commencer l’évaluation finale</button></div></section></div>';
   document.getElementById("go").onclick=function(){
     var list=shuffle(FINAL);
@@ -907,7 +948,7 @@ function screenResult(){
 /* ============ Les 20 notions ============ */
 function screenNotions(){
   app.innerHTML='<div class="stack"><section class="stack" style="gap:10px"><span class="eyebrow">Ce qu’il faut maîtriser</span><h2>Les 20 notions évaluées</h2>'+
-    '<p class="muted measure" style="font-size:18px">L’attestation demande '+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+'. Chaque évaluation de module interroge ces 20 notions à trois niveaux. L’évaluation finale les reprend.</p></section>'+
+    '<p class="muted measure" style="font-size:18px">L’attestation demande '+BESOIN+' bonnes réponses sur '+TOTAL_EVAL+' : 15 questions à chacune des quatre évaluations de module et 20 à l’évaluation finale. Chaque évaluation de module interroge ces 20 notions à trois niveaux. L’évaluation finale les reprend.</p></section>'+
     THEMES.map(function(t){var m=S.mods[t.id];return '<section class="card stack"><div class="row" style="justify-content:space-between"><div><span class="eyebrow">'+esc(t.n)+'</span><h3 style="margin-top:4px">'+esc(t.titre)+'</h3></div><a class="btn ghost" href="#/module/'+t.id+'">Ouvrir le module</a></div>'+
       '<div class="notions">'+t.competences.map(function(c,k){return '<div class="notion"><span class="num">'+(k+1)+'</span><h3>'+esc(c.titre)+'</h3><p>'+esc(c.notion)+'</p>'+(m&&m.done?'<span class="lvltxt" style="color:var(--accent)">Votre niveau : '+NIV[m.comp[c.id]]+'</span>':'')+'</div>';}).join("")+'</div></section>';}).join("")+
   '</div>';
@@ -993,8 +1034,8 @@ function screenPrivacy(){
 var ile=document.getElementById("ile"), ilePanel=document.getElementById("ile-panel");
 var LIBS={positionnement:"Test de positionnement",profil:"Mon profil",parcours:"Mon parcours",finale:"Évaluation finale",resultat:"Mon résultat",notions:"Notions clés","mes-resultats":"Mes résultats",confidentialite:"Données personnelles"};
 function majIle(){
-  if(!(S.user&&S.diag)){ile.hidden=true;ilePanel.hidden=true;return;}
-  ile.hidden=false;
+  if(!(S.user&&S.diag)){ile.hidden=true;ilePanel.hidden=true;document.body.classList.remove("avec-ile");return;}
+  ile.hidden=false;document.body.classList.add("avec-ile");
   var done=1+THEMES.filter(function(t){return S.mods[t.id]&&S.mods[t.id].done;}).length+(S.final&&S.final.done?1:0), tot=THEMES.length+2, pct=Math.round(100*done/tot);
   var h=location.hash.replace(/^#\/?/,"").split("/"), lib=LIBS[h[0]]||"Mon parcours";
   if(h[1]&&theme(h[1])) lib=theme(h[1]).n||theme(h[1]).titre;
@@ -1027,8 +1068,6 @@ function route(){
   stopTimer(); disarmGuard(); top();
   setTimeout(function(){majIle();ouvrirIle(false);},0);
   var h=location.hash.replace(/^#\/?/,""), parts=h.split("/"), p=parts[0], arg=parts[1];
-  document.getElementById("navcta").hidden=true;
-  document.getElementById("navsite").hidden=!!(S.user&&S.diag);
   if(p==="positionnement"){ if(!S.user) return go("#/"); if(S.diag) return go("#/profil"); return screenDiagIntro(); }
   if(p==="profil") return screenProfile();
   if(p==="parcours") return S.user?screenMap():go("#/");
@@ -1058,6 +1097,11 @@ new MutationObserver(function(){
 route();
 })();
 </script>
+<script>(function(){var n=document.querySelector('.nav-bar'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
+function set(o){n.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.lbl').textContent=o?'Fermer':'Menu';}
+b.addEventListener('click',function(){set(!n.classList.contains('nav-open'));});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('nav-open')){set(false);b.focus();}});
+n.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();</script>
 <script src="/js/shader-gradient.js"></script>
 </body>
 </html>
