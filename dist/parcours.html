@@ -273,7 +273,7 @@ a.mod:hover{background:var(--sable)}
 .attest .fact{border-top:1px solid rgba(243,240,233,.45);padding-top:1cqw;display:flex;flex-direction:column;gap:.3cqw}
 .attest .fact span{font-size:max(10px,1.15cqw);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,240,233,.72)}
 .attest .fact b{font-size:max(13px,1.9cqw);font-weight:600}
-.attest .foot{margin-top:2.4cqw;display:flex;justify-content:space-between;gap:2cqw;font-size:max(10px,1.2cqw);color:rgba(243,240,233,.72)}
+.attest .foot{margin-top:2.4cqw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6cqw 2cqw;font-size:max(10px,1.2cqw);color:rgba(243,240,233,.72)}
 
 table.dash{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 table.dash th{text-align:left;font-size:14px;color:var(--encre-2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--trait-fort);white-space:nowrap}
@@ -291,7 +291,13 @@ footer a{color:var(--encre-2)}
   .steps,.profile{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mods,.grid2{grid-template-columns:1fr}
   .attest{aspect-ratio:auto;min-height:520px}
-  .attest .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .attest .in{padding:24px 22px}
+  .attest .top{flex-direction:column;gap:4px}
+  .attest .top b{margin-left:.4em}
+  .attest .logo-xl{margin-top:20px;font-size:15cqw}
+  .attest .txt{margin-top:40px;gap:8px;max-width:none}
+  .attest .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  .attest .foot{margin-top:16px}
 }
 @media (max-width:560px){
   .form,.ladder,.scores,.steps{grid-template-columns:1fr}
@@ -939,7 +945,7 @@ function screenResult(){
       '<div class="comps">'+THEMES.map(function(t){var m=S.mods[t.id];return '<div class="crow"><span><b>'+esc(t.n)+'</b> · '+esc(t.titre)+' <span class="muted">('+m.good+'/15)</span></span>'+gauge(m.niveau)+'<span class="lvltxt">'+NIV[m.niveau]+'</span></div>';}).join("")+'</div>'+
     '</section>';
   if(passed){
-    html+=attestHtml()+'<div class="row noprint"><button class="btn" id="pdf">Télécharger l’attestation (PDF)</button></div>';
+    html+=attestHtml()+'<div class="row noprint" style="margin:32px 0 40px"><button class="btn" id="pdf">Télécharger l’attestation (PDF)</button></div>';
   } else {
     html+='<section class="card stack"><h3>Il vous manque '+(BESOIN-total)+' bonne'+(BESOIN-total>1?"s":"")+' réponse'+(BESOIN-total>1?"s":"")+'.</h3><div class="row"><button class="btn" id="retry">Recommencer le parcours</button></div></section>';
   }
