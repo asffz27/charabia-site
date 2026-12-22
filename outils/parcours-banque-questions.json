@@ -42,7 +42,7 @@
    "n": "Module 1",
    "titre": "Comprendre l’IA générative",
    "objectif": "Grands modèles de langage, tokens, probabilités et limites",
-   "intro": "Un assistant d’IA ne cherche pas une vérité : il calcule, token après token, la suite la plus probable. Comprendre cette mécanique permet d’en mesurer les limites.",
+   "intro": "Un assistant d’IA ne cherche pas la vérité. Il calcule mot après mot la suite de texte la plus probable. Comprendre ce fonctionnement aide à savoir quand lui faire confiance.",
    "refs": [
     "tech",
     "techSamp",
@@ -53,27 +53,27 @@
     {
      "id": "m1c1",
      "titre": "Un modèle qui prédit du texte",
-     "notion": "Un grand modèle de langage calcule à chaque étape une probabilité pour chaque fragment de texte possible puis en choisit un. Il ne cherche pas une réponse : il produit la suite la plus vraisemblable. Après « Le chat mange la… », le mot « souris » est très probable. Après « Le ciel est… », c’est « bleu ». Le modèle ne sait pas si le ciel est bleu aujourd’hui : il a seulement vu cette suite très souvent dans ses textes."
+     "notion": "Un grand modèle de langage écrit sa réponse morceau par morceau. À chaque étape, il calcule la probabilité de chaque suite possible et en choisit une. Il ne cherche pas la bonne réponse : il produit la suite la plus vraisemblable. Après « Le chat mange la… », le mot « souris » est très probable. Après « Le ciel est… », c’est le mot « bleu ». Le modèle ne sait pas si le ciel est bleu aujourd’hui : il a simplement vu cette suite très souvent dans les textes qu’il a lus."
     },
     {
      "id": "m1c2",
      "titre": "Tokens et fenêtre de contexte",
-     "notion": "Le texte est découpé en tokens (mots ou morceaux de mots). La fenêtre de contexte limite le nombre de tokens pris en compte à la fois : consigne, documents, historique et réponse. Au-delà, une partie du texte est ignorée."
+     "notion": "Le modèle ne lit pas des lettres mais des tokens. Un token est un mot ou un morceau de mot. Le modèle ne peut prendre en compte qu’un nombre limité de tokens à la fois : c’est sa fenêtre de contexte. Votre consigne, les documents joints, l’historique de la conversation et la réponse doivent tous y tenir. Ce qui dépasse est ignoré."
     },
     {
      "id": "m1c3",
      "titre": "Hasard et réglages",
-     "notion": "L’échantillonnage tire chaque token parmi les plus probables. La température et le top-p règlent cette part de hasard : bas pour des faits, plus haut pour des idées variées."
+     "notion": "Le modèle ne choisit pas toujours le mot le plus probable. Il tire au sort parmi les mots les plus probables : c’est ce qu’on appelle l’échantillonnage. C’est pourquoi la même question peut donner deux réponses différentes. Deux réglages dosent cette part de hasard : la température et le top-p. On les règle bas pour des faits et plus haut pour trouver des idées variées."
     },
     {
      "id": "m1c4",
      "titre": "Plausible n’est pas vrai",
-     "notion": "Le modèle optimise la vraisemblance, pas l’exactitude. Il peut inventer une source ou un chiffre avec aplomb et confirmer sa propre erreur. La preuve vient d’une source indépendante."
+     "notion": "Le modèle cherche à produire un texte qui sonne juste, pas un texte exact. Il peut donc inventer une source ou un chiffre avec beaucoup d’assurance. Si vous lui demandez de se vérifier, il peut même confirmer sa propre erreur. Seule une source indépendante permet de vérifier une information."
     },
     {
      "id": "m1c5",
      "titre": "Ce que le modèle sait et ne sait pas",
-     "notion": "Ses connaissances s’arrêtent à une date de coupure. Il ne se modifie pas pendant la conversation. Les outils d’entreprise lui fournissent vos documents par recherche documentaire sans le réentraîner."
+     "notion": "Le modèle a appris à partir de textes qui s’arrêtent à une certaine date. Il ignore donc ce qui s’est passé ensuite. Il n’apprend pas non plus pendant votre conversation. Quand un outil d’entreprise répond à partir de vos documents, il va chercher les passages utiles et les transmet au modèle avec votre question. Le modèle lui-même n’est pas modifié."
     }
    ]
   },
@@ -82,7 +82,7 @@
    "n": "Module 2",
    "titre": "Identifier les risques",
    "objectif": "Erreurs inventées, biais, injection de consigne et cadre juridique",
-   "intro": "Les risques de l’IA générative sont connus et documentés. Les reconnaître vite est la première protection, pour vous comme pour l’entreprise.",
+   "intro": "Les risques de l’IA générative sont bien connus. Savoir les reconnaître rapidement est la meilleure façon de vous protéger et de protéger votre entreprise.",
    "refs": [
     "owasp9",
     "owasp1",
@@ -93,27 +93,27 @@
     {
      "id": "m2c1",
      "titre": "Vérifier les faits",
-     "notion": "Chiffres, citations, références et liens peuvent être inventés. On les vérifie dans la source d’origine avant de les diffuser et on ouvre chaque lien cité."
+     "notion": "L’IA peut inventer des chiffres, des citations, des références ou des liens. Avant de diffuser une information, vérifiez-la dans la source d’origine. Ouvrez aussi chaque lien cité pour vous assurer qu’il existe."
     },
     {
      "id": "m2c2",
      "titre": "Biais et complaisance",
-     "notion": "L’IA reproduit les déséquilibres de ses données et tend à aller dans le sens de l’utilisateur. On corrige dans la consigne, on demande les objections et on relit."
+     "notion": "L’IA reproduit les déséquilibres présents dans les textes qui ont servi à l’entraîner. Elle a aussi tendance à vous donner raison, même quand vous avez tort. Pour limiter ces biais, précisez ce que vous attendez dans la consigne. Demandez-lui aussi les objections à votre idée puis relisez la réponse avec un œil critique."
     },
     {
      "id": "m2c3",
      "titre": "Injection de consigne",
-     "notion": "Un contenu externe peut cacher des instructions destinées au modèle. Le risque grandit quand l’assistant peut agir seul : une validation humaine des actions sensibles reste la parade de base."
+     "notion": "Un document, une page web ou un e-mail peut contenir des instructions cachées destinées à l’IA. L’assistant risque alors de les suivre comme si elles venaient de vous. Le danger augmente quand l’assistant peut agir seul, par exemple envoyer un message. Pour les actions sensibles, une personne doit toujours valider avant l’envoi."
     },
     {
      "id": "m2c4",
      "titre": "Le cadre juridique",
-     "notion": "La personne qui publie reste responsable. Le règlement européen sur l’IA impose de signaler les contenus réalistes générés et interdit la détection des émotions au travail, sauf raison médicale ou de sécurité."
+     "notion": "L’IA est un outil. La personne qui publie un contenu en reste responsable. Le règlement européen sur l’IA impose de signaler les images, les vidéos et les sons réalistes créés par l’IA. Il interdit aussi les outils qui détectent les émotions des salariés au travail, sauf pour des raisons médicales ou de sécurité."
     },
     {
      "id": "m2c5",
      "titre": "Éviter les fuites",
-     "notion": "Un compte personnel ou un lien de partage fait sortir les données du contrôle de l’entreprise. En cas d’erreur, on prévient tout de suite : supprimer la conversation ne suffit pas."
+     "notion": "Coller des données dans un outil avec un compte personnel les fait sortir du contrôle de l’entreprise. Partager le lien d’une conversation a le même effet. En cas d’erreur, prévenez immédiatement votre responsable ou le service informatique. Supprimer la conversation ne suffit pas à effacer les données."
     }
    ]
   },
@@ -122,7 +122,7 @@
    "n": "Module 3",
    "titre": "Protéger les données",
    "objectif": "Classification, outils autorisés et règles de protection des données",
-   "intro": "Chaque information a un niveau de confidentialité et chaque niveau autorise certains outils. Ce module s’appuie sur une charte type, remplacée par la vôtre lors du déploiement.",
+   "intro": "Chaque information a un niveau de confidentialité. Ce niveau détermine les outils que vous avez le droit d’utiliser. Ce module suit une charte type que votre entreprise peut remplacer par la sienne.",
    "refs": [
     "rgpd5",
     "rgpd4",
@@ -133,27 +133,27 @@
     {
      "id": "m3c1",
      "titre": "Classer l’information",
-     "notion": "Publique : déjà publiée. Interne : le fonctionnement de l’entreprise. Confidentielle : contrats, données clients, chiffres et projets non publiés, données personnelles."
+     "notion": "Une information publique a déjà été publiée, par exemple sur le site de l’entreprise. Une information interne concerne le fonctionnement de l’entreprise et ne doit pas en sortir. Une information confidentielle est la plus sensible : contrats, données clients, chiffres ou projets non publiés et données personnelles."
     },
     {
      "id": "m3c2",
      "titre": "Choisir l’outil autorisé",
-     "notion": "Jamais de compte personnel pour des données de l’entreprise. L’assistant fourni par l’entreprise et utilisé avec le compte professionnel convient aux données internes : par exemple Copilot, Gemini, Claude ou Le Chat dans leur version entreprise. Il respecte les droits d’accès existants : des droits trop larges deviennent visibles."
+     "notion": "N’utilisez jamais un compte personnel pour des données de l’entreprise. Pour les données internes, utilisez l’assistant fourni par l’entreprise avec votre compte professionnel. Il peut s’agir par exemple de Copilot, de Gemini, de Claude ou du Chat de Mistral dans leur version entreprise. Attention : cet assistant peut vous montrer tous les documents auxquels vous avez accès. Si un dossier est ouvert à trop de monde, l’assistant peut en montrer le contenu à des personnes qui n’auraient pas dû le voir."
     },
     {
      "id": "m3c3",
      "titre": "Reconnaître une donnée personnelle",
-     "notion": "Toute information qui permet d’identifier une personne, même une adresse professionnelle ou une capture d’écran. Pseudonymiser ne suffit pas : tant qu’on peut retrouver la personne, la donnée reste personnelle."
+     "notion": "Une donnée personnelle est une information qui permet d’identifier une personne. Il peut s’agir d’un nom, mais aussi d’une adresse e-mail professionnelle ou d’une capture d’écran où apparaît quelqu’un. Remplacer les noms par des numéros ne suffit pas toujours. Si un tableau permet de retrouver la personne derrière chaque numéro, les données restent personnelles : on dit qu’elles sont pseudonymisées."
     },
     {
      "id": "m3c4",
      "titre": "Minimiser avant de confier",
-     "notion": "On ne confie que les données nécessaires à la tâche et on retire d’abord ce qui est confidentiel. La sensibilité des données doit correspondre au niveau de sécurité de l’outil."
+     "notion": "Ne confiez à l’IA que les données dont elle a besoin pour la tâche. Avant de coller un document, retirez ce qui est confidentiel ou inutile. Plus une donnée est sensible, plus l’outil doit être sécurisé."
     },
     {
      "id": "m3c5",
      "titre": "Réagir et encadrer",
-     "notion": "Un outil non autorisé se signale au service informatique. Les participants sont informés avant une transcription. Une fuite de données personnelles se notifie à la CNIL par l’entreprise, en principe sous 72 heures."
+     "notion": "Si vous découvrez un outil d’IA non autorisé, signalez-le au service informatique. Avant d’enregistrer ou de transcrire une réunion, prévenez tous les participants. Si des données personnelles fuient, prévenez tout de suite l’entreprise. C’est elle qui doit le déclarer à la CNIL, en principe dans les 72 heures."
     }
    ]
   },
@@ -162,7 +162,7 @@
    "n": "Module 4",
    "titre": "Rédiger des consignes efficaces",
    "objectif": "Structure, exemples, étapes, réglages et vérification",
-   "intro": "La qualité d’une réponse dépend d’abord de la qualité de la demande. Une consigne efficace se construit, se teste et s’améliore.",
+   "intro": "La qualité d’une réponse dépend d’abord de la qualité de la demande. Une bonne consigne se construit, se teste puis s’améliore.",
    "refs": [
     "msPrompt",
     "techSamp",
@@ -172,27 +172,27 @@
     {
      "id": "m4c1",
      "titre": "Structurer une consigne",
-     "notion": "Rôle, contexte, tâche, format. Les guides des éditeurs proposent des grilles proches : Google parle de persona, tâche, contexte et format, Microsoft d’objectif, de contexte, d’attentes et de sources."
+     "notion": "Une consigne complète contient quatre éléments. Le rôle indique à l’IA qui elle doit être. Le contexte explique la situation. La tâche précise ce qu’il faut produire. Le format décrit la forme attendue. Les guides des éditeurs proposent des grilles proches : Google parle par exemple de persona, de tâche, de contexte et de format."
     },
     {
      "id": "m4c2",
      "titre": "Préciser le format et donner des exemples",
-     "notion": "Le format fixe la longueur, la structure et le ton. Un exemple guide la forme. Une consigne partagée fixe un format et des règles."
+     "notion": "Le format précise la longueur, la structure et le ton de la réponse, par exemple « en cinq lignes, sur un ton chaleureux ». Montrer un exemple de ce que vous attendez aide l’IA à reproduire la bonne forme. Une consigne utilisée par toute une équipe doit fixer le format et des règles claires comme « ne rien inventer »."
     },
     {
      "id": "m4c3",
      "titre": "Relancer et décomposer",
-     "notion": "Une bonne relance dit quoi garder et quoi changer. Une tâche longue se découpe en étapes vérifiées une à une."
+     "notion": "Si la réponse ne convient pas, dites précisément ce qu’il faut garder et ce qu’il faut changer. Une relance vague comme « refais » donne rarement un meilleur résultat. Pour une tâche longue, avancez par étapes et vérifiez chacune avant de passer à la suivante."
     },
     {
      "id": "m4c4",
      "titre": "Cadrer pour limiter les erreurs",
-     "notion": "Dites quoi faire quand l’information manque. Séparez le texte à traiter de vos instructions. La consigne système cadre l’assistant pour toute la conversation."
+     "notion": "Indiquez à l’IA quoi faire si une information manque, par exemple écrire « non précisé ». Séparez clairement le texte à traiter de vos instructions avec des guillemets ou des balises. L’éditeur ou l’entreprise peut aussi fixer des règles qui s’appliquent à toute la conversation : c’est la consigne système."
     },
     {
      "id": "m4c5",
      "titre": "Régler et tester",
-     "notion": "Les réponses varient : une température plus haute pour la créativité, plus basse pour les faits. On compare deux consignes sur plusieurs cas réels."
+     "notion": "Les réponses varient d’une fois à l’autre. Une température plus haute favorise la créativité. Une température plus basse convient mieux aux faits. Pour savoir quelle consigne fonctionne le mieux, comparez-en deux sur plusieurs cas réels avec les mêmes critères."
     }
    ]
   }
