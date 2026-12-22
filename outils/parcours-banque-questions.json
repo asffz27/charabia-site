@@ -53,7 +53,7 @@
     {
      "id": "m1c1",
      "titre": "Un modèle qui prédit du texte",
-     "notion": "Un grand modèle de langage calcule, à chaque étape, une probabilité pour chaque fragment de texte possible, puis en choisit un. Il ne cherche pas une réponse : il produit la suite la plus vraisemblable. Après « Le chat mange la… », le mot « souris » est très probable. Après « Le ciel est… », c’est « bleu ». Le modèle ne sait pas si le ciel est bleu aujourd’hui : il a seulement vu cette suite très souvent dans ses textes."
+     "notion": "Un grand modèle de langage calcule à chaque étape une probabilité pour chaque fragment de texte possible puis en choisit un. Il ne cherche pas une réponse : il produit la suite la plus vraisemblable. Après « Le chat mange la… », le mot « souris » est très probable. Après « Le ciel est… », c’est « bleu ». Le modèle ne sait pas si le ciel est bleu aujourd’hui : il a seulement vu cette suite très souvent dans ses textes."
     },
     {
      "id": "m1c2",
@@ -68,12 +68,12 @@
     {
      "id": "m1c4",
      "titre": "Plausible n’est pas vrai",
-     "notion": "Le modèle optimise la vraisemblance, pas l’exactitude. Il peut inventer une source ou un chiffre avec aplomb, et confirmer sa propre erreur. La preuve vient d’une source indépendante."
+     "notion": "Le modèle optimise la vraisemblance, pas l’exactitude. Il peut inventer une source ou un chiffre avec aplomb et confirmer sa propre erreur. La preuve vient d’une source indépendante."
     },
     {
      "id": "m1c5",
      "titre": "Ce que le modèle sait et ne sait pas",
-     "notion": "Ses connaissances s’arrêtent à une date de coupure. Il ne se modifie pas pendant la conversation. Les outils d’entreprise lui fournissent vos documents par recherche documentaire, sans le réentraîner."
+     "notion": "Ses connaissances s’arrêtent à une date de coupure. Il ne se modifie pas pendant la conversation. Les outils d’entreprise lui fournissent vos documents par recherche documentaire sans le réentraîner."
     }
    ]
   },
@@ -93,7 +93,7 @@
     {
      "id": "m2c1",
      "titre": "Vérifier les faits",
-     "notion": "Chiffres, citations, références et liens peuvent être inventés. On les vérifie dans la source d’origine avant de les diffuser, et on ouvre chaque lien cité."
+     "notion": "Chiffres, citations, références et liens peuvent être inventés. On les vérifie dans la source d’origine avant de les diffuser et on ouvre chaque lien cité."
     },
     {
      "id": "m2c2",
@@ -122,7 +122,7 @@
    "n": "Module 3",
    "titre": "Protéger les données",
    "objectif": "Classification, outils autorisés et règles de protection des données",
-   "intro": "Chaque information a un niveau de confidentialité, et chaque niveau autorise certains outils. Ce module s’appuie sur une charte type, remplacée par la vôtre lors du déploiement.",
+   "intro": "Chaque information a un niveau de confidentialité et chaque niveau autorise certains outils. Ce module s’appuie sur une charte type, remplacée par la vôtre lors du déploiement.",
    "refs": [
     "rgpd5",
     "rgpd4",
@@ -138,7 +138,7 @@
     {
      "id": "m3c2",
      "titre": "Choisir l’outil autorisé",
-     "notion": "Jamais de compte personnel pour des données de l’entreprise. L’assistant fourni par l’entreprise, utilisé avec le compte professionnel, convient aux données internes : par exemple Copilot, Gemini, Claude ou Le Chat dans leur version entreprise. Il respecte les droits d’accès existants : des droits trop larges deviennent visibles."
+     "notion": "Jamais de compte personnel pour des données de l’entreprise. L’assistant fourni par l’entreprise et utilisé avec le compte professionnel convient aux données internes : par exemple Copilot, Gemini, Claude ou Le Chat dans leur version entreprise. Il respecte les droits d’accès existants : des droits trop larges deviennent visibles."
     },
     {
      "id": "m3c3",
@@ -148,7 +148,7 @@
     {
      "id": "m3c4",
      "titre": "Minimiser avant de confier",
-     "notion": "On ne confie que les données nécessaires à la tâche, et on retire d’abord ce qui est confidentiel. La sensibilité des données doit correspondre au niveau de sécurité de l’outil."
+     "notion": "On ne confie que les données nécessaires à la tâche et on retire d’abord ce qui est confidentiel. La sensibilité des données doit correspondre au niveau de sécurité de l’outil."
     },
     {
      "id": "m3c5",
@@ -204,7 +204,7 @@
    "type": "choice",
    "prompt": "Concrètement, comment un assistant comme Claude, Gemini ou Le Chat rédige-t-il sa réponse ?",
    "options": [
-    "Il choisit, fragment après fragment, une suite probable",
+    "Il choisit fragment après fragment une suite probable",
     "Il recopie la page web la plus pertinente qu’il trouve",
     "Il assemble des phrases préenregistrées par son éditeur selon le sujet détecté",
     "Il raisonne comme un humain puis rédige le résultat"
@@ -245,9 +245,9 @@
    "id": "m1o",
    "theme": "moteur",
    "type": "choice",
-   "prompt": "Qu’est-ce qu’un modèle produit, techniquement, à chaque étape de génération ?",
+   "prompt": "Techniquement, qu’est-ce qu’un modèle produit à chaque étape de génération ?",
    "options": [
-    "Une phrase complète, choisie dans une liste fermée",
+    "Une phrase complète choisie dans une liste fermée",
     "Une probabilité pour chaque token de son vocabulaire",
     "Une réponse vérifiée dans une base de connaissances",
     "Un score de confiance pour la réponse entière"
@@ -439,7 +439,7 @@
    "type": "choice",
    "prompt": "Que fait l’échantillonnage dit « top-p » ?",
    "options": [
-    "Il garde les tokens dont la probabilité cumulée atteint p, puis tire parmi eux",
+    "Il garde les tokens dont la probabilité cumulée atteint p puis tire parmi eux",
     "Il retient toujours le token le plus probable, ce qui supprime tout hasard dans la réponse",
     "Il limite la réponse à p mots au maximum, quelle que soit la consigne donnée",
     "Il interroge plusieurs modèles et retient la réponse de celui qui a le meilleur score p"
@@ -740,7 +740,7 @@
    "options": [
     "Demander une réponse plus longue et plus détaillée sur chaque point",
     "Utiliser le modèle le plus récent",
-    "Exiger des sources, puis les ouvrir une à une",
+    "Exiger des sources puis les ouvrir une à une",
     "Ajouter « vérifie bien tes informations » à la fin de chaque consigne"
    ],
    "answer": 2,
@@ -832,7 +832,7 @@
     "D’une injection de consigne"
    ],
    "answer": 1,
-   "explain": "L’IA reproduit ce qu’elle a le plus vu dans ses données. On corrige en le demandant explicitement, puis on relit.",
+   "explain": "L’IA reproduit ce qu’elle a le plus vu dans ses données. On corrige en le demandant explicitement puis on relit.",
    "refs": [
     "dc12",
     "aia10"
@@ -849,7 +849,7 @@
    "prompt": "Les illustrations générées pour présenter votre équipe ne montrent que des hommes jeunes. Quelle est la bonne correction ?",
    "options": [
     "Changer les couleurs de fond",
-    "Préciser la diversité attendue dans la consigne, puis relire",
+    "Préciser la diversité attendue dans la consigne puis relire",
     "Garder les visuels, puisqu’ils reflètent les choix statistiques de l’outil",
     "Supprimer les visuels concernés et ne garder que les textes de la campagne"
    ],
@@ -1107,7 +1107,7 @@
    "id": "m2c",
    "theme": "pieges",
    "type": "choice",
-   "prompt": "Vrai ou faux : coller un texte dans un chatbot gratuit, avec un compte personnel, peut faire sortir ces données de l’entreprise.",
+   "prompt": "Vrai ou faux : coller un texte dans un chatbot gratuit avec un compte personnel peut faire sortir ces données de l’entreprise.",
    "options": [
     "Vrai",
     "Faux"
@@ -1326,7 +1326,7 @@
    "id": "m3i",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Pourquoi l’assistant fourni par l’entreprise, utilisé avec le compte professionnel, convient-il aux données internes ?",
+   "prompt": "Pourquoi l’assistant fourni par l’entreprise et utilisé avec le compte professionnel convient-il aux données internes ?",
    "options": [
     "Il ne commet jamais d’erreur sur les documents de l’entreprise",
     "Les échanges restent couverts par le contrat de l’entreprise",
@@ -1523,7 +1523,7 @@
    "prompt": "Un texte contient des informations publiques et une phrase sur un prix fournisseur négocié. Vous voulez l’améliorer avec un outil en test. Que faites-vous ?",
    "options": [
     "Je colle tout, l’outil est autorisé",
-    "Je retire la phrase sur le prix, puis j’utilise l’outil",
+    "Je retire la phrase sur le prix puis j’utilise l’outil",
     "Je colle tout dans un outil personnel, plus sûr qu’un outil en test",
     "Je renonce à toute aide de l’IA"
    ],
@@ -1627,7 +1627,7 @@
    "id": "m3p",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Vous remarquez qu’un collègue a envoyé un fichier clients complet dans un outil non autorisé. Qui doit notifier l’autorité de contrôle, et dans quel délai ?",
+   "prompt": "Vous remarquez qu’un collègue a envoyé un fichier clients complet dans un outil non autorisé. Qui doit notifier l’autorité de contrôle et dans quel délai ?",
    "options": [
     "Vous, dans la journée",
     "L’entreprise, en principe sous 72 heures",
@@ -1881,7 +1881,7 @@
     "Une longue liste de mots interdits pour éviter tout écart de langage"
    ],
    "answer": 1,
-   "explain": "Une consigne partagée doit donner le même type de résultat à chacun, et encadrer les erreurs.",
+   "explain": "Une consigne partagée doit donner le même type de résultat à chacun et encadrer les erreurs.",
    "refs": [
     "msPrompt",
     "dc31"
@@ -2153,7 +2153,7 @@
    "id": "m4l",
    "theme": "consigne",
    "type": "choice",
-   "prompt": "Vous cherchez des idées de nom variées pour votre association de quartier. Quel réglage, quand l’outil le propose, va dans ce sens ?",
+   "prompt": "Vous cherchez des idées de nom variées pour votre association de quartier. Quand l’outil le propose, quel réglage va dans ce sens ?",
    "options": [
     "Une température plus élevée",
     "Une température plus basse",
@@ -2182,7 +2182,7 @@
     "Retenir celle qui est rédigée en anglais, langue d’entraînement du modèle"
    ],
    "answer": 1,
-   "explain": "Comme les réponses varient, une seule comparaison ne suffit pas. On teste sur plusieurs cas, avec les mêmes critères.",
+   "explain": "Comme les réponses varient, une seule comparaison ne suffit pas. On teste sur plusieurs cas avec les mêmes critères.",
    "refs": [
     "techSamp",
     "dc52"
@@ -2222,12 +2222,12 @@
    "prompt": "Quand un assistant comme Claude, Gemini ou Le Chat rédige une réponse, que fait-il ?",
    "options": [
     "Il cherche la réponse exacte dans une base de données vérifiée",
-    "Il prédit, mot après mot, une suite probable",
+    "Il prédit mot après mot une suite probable",
     "Il recopie la page la plus consultée",
-    "Il raisonne comme un humain, puis rédige avec certitude"
+    "Il raisonne comme un humain puis rédige avec certitude"
    ],
    "answer": 1,
-   "explain": "L’assistant prédit, fragment après fragment, une suite probable. Il ne cherche pas une réponse toute faite.",
+   "explain": "L’assistant prédit fragment après fragment une suite probable. Il ne cherche pas une réponse toute faite.",
    "refs": [
     "tech"
    ],
@@ -2494,7 +2494,7 @@
    "id": "f8",
    "theme": "pieges",
    "type": "choice",
-   "prompt": "Une vidéo réaliste générée par l’IA doit, selon le règlement européen…",
+   "prompt": "Selon le règlement européen, une vidéo réaliste générée par l’IA doit…",
    "options": [
     "être signalée comme générée ou manipulée",
     "être validée au préalable par une autorité nationale",
@@ -2599,7 +2599,7 @@
    "prompt": "Un tableau des arrêts maladie de l’équipe : que faites-vous pour en tirer des tendances avec l’IA ?",
    "options": [
     "Je les passe dans l’assistant de l’entreprise avec mon compte professionnel",
-    "Je retire les noms, puis j’utilise un assistant grand public en mode privé",
+    "Je retire les noms puis j’utilise un assistant grand public en mode privé",
     "Aucun outil d’IA sans accord du service informatique",
     "Je les traite sur mon téléphone, hors du réseau"
    ],
@@ -2613,7 +2613,7 @@
    "id": "f15",
    "theme": "coffre",
    "type": "choice",
-   "prompt": "Un fichier clients envoyé dans un outil non autorisé : qui notifie l’autorité, et quand ?",
+   "prompt": "Un fichier clients envoyé dans un outil non autorisé : qui notifie l’autorité et quand ?",
    "options": [
     "Vous, dans la journée",
     "L’entreprise, en principe sous 72 heures",
