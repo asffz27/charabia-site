@@ -312,14 +312,40 @@ footer a{color:var(--encre-2)}
   .attest{border-radius:0;width:297mm;height:210mm;aspect-ratio:auto;min-height:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ile{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;max-width:min(440px,calc(100vw - 340px));padding:0 18px 0 12px;border-radius:99px;border:1px solid rgba(243,240,233,.32);background:rgba(243,240,233,.14);color:#F3F0E9;font:600 15px/1 'Instrument Sans',system-ui,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.ile:hover,.ile[aria-expanded="true"]{background:rgba(243,240,233,.22);border-color:rgba(243,240,233,.5)}
+.ile-anneau{flex:none;width:22px;height:22px;border-radius:50%;background:conic-gradient(#5C86FF calc(var(--p,0)*1%),rgba(243,240,233,.3) 0);-webkit-mask:radial-gradient(circle,transparent 7px,#000 7.5px);mask:radial-gradient(circle,transparent 7px,#000 7.5px)}
+.ile-lib{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ile-pct{flex:none;color:rgba(243,240,233,.8);font-variant-numeric:tabular-nums}
+.ile-panel{position:fixed;z-index:60;top:72px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;padding:20px;border-radius:24px;background:#0B0D18;color:#F3F0E9;border:1px solid rgba(243,240,233,.12);box-shadow:0 24px 64px rgba(5,6,12,.45);animation:ileIn .22s ease}
+@keyframes ileIn{from{opacity:0;transform:translate(-50%,-8px) scale(.97)}to{opacity:1;transform:translateX(-50%)}}
+.ile-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+.ile-tete span{color:rgba(243,240,233,.62);font-size:14px}
+.ile-barre{height:4px;border-radius:4px;background:rgba(243,240,233,.14);margin:12px 0 8px;overflow:hidden}
+.ile-barre i{display:block;height:100%;background:#5C86FF;border-radius:4px}
+.ile-sec{margin:16px 0 4px;font-size:13px;font-weight:600;color:rgba(243,240,233,.55)}
+.ile-panel a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 12px;margin:0 -12px;border-radius:12px;color:#F3F0E9;text-decoration:none;font-size:15px}
+.ile-panel a:hover{background:rgba(243,240,233,.07)}
+.ile-panel a.ici{background:rgba(243,240,233,.1)}
+.ile-panel a em{font-style:normal;font-size:13px;color:rgba(243,240,233,.55);white-space:nowrap}
+.ile-panel a.fait em{color:#A9BEFF}
+.ile-panel a.ile-som{margin-top:12px;border-top:1px solid rgba(243,240,233,.12);border-radius:0;padding-top:4px;color:rgba(243,240,233,.78)}
+@media (max-width:760px){.ile{position:static;transform:none;max-width:210px;height:44px}.ile-panel{top:68px}}
+@media (prefers-reduced-motion:reduce){.ile-panel{animation:none}}
+body.eval .ile,body.eval .ile-panel{display:none!important}
+.ile-panel .bloque em{font-style:normal;font-size:13px}
+.ile-panel .bloque{display:flex;justify-content:space-between;min-height:44px;align-items:center;padding:0 12px;margin:0 -12px;color:rgba(243,240,233,.38);font-size:15px}
+.ile-panel .sous{padding-left:28px}
 </style>
 </head>
 <body>
 <nav class="nav-bar" aria-label="Navigation du parcours">
   <a href="#/" class="nav-logo" aria-label="CharabIA, accueil du parcours"><span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span></a>
+  <button type="button" class="ile" id="ile" aria-expanded="false" aria-controls="ile-panel" aria-label="Progression et sommaire" hidden><span class="ile-anneau" aria-hidden="true"></span><span class="ile-lib">Mon parcours</span><span class="ile-pct">0 %</span></button>
   <a href="/" class="nav-link" id="navsite">Retour au site</a>
   <a href="#/parcours" class="nav-cta" id="navcta" hidden>Mon parcours</a>
 </nav>
+<div class="ile-panel" id="ile-panel" hidden></div>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap row" style="justify-content:space-between">
   <span>CharabIA · Parcours « Socle commun de l’IA »</span>
@@ -411,8 +437,8 @@ function send(etape,data){
 
 /* ============ Surveillance des changements de fenêtre (évaluations seulement) ============ */
 var guard={armed:false,strikes:0,last:0,onStrike:null,abort:null};
-function armGuard(onStrike){guard.armed=true;guard.strikes=0;guard.onStrike=onStrike;}
-function disarmGuard(){guard.armed=false;guard.onStrike=null;guard.abort=null;}
+function armGuard(onStrike){document.body.classList.add("eval");guard.armed=true;guard.strikes=0;guard.onStrike=onStrike;}
+function disarmGuard(){document.body.classList.remove("eval");guard.armed=false;guard.onStrike=null;guard.abort=null;}
 function leave(){
   if(!guard.armed) return;
   var now=Date.now(); if(now-guard.last<1500) return; guard.last=now;
@@ -578,9 +604,9 @@ function screenWelcome(){
   var started=S.user&&S.diag;
   var html='<div class="stack">'+
   '<section class="dark stack full" style="gap:28px">'+
-    '<span class="eyebrow">Parcours en ligne gratuit</span>'+
+    '<span class="eyebrow">Parcours gratuit avec attestation</span>'+
     '<h1>Socle commun de l’intelligence artificielle</h1>'+
-    '<p class="lead">Une heure pour comprendre l’IA générative et l’utiliser sans risque.</p>'+
+    '<p class="lead">Une heure pour comprendre l’IA générative et l’utiliser sans risque. À la fin, une attestation CharabIA à télécharger.</p>'+
     '<div class="steps">'+
       '<div class="step"><b>1</b><strong>Positionnement</strong><span>8 questions</span></div>'+
       '<div class="step"><b>2</b><strong>Quatre modules</strong><span>Notions, entraînement, évaluation</span></div>'+
@@ -963,10 +989,45 @@ function screenPrivacy(){
 }
 
 /* ============ Navigation ============ */
+/* ============ Île de navigation : progression et sommaire ============ */
+var ile=document.getElementById("ile"), ilePanel=document.getElementById("ile-panel");
+var LIBS={positionnement:"Test de positionnement",profil:"Mon profil",parcours:"Mon parcours",finale:"Évaluation finale",resultat:"Mon résultat",notions:"Notions clés","mes-resultats":"Mes résultats",confidentialite:"Données personnelles"};
+function majIle(){
+  if(!(S.user&&S.diag)){ile.hidden=true;ilePanel.hidden=true;return;}
+  ile.hidden=false;
+  var done=1+THEMES.filter(function(t){return S.mods[t.id]&&S.mods[t.id].done;}).length+(S.final&&S.final.done?1:0), tot=THEMES.length+2, pct=Math.round(100*done/tot);
+  var h=location.hash.replace(/^#\/?/,"").split("/"), lib=LIBS[h[0]]||"Mon parcours";
+  if(h[1]&&theme(h[1])) lib=theme(h[1]).n||theme(h[1]).titre;
+  ile.querySelector(".ile-lib").textContent=lib; ile.querySelector(".ile-pct").textContent=pct+" %"; ile.style.setProperty("--p",pct);
+  var nx=nextStep(), html='<div class="ile-tete"><b>Votre progression</b><span>'+done+' étape'+(done>1?"s":"")+' sur '+tot+'</span></div><div class="ile-barre"><i style="width:'+pct+'%"></i></div>';
+  function lien(href,txt,em,cls){return '<a href="'+href+'" class="'+(cls||"")+(location.hash===href?" ici":"")+'"><span>'+esc(txt)+'</span><em>'+(em||"")+'</em></a>';}
+  function bloque(txt,cls){return '<span class="bloque '+(cls||"")+'"><span>'+esc(txt)+'</span><em>À venir</em></span>';}
+  html+='<div class="ile-sec">Départ</div>'+lien("#/profil","Test de positionnement","Fait","fait");
+  html+='<div class="ile-sec">Modules</div>';
+  THEMES.forEach(function(t,k){
+    var m=S.mods[t.id], fait=m&&m.done, ouvert=fait||nx.id===t.id;
+    if(!ouvert){html+=bloque((k+1)+". "+t.titre);return;}
+    html+=lien("#/module/"+t.id,(k+1)+". "+t.titre,fait?m.good+"/15":"En cours",fait?"fait":"");
+    html+=lien("#/entrainement/"+t.id,"Entraînement","","sous")+(fait?lien("#/bilan/"+t.id,"Bilan de l’évaluation","","sous"):lien("#/evaluation/"+t.id,"Évaluation","","sous"));
+  });
+  html+='<div class="ile-sec">Fin du parcours</div>';
+  var fd=S.final&&S.final.done;
+  html+=(fd||nx.id==="final")?lien(fd?"#/resultat":"#/finale","Évaluation finale",fd?S.final.good+"/20":"",fd?"fait":""):bloque("Évaluation finale");
+  html+=S.attest?lien("#/resultat","Attestation","Obtenue","fait"):bloque("Attestation");
+  html+='<div class="ile-sec">Ressources</div>'+lien("#/notions","Notions clés")+lien("#/mes-resultats","Mes résultats")+'<a href="#/parcours" class="ile-som">Vue d’ensemble du parcours</a>';
+  ilePanel.innerHTML=html;
+}
+function ouvrirIle(o){ile.setAttribute("aria-expanded",o?"true":"false");ilePanel.hidden=!o;if(o){var a=ilePanel.querySelector(".ici");if(a)a.scrollIntoView({block:"center"});}}
+ile.addEventListener("click",function(){ouvrirIle(ile.getAttribute("aria-expanded")!=="true");});
+document.addEventListener("click",function(e){if(ile.getAttribute("aria-expanded")==="true"&&!ile.contains(e.target)&&!ilePanel.contains(e.target))ouvrirIle(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ile.getAttribute("aria-expanded")==="true"){ouvrirIle(false);ile.focus();}});
+ilePanel.addEventListener("click",function(e){if(e.target.closest("a"))ouvrirIle(false);});
+
 function route(){
   stopTimer(); disarmGuard(); top();
+  setTimeout(function(){majIle();ouvrirIle(false);},0);
   var h=location.hash.replace(/^#\/?/,""), parts=h.split("/"), p=parts[0], arg=parts[1];
-  document.getElementById("navcta").hidden=!(S.user&&S.diag)||p==="parcours";
+  document.getElementById("navcta").hidden=true;
   document.getElementById("navsite").hidden=!!(S.user&&S.diag);
   if(p==="positionnement"){ if(!S.user) return go("#/"); if(S.diag) return go("#/profil"); return screenDiagIntro(); }
   if(p==="profil") return screenProfile();

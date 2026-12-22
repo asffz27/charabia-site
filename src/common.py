@@ -6,6 +6,7 @@ PAGES = [
     ("colleges.html", "Collèges"),
     ("entreprises.html", "Entreprises"),
     ("actualites.html", "Actualités"),
+    ("parcours.html", "Attestation IA"),
     ("contact.html", "Contact"),
     ("mentions-legales.html", "Mentions légales"),
 ]
@@ -62,7 +63,7 @@ CTA = ('margin-left:8px;backdrop-filter:blur(16px) saturate(170%);-webkit-backdr
 
 
 NAV_ITEMS = [("index.html", "Accueil"), ("qui-sommes-nous.html", "Qui sommes-nous ?"), ("colleges.html", "Collèges"),
-             ("entreprises.html", "Entreprises"), ("actualites.html", "Actualités")]
+             ("entreprises.html", "Entreprises"), ("actualites.html", "Actualités"), ("parcours.html", "Attestation")]
 
 NAV_JS = """<script>(function(){var n=document.querySelector('.nav-bar'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
 function set(o){n.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.lbl').textContent=o?'Fermer':'Menu';}
