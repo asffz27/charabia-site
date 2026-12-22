@@ -52,7 +52,7 @@
     {
      "id": "m1c1",
      "titre": "Un modèle qui prédit du texte",
-     "notion": "Un grand modèle de langage calcule, à chaque étape, une probabilité pour chaque fragment de texte possible, puis en choisit un. Il ne cherche pas une réponse : il produit la suite la plus vraisemblable."
+     "notion": "Un grand modèle de langage calcule, à chaque étape, une probabilité pour chaque fragment de texte possible, puis en choisit un. Il ne cherche pas une réponse : il produit la suite la plus vraisemblable. Après « Le chat mange la… », le mot « souris » est très probable. Après « Le ciel est… », c’est « bleu ». Le modèle ne sait pas si le ciel est bleu aujourd’hui : il a seulement vu cette suite très souvent dans ses textes."
     },
     {
      "id": "m1c2",
