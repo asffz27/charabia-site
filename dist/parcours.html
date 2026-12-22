@@ -917,6 +917,62 @@ function screenFinalIntro(){
 }
 
 /* ============ Résultat et attestation ============ */
+
+/* ============ Attestation en PDF : dessinée sur un canvas puis mise en page A4 ============ */
+function chargerScript(src){return new Promise(function(ok,ko){var x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=ko;document.head.appendChild(x);});}
+function chargerImage(src){return new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i);};i.onerror=ko;i.src=src;});}
+function espace(ctx,t,x,y,sp,align){var w=0,k;for(k=0;k<t.length;k++)w+=ctx.measureText(t[k]).width+(k<t.length-1?sp:0);if(align==="right")x-=w;for(k=0;k<t.length;k++){ctx.fillText(t[k],x,y);x+=ctx.measureText(t[k]).width+sp;}return w;}
+function lignes(ctx,txt,maxw){var mots=txt.split(" "),out=[],cur="";mots.forEach(function(m){var t=cur?cur+" "+m:m;if(ctx.measureText(t).width>maxw&&cur){out.push(cur);cur=m;}else cur=t;});if(cur)out.push(cur);return out;}
+function dessinerAttestation(){
+  var total=goodSoFar(), p=pct(total,TOTAL_EVAL);
+  var lv=THEMES.map(function(t){return S.mods[t.id].niveau;}).sort(), niveau=NIV[lv[1]];
+  var W=3508,H=2480,c=document.createElement("canvas");c.width=W;c.height=H;var ctx=c.getContext("2d");
+  var SANS="'Instrument Sans',system-ui,sans-serif", DISP="'Archivo Black',system-ui,sans-serif", CREME="#F3F0E9";
+  return Promise.all([document.fonts.load("400 100px 'Archivo Black'"),document.fonts.load("600 100px 'Instrument Sans'"),document.fonts.load("500 100px 'Instrument Sans'"),document.fonts.load("400 100px 'Instrument Sans'"),chargerImage("/assets/attestation-fond.jpg")]).then(function(r){
+    var img=r[4],sc=Math.max(W/img.width,H/img.height),u=W/100,px=6*u,top=5.2*u;
+    ctx.fillStyle="#0b1a6e";ctx.fillRect(0,0,W,H);
+    ctx.drawImage(img,(W-img.width*sc)/2,(H-img.height*sc)/2,img.width*sc,img.height*sc);
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(5,6,12,.34)");g.addColorStop(.44,"rgba(5,6,12,.38)");g.addColorStop(1,"rgba(5,6,12,.8)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.textBaseline="alphabetic";
+    var t1=1.35*u;
+    ctx.font="600 "+t1+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.78)";espace(ctx,"ATTESTATION DE RÉUSSITE",px,top+t1,.08*t1);
+    ctx.font="400 "+t1+"px "+DISP;ctx.fillStyle=CREME;var iw=espace(ctx,S.attest.id,W-px,top+t1,.06*t1,"right");
+    ctx.font="600 "+t1+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.78)";espace(ctx,"N°",W-px-iw-1.1*u,top+t1,.08*t1,"right");
+    var fs=13.5*u,base=top+t1+4*u+fs*.78,x=px;
+    [["C",1,CREME],["H",.6,CREME],["A",.55,CREME],["R",.55,CREME],["A",.55,CREME],["B",.55,CREME],["i",1.06,"#5C86FF"],["A",1,"#5C86FF"]].forEach(function(l){
+      var f=fs*l[1];ctx.font="400 "+f+"px "+DISP;var w=ctx.measureText(l[0]).width;
+      ctx.fillStyle="#93A9F7";ctx.fillText(l[0],x+.03*f,base+.04*f);ctx.fillStyle=l[2];ctx.fillText(l[0],x,base);x+=w-.02*f;});
+    // bas de page, puis on remonte
+    var bas=H-4.4*u, fz=1.2*u;
+    ctx.font="400 "+fz+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.72)";
+    ctx.fillText("charabia-site.vercel.app",px,bas);
+    ctx.fillText("Attestation de réussite et non certification professionnelle. Vérification à contact.charabia@gmail.com avec le numéro de l’attestation.",px,bas-fz*1.7);
+    var fy=bas-fz*1.7-fz-2.4*u-(1*u+1.15*u+.5*u+1.9*u), colw=(W-2*px-3*2*u)/4;
+    [["SCORE",p+" %"],["SEUIL",CONFIG.seuil+" %"],["NIVEAU",niveau],["DÉLIVRÉE LE",dateFr(S.attest.date)]].forEach(function(f,k){
+      var cx=px+k*(colw+2*u);ctx.fillStyle="rgba(243,240,233,.45)";ctx.fillRect(cx,fy,colw,Math.max(2,.08*u));
+      ctx.font="600 "+(1.15*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.72)";espace(ctx,f[0],cx,fy+1*u+1.15*u,.08*1.15*u);
+      ctx.font="600 "+(1.9*u)+"px "+SANS;ctx.fillStyle=CREME;ctx.fillText(f[1],cx,fy+1*u+1.15*u+.5*u+1.9*u);});
+    var tz=2.5*u;ctx.font="500 "+tz+"px "+SANS;ctx.fillStyle=CREME;
+    var ls=lignes(ctx,"a validé le parcours « Socle commun de l’intelligence artificielle » : comprendre l’IA générative, identifier les risques, protéger les données, rédiger des consignes efficaces.",80*u);
+    var ty=fy-3*u-(ls.length-1)*tz*1.25;
+    ls.forEach(function(l,k){ctx.fillText(l,px,ty+k*tz*1.25);});
+    var nom=S.user.prenom+" "+S.user.nom,nf=5*u;ctx.font="600 "+nf+"px "+SANS;while(ctx.measureText(nom).width>W-2*px&&nf>2*u){nf-=.2*u;ctx.font="600 "+nf+"px "+SANS;}
+    var ny=ty-tz-1.1*u;ctx.fillText(nom,px,ny);
+    ctx.font="400 "+(1.7*u)+"px "+SANS;ctx.fillStyle="rgba(243,240,233,.75)";ctx.fillText("CharabIA atteste que",px,ny-nf-1.1*u);
+    return c;
+  });
+}
+function telechargerAttestation(btn){
+  var lib=btn.textContent;btn.disabled=true;btn.textContent="Préparation du PDF…";
+  var nom="attestation-charabia-"+S.attest.id;
+  Promise.all([dessinerAttestation(),window.jspdf?null:chargerScript("/js/jspdf.umd.min.js")]).then(function(r){
+    var pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+    pdf.addImage(r[0].toDataURL("image/jpeg",.92),"JPEG",0,0,297,210);pdf.save(nom+".pdf");
+  }).catch(function(){
+    return dessinerAttestation().then(function(c){var a=document.createElement("a");a.download=nom+".png";a.href=c.toDataURL("image/png");a.click();});
+  }).then(function(){btn.disabled=false;btn.textContent=lib;},function(){btn.disabled=false;btn.textContent="Réessayer le téléchargement";});
+}
+
 function attestHtml(){
   var total=goodSoFar(), p=pct(total,TOTAL_EVAL);
   var lv=THEMES.map(function(t){return S.mods[t.id].niveau;}).sort(); var niveau=NIV[lv[1]];
@@ -952,7 +1008,7 @@ function screenResult(){
   html+='<section class="card noprint"><details><summary>Voir la correction de l’évaluation finale</summary>'+reviewHtml(S.final.answers.map(function(a){return byId[a.id];}),S.final.answers)+'</details></section></div>';
   app.innerHTML=html;
   if(passed&&!S.celebrated){S.celebrated=true;save();celebrate();}
-  var pdf=document.getElementById("pdf"); if(pdf) pdf.onclick=function(){try{window.print();}catch(e){toast("L’impression n’est pas disponible ici.");}};
+  var pdf=document.getElementById("pdf"); if(pdf) pdf.onclick=function(){telechargerAttestation(this);};
   var rt=document.getElementById("retry"); if(rt) rt.onclick=function(){var u=S.user;S=blank();S.user=u;save();go("#/positionnement");};
 }
 
