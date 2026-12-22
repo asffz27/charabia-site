@@ -2174,15 +2174,15 @@
    "id": "m4t",
    "theme": "consigne",
    "type": "choice",
-   "prompt": "Vous comparez deux formulations d’une même consigne. Comment savoir laquelle est meilleure ?",
+   "prompt": "Vous avez écrit deux versions d’une même consigne. Vous voulez savoir laquelle donne les meilleurs résultats. Comment faire ?",
    "options": [
-    "Celle qui donne la réponse la plus longue",
-    "La tester plusieurs fois sur des cas réels",
-    "Celle qui utilise le plus de mots techniques",
-    "Retenir celle qui est rédigée en anglais, langue d’entraînement du modèle"
+    "Je garde celle qui produit la réponse la plus longue",
+    "J’essaie les deux plusieurs fois sur des exemples réels et je compare les résultats",
+    "Je garde celle qui contient le plus de mots techniques",
+    "Je garde celle qui est rédigée en anglais, la langue principale d’entraînement du modèle"
    ],
    "answer": 1,
-   "explain": "Comme les réponses varient, une seule comparaison ne suffit pas. On teste sur plusieurs cas avec les mêmes critères.",
+   "explain": "L’IA ne donne pas toujours la même réponse à la même consigne. Un seul essai ne permet donc pas de conclure. Essayez chaque version plusieurs fois sur des exemples tirés de votre travail. Jugez ensuite les réponses avec les mêmes critères, par exemple l’exactitude, la clarté et le respect du format demandé.",
    "refs": [
     "techSamp",
     "dc52"
