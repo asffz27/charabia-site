@@ -1,23 +1,25 @@
 /**
  * CharabIA · Parcours « Socle commun de l'IA »
- * Script lié au Google Sheet qui reçoit les résultats du parcours.
+ * Script relié au Google Sheet qui reçoit les résultats du parcours.
  *
  * doPost : le parcours envoie une ligne à chaque étape (positionnement, module, finale, interruption).
  *          La formation des bénévoles envoie une ligne « badge-benevole » quand un badge est délivré.
  * doGet  : l'espace CharabIA lit toutes les lignes, seulement avec la bonne clé d'accès.
  * purger : supprime les lignes de plus de 12 mois (sauf les attestations délivrées).
  *
- * Réglage obligatoire : Paramètres du projet › Propriétés du script › ajouter CLE_ADMIN = une phrase longue et secrète.
+ * Clé d'accès à l'espace résultats : propriété du script CLE_ADMIN si elle existe, sinon CLE_PAR_DEFAUT ci-dessous.
  */
 
+var ID_TABLEUR = '15lUVAxV9l6UWy927OKfd783hkatHFfd4j4nlke8novY';
 var FEUILLE = 'Résultats';
 var COLONNES = ['date', 'session', 'prenom', 'nom', 'organisation', 'code', 'etape', 'module', 'score', 'niveau',
   'competences', 'score_finale', 'score_total', 'pourcentage', 'attestation', 'numero_attestation', 'niveaux',
   'sorties', 'sorties_total', 'civilite', 'email', 'occupation'];
 var CONSERVATION_JOURS = 365;
+var CLE_PAR_DEFAUT = 'À_REMPLACER_PAR_UNE_CLÉ_SECRÈTE';
 
 function feuille_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(ID_TABLEUR);
   var sh = ss.getSheetByName(FEUILLE) || ss.insertSheet(FEUILLE);
   if (sh.getLastRow() === 0) {
     sh.appendRow(COLONNES);
@@ -51,7 +53,7 @@ function doPost(e) {
 }
 
 function doGet(e) {
-  var cle = PropertiesService.getScriptProperties().getProperty('CLE_ADMIN');
+  var cle = PropertiesService.getScriptProperties().getProperty('CLE_ADMIN') || CLE_PAR_DEFAUT;
   var donnee = (e && e.parameter && e.parameter.key) || '';
   if (!cle || donnee !== cle) {
     Utilities.sleep(800); // ralentit les essais de clé au hasard
