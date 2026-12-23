@@ -280,7 +280,7 @@ table.dash{width:100%;border-collapse:collapse;font-size:15px;font-variant-numer
 table.dash th{text-align:left;font-size:14px;color:var(--encre-2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--trait-fort);white-space:nowrap}
 table.dash td{padding:10px 12px;border-bottom:1px solid var(--trait);vertical-align:top}
 table.dash td.num,table.dash th.num{text-align:right}
-table.dash tr.pers td{vertical-align:middle;white-space:nowrap}
+table.dash tr.pers{cursor:pointer}table.dash tr.pers:hover td{background:rgba(11,13,24,.035)}table.dash tr.pers td{vertical-align:middle}table.dash tr.pers td:first-child{width:1%;white-space:nowrap}table.dash tr.pers td:nth-child(2),table.dash tr.pers td:nth-child(4){white-space:nowrap}
 table.dash tr.det>td{padding:0 12px 14px;background:rgba(11,13,24,.03)}
 table.sous{width:100%;border-collapse:collapse;font-size:14px}
 table.sous td{padding:8px 10px;border-bottom:1px solid var(--trait);color:var(--encre-2)}
@@ -1105,13 +1105,12 @@ function renderAdmin(rows){
     var fo=document.getElementById("fo").value;
     var list=rows.filter(function(r){return !fo||(r.organisation||"(sans organisation)")===fo;});
     var gs=groupes(list);
-    document.getElementById("tbl").innerHTML='<table class="dash"><thead><tr><th>Participant</th><th>Organisation</th><th>Dernière activité</th><th>Avancement</th><th class="num">Score</th><th>Attestation</th><th><span class="sr">Détail</span></th></tr></thead><tbody>'+
+    document.getElementById("tbl").innerHTML='<table class="dash"><thead><tr><th><span class="sr">Détail</span></th><th>Participant</th><th>Organisation</th><th>Dernière activité</th><th>Avancement</th><th class="num">Score</th><th>Attestation</th></tr></thead><tbody>'+
       gs.map(function(g,i){var st=statut(g.l),r=g.der;
-        return '<tr class="pers"><td><b>'+esc((r.prenom||"")+" "+(r.nom||""))+'</b></td><td>'+esc(r.organisation||r.occupation||"")+'</td><td>'+quand(r.date)+'</td><td>'+esc(st.t)+'</td><td class="num">'+esc(st.s)+'</td><td>'+esc(st.a)+'</td>'+
-          '<td><button class="det-btn" type="button" aria-expanded="false" aria-controls="det'+i+'" data-i="'+i+'">Détail</button></td></tr>'+
+        return '<tr class="pers" data-i="'+i+'"><td><button class="det-btn" type="button" aria-expanded="false" aria-controls="det'+i+'" data-i="'+i+'">Détail</button></td><td><b>'+esc((r.prenom||"")+" "+(r.nom||""))+'</b></td><td>'+esc(r.organisation||r.occupation||"")+'</td><td>'+quand(r.date)+'</td><td>'+esc(st.t)+'</td><td class="num">'+esc(st.s)+'</td><td>'+esc(st.a)+'</td></tr>'+
           '<tr class="det" id="det'+i+'" hidden><td colspan="7"><table class="sous"><tbody>'+g.l.map(function(x){return '<tr><td>'+quand(x.date)+'</td><td>'+esc(libEtape(x))+'</td><td>'+esc(x.niveau||"")+'</td><td class="num">'+esc(x.score_total||x.score||x.score_finale||"")+'</td><td class="num">'+(x.sorties?esc(x.sorties)+' sortie'+(x.sorties>1?"s":""):"")+'</td></tr>';}).join("")+'</tbody></table></td></tr>';
       }).join("")+'</tbody></table>';
-    document.querySelectorAll(".det-btn").forEach(function(bt){bt.onclick=function(){var d=document.getElementById("det"+bt.dataset.i),o=d.hidden;d.hidden=!o;bt.setAttribute("aria-expanded",o);bt.textContent=o?"Masquer":"Détail";};});
+    document.querySelectorAll("tr.pers").forEach(function(tr){tr.onclick=function(){var bt=tr.querySelector(".det-btn"),d=document.getElementById("det"+tr.dataset.i),o=d.hidden;d.hidden=!o;bt.setAttribute("aria-expanded",o);bt.textContent=o?"Masquer":"Détail";};});
     return list;
   }
   var cur=draw();
