@@ -92,6 +92,7 @@ BODY = f'''<div style="background:#F3F0E9;overflow-x:hidden">
           <span style="{PILL}">Solution clés en main</span>
           <span style="{PILL}">Alignement sur les grands cadres de l’IA</span>
         </div>
+        <a href="parcours.html" style="display:inline-flex;margin-top:32px;background:#0B0D18;color:#F3F0E9;font-size:15.5px;font-weight:600;padding:14px 28px;border-radius:99px;transition:background 0.22s ease" style-hover="background:#1B45F2;color:#F3F0E9">Obtenir mon attestation</a>
       </div>
       <div data-reveal="" style="background:#0B0D18;color:#F3F0E9;border-radius:22px;padding:30px 28px 28px;display:flex;flex-direction:column;min-height:380px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px">
