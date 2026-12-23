@@ -1101,7 +1101,8 @@ function screenPrivacy(){
 var ile=document.getElementById("ile"), ilePanel=document.getElementById("ile-panel");
 var LIBS={positionnement:"Test de positionnement",profil:"Mon profil",parcours:"Mon parcours",finale:"Évaluation finale",resultat:"Mon résultat",notions:"Notions clés","mes-resultats":"Mes résultats",confidentialite:"Données personnelles"};
 function majIle(){
-  if(!(S.user&&S.diag)){ile.hidden=true;ilePanel.hidden=true;document.body.classList.remove("avec-ile");return;}
+  var hp=location.hash.replace(/^#\/?/,"").split("/")[0];
+  if(!(S.user&&S.diag)||hp===""||hp==="commencer"){ile.hidden=true;ilePanel.hidden=true;document.body.classList.remove("avec-ile");return;}
   ile.hidden=false;document.body.classList.add("avec-ile");
   var done=1+THEMES.filter(function(t){return S.mods[t.id]&&S.mods[t.id].done;}).length+(S.final&&S.final.done?1:0), tot=THEMES.length+2, pct=Math.round(100*done/tot);
   var h=location.hash.replace(/^#\/?/,"").split("/"), lib=LIBS[h[0]]||"Mon parcours";
