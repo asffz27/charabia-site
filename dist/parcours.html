@@ -280,6 +280,16 @@ table.dash{width:100%;border-collapse:collapse;font-size:15px;font-variant-numer
 table.dash th{text-align:left;font-size:14px;color:var(--encre-2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--trait-fort);white-space:nowrap}
 table.dash td{padding:10px 12px;border-bottom:1px solid var(--trait);vertical-align:top}
 table.dash td.num,table.dash th.num{text-align:right}
+table.dash tr.pers td{vertical-align:middle;white-space:nowrap}
+table.dash tr.det>td{padding:0 12px 14px;background:rgba(11,13,24,.03)}
+table.sous{width:100%;border-collapse:collapse;font-size:14px}
+table.sous td{padding:8px 10px;border-bottom:1px solid var(--trait);color:var(--encre-2)}
+table.sous tr:last-child td{border-bottom:0}
+table.sous td.num{text-align:right}
+.det-btn{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--trait-fort);background:transparent;color:inherit;cursor:pointer}
+.det-btn:hover{background:#0B0D18;color:#F3F0E9;border-color:#0B0D18}
+.det-btn[aria-expanded="true"]{background:#0B0D18;color:#F3F0E9;border-color:#0B0D18}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nuit);color:var(--creme);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:40}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
@@ -1066,18 +1076,46 @@ function renderAdmin(rows){
   var finals=rows.filter(function(r){return r.etape==="finale";}), att=finals.filter(function(r){return r.attestation==="oui";});
   out.innerHTML='<div class="stack">'+
     '<div class="scores"><div class="score"><b>'+Object.keys(rows.reduce(function(a,r){a[r.session]=1;return a;},{})).length+'</b><span>Participants</span></div><div class="score"><b>'+finals.length+'</b><span>Parcours terminés</span></div><div class="score"><b>'+att.length+'</b><span>Attestations délivrées</span></div></div>'+
-    '<section class="card stack"><div class="row" style="justify-content:space-between"><div class="field"><label for="fo">Organisation</label><select id="fo"><option value="">Toutes</option>'+Object.keys(orgs).sort().map(function(o){return '<option>'+esc(o)+'</option>';}).join("")+'</select></div>'+
-    '<div class="field"><label for="fe">Étape</label><select id="fe"><option value="">Toutes</option><option>positionnement</option><option>module</option><option>finale</option><option>module interrompu</option><option>finale interrompue</option></select></div>'+
+    '<section class="card stack"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="field"><label for="fo">Organisation</label><select id="fo"><option value="">Toutes</option>'+Object.keys(orgs).sort().map(function(o){return '<option>'+esc(o)+'</option>';}).join("")+'</select></div>'+
     '<button class="btn ghost" id="csv">Télécharger en CSV</button></div><div class="scroll" id="tbl"></div></section></div>';
+  function quand(d){var x=new Date(d);if(isNaN(x))return esc(d||"");return x.toLocaleString("fr-FR",{timeZone:"Europe/Paris",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(" à "," · ");}
+  function libEtape(r){
+    if(r.etape==="badge-benevole") return "Formation des bénévoles";
+    if(r.etape==="positionnement") return "Test de positionnement";
+    if(r.etape==="finale") return "Évaluation finale";
+    if(r.etape==="module") return "Module · "+(theme(r.module)?(theme(r.module).n||theme(r.module).titre):(r.module||""));
+    return (r.etape||"").charAt(0).toUpperCase()+(r.etape||"").slice(1)+(r.module?" · "+r.module:"");
+  }
+  function groupes(list){
+    var g={},ordre=[];
+    list.forEach(function(r){var k=r.session||(r.prenom+" "+r.nom);if(!g[k]){g[k]=[];ordre.push(k);}g[k].push(r);});
+    return ordre.map(function(k){var l=g[k].slice().sort(function(x,y){return new Date(x.date)-new Date(y.date);});return {k:k,l:l,der:l[l.length-1]};})
+      .sort(function(x,y){return new Date(y.der.date)-new Date(x.der.date);});
+  }
+  function statut(l){
+    var ben=l.filter(function(r){return r.etape==="badge-benevole";})[0]; if(ben) return {t:"Formation des bénévoles validée",s:ben.score_finale||"",a:ben.numero_attestation||""};
+    var fin=l.filter(function(r){return r.etape==="finale";}).pop();
+    var mods={};l.forEach(function(r){if(r.etape==="module")mods[r.module]=1;});
+    var nm=Object.keys(mods).length;
+    if(fin) return {t:fin.attestation==="oui"?"Attestation obtenue":"Évaluation finale passée",s:fin.score_total||fin.score_finale||"",a:fin.numero_attestation||""};
+    if(nm) return {t:nm+" module"+(nm>1?"s":"")+" sur "+THEMES.length,s:"",a:""};
+    return {t:"Positionnement",s:"",a:""};
+  }
   function draw(){
-    var fo=document.getElementById("fo").value, fe=document.getElementById("fe").value;
-    var list=rows.filter(function(r){return (!fo||(r.organisation||"(sans organisation)")===fo)&&(!fe||r.etape===fe);});
-    document.getElementById("tbl").innerHTML='<table class="dash"><thead><tr><th>Date</th><th>Participant</th><th>Organisation</th><th>Étape</th><th>Détail</th><th class="num">Score</th><th class="num">Sorties</th><th>Attestation</th></tr></thead><tbody>'+
-      list.map(function(r){return '<tr><td>'+esc(String(r.date).slice(0,16).replace("T"," "))+'</td><td>'+esc(r.prenom+" "+r.nom)+'</td><td>'+esc(r.organisation)+'</td><td>'+esc(r.etape)+'</td><td>'+esc(r.module||r.niveau||"")+'</td><td class="num">'+esc(r.score_total||r.score||"")+'</td><td class="num">'+esc(r.sorties===undefined?"":r.sorties)+'</td><td>'+esc(r.numero_attestation||"")+'</td></tr>';}).join("")+'</tbody></table>';
+    var fo=document.getElementById("fo").value;
+    var list=rows.filter(function(r){return !fo||(r.organisation||"(sans organisation)")===fo;});
+    var gs=groupes(list);
+    document.getElementById("tbl").innerHTML='<table class="dash"><thead><tr><th>Participant</th><th>Organisation</th><th>Dernière activité</th><th>Avancement</th><th class="num">Score</th><th>Attestation</th><th><span class="sr">Détail</span></th></tr></thead><tbody>'+
+      gs.map(function(g,i){var st=statut(g.l),r=g.der;
+        return '<tr class="pers"><td><b>'+esc((r.prenom||"")+" "+(r.nom||""))+'</b></td><td>'+esc(r.organisation||r.occupation||"")+'</td><td>'+quand(r.date)+'</td><td>'+esc(st.t)+'</td><td class="num">'+esc(st.s)+'</td><td>'+esc(st.a)+'</td>'+
+          '<td><button class="det-btn" type="button" aria-expanded="false" aria-controls="det'+i+'" data-i="'+i+'">Détail</button></td></tr>'+
+          '<tr class="det" id="det'+i+'" hidden><td colspan="7"><table class="sous"><tbody>'+g.l.map(function(x){return '<tr><td>'+quand(x.date)+'</td><td>'+esc(libEtape(x))+'</td><td>'+esc(x.niveau||"")+'</td><td class="num">'+esc(x.score_total||x.score||x.score_finale||"")+'</td><td class="num">'+(x.sorties?esc(x.sorties)+' sortie'+(x.sorties>1?"s":""):"")+'</td></tr>';}).join("")+'</tbody></table></td></tr>';
+      }).join("")+'</tbody></table>';
+    document.querySelectorAll(".det-btn").forEach(function(bt){bt.onclick=function(){var d=document.getElementById("det"+bt.dataset.i),o=d.hidden;d.hidden=!o;bt.setAttribute("aria-expanded",o);bt.textContent=o?"Masquer":"Détail";};});
     return list;
   }
   var cur=draw();
-  document.getElementById("fo").onchange=document.getElementById("fe").onchange=function(){cur=draw();};
+  document.getElementById("fo").onchange=function(){cur=draw();};
   document.getElementById("csv").onclick=function(){
     var cols=["date","session","prenom","nom","organisation","code","etape","module","score","niveau","competences","score_finale","score_total","pourcentage","attestation","numero_attestation","sorties","sorties_total"];
     var csv=[cols.join(";")].concat(cur.map(function(r){return cols.map(function(c){return '"'+String(r[c]==null?"":r[c]).replace(/"/g,'""')+'"';}).join(";");})).join("\n");
@@ -1105,7 +1143,7 @@ var ile=document.getElementById("ile"), ilePanel=document.getElementById("ile-pa
 var LIBS={positionnement:"Test de positionnement",profil:"Mon profil",parcours:"Mon parcours",finale:"Évaluation finale",resultat:"Mon résultat",notions:"Notions clés","mes-resultats":"Mes résultats",confidentialite:"Données personnelles"};
 function majIle(){
   var hp=location.hash.replace(/^#\/?/,"").split("/")[0];
-  if(!(S.user&&S.diag)||hp===""||hp==="commencer"){ile.hidden=true;ilePanel.hidden=true;document.body.classList.remove("avec-ile");return;}
+  if(!(S.user&&S.diag)||hp===""||hp==="commencer"||hp==="resultats"||hp==="confidentialite"||hp==="verifier"){ile.hidden=true;ilePanel.hidden=true;document.body.classList.remove("avec-ile");return;}
   ile.hidden=false;document.body.classList.add("avec-ile");
   var done=1+THEMES.filter(function(t){return S.mods[t.id]&&S.mods[t.id].done;}).length+(S.final&&S.final.done?1:0), tot=THEMES.length+2, pct=Math.round(100*done/tot);
   var h=location.hash.replace(/^#\/?/,"").split("/"), lib=LIBS[h[0]]||"Mon parcours";
