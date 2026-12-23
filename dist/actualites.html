@@ -54,15 +54,16 @@ body { background: #F3F0E9; }
 .hv2:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
 .hv3:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
 .hv4:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
-.hv5:hover{background:rgba(243,240,233,0.3) !important;border-color:rgba(255,255,255,0.65) !important}
-.hv6:hover{background:#1B45F2 !important;color:#F3F0E9 !important}
-.hv7:hover{color:#1B45F2 !important}
+.hv5:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv6:hover{background:rgba(243,240,233,0.3) !important;border-color:rgba(255,255,255,0.65) !important}
+.hv7:hover{background:#1B45F2 !important;color:#F3F0E9 !important}
 .hv8:hover{color:#1B45F2 !important}
 .hv9:hover{color:#1B45F2 !important}
 .hv10:hover{color:#1B45F2 !important}
 .hv11:hover{color:#1B45F2 !important}
 .hv12:hover{color:#1B45F2 !important}
 .hv13:hover{color:#1B45F2 !important}
+.hv14:hover{color:#1B45F2 !important}
 </style>
 </head>
 <body>
@@ -78,10 +79,11 @@ body { background: #F3F0E9; }
 <a href="/entreprises" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv3">Entreprises</a>
 <a href="/actualites" aria-current="page" style="color:#F3F0E9;font-size:14.5px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,0.12)">Actualités</a>
 <a href="/parcours" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv4">Attestation</a>
-<a class="nav-cta hv5" href="/contact" style="margin-left:8px;backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -8px 16px rgba(255,255,255,0.07), 0 4px 16px rgba(5,6,12,0.25);color:#F3F0E9;font-size:14.5px;font-weight:600;padding:9px 20px;border-radius:99px;transition:background 0.25s ease,border-color 0.25s ease;background:rgba(243,240,233,0.12);border:1px solid rgba(255,255,255,0.35)">Nous contacter</a>
+<a href="/connexion" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv5">Connexion</a>
+<a class="nav-cta hv6" href="/contact" style="margin-left:8px;backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -8px 16px rgba(255,255,255,0.07), 0 4px 16px rgba(5,6,12,0.25);color:#F3F0E9;font-size:14.5px;font-weight:600;padding:9px 20px;border-radius:99px;transition:background 0.25s ease,border-color 0.25s ease;background:rgba(243,240,233,0.12);border:1px solid rgba(255,255,255,0.35)">Nous contacter</a>
 </div>
 <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel"><svg class="ic-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl">Menu</span></button>
-<div class="nav-panel" id="nav-panel"><a href="/">Accueil</a><a href="/qui-sommes-nous">Qui sommes-nous&nbsp;?</a><a href="/colleges">Collèges</a><a href="/entreprises">Entreprises</a><a href="/actualites" aria-current="page">Actualités</a><a href="/parcours">Attestation</a><a class="nav-panel-cta" href="/contact">Nous contacter</a></div>
+<div class="nav-panel" id="nav-panel"><a href="/">Accueil</a><a href="/qui-sommes-nous">Qui sommes-nous&nbsp;?</a><a href="/colleges">Collèges</a><a href="/entreprises">Entreprises</a><a href="/actualites" aria-current="page">Actualités</a><a href="/parcours">Attestation</a><a href="/connexion">Connexion</a><a class="nav-panel-cta" href="/contact">Nous contacter</a></div>
 </nav>
 <script>(function(){var n=document.querySelector('.nav-bar'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
 function set(o){n.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.lbl').textContent=o?'Fermer':'Menu';}
@@ -147,7 +149,7 @@ n.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click
 <h2 id="li-title" style="margin:0 0 14px;font-size:clamp(30px,4.2vw,58px);line-height:1.03;letter-spacing:-0.04em;font-weight:600">Suivez nos actualités</h2>
 <p style="margin:0;font-size:16.5px;line-height:1.6;color:rgba(243,240,233,0.72)">Nos derniers ateliers, nos rencontres et les coulisses du projet sont publiés sur la page LinkedIn de CharabIA.</p>
 </div>
-<a href="https://www.linkedin.com/company/charab-ia/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;background:#F3F0E9;color:#0B0D18;font-size:16px;font-weight:600;padding:14px 28px;border-radius:99px;transition:background 0.22s ease,color 0.22s ease" class="hv6">Voir la page LinkedIn <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a href="https://www.linkedin.com/company/charab-ia/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;background:#F3F0E9;color:#0B0D18;font-size:16px;font-weight:600;padding:14px 28px;border-radius:99px;transition:background 0.22s ease,color 0.22s ease" class="hv7">Voir la page LinkedIn <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 </div>
 </div>
 </section>
@@ -155,14 +157,14 @@ n.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click
 <div style="max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 24px;align-items:center;justify-content:space-between;font-size:13.5px;color:rgba(11,13,24,0.55)">
 <span>© 2026 – CharabIA</span>
 <div style="display:flex;flex-wrap:wrap;gap:22px">
-<a href="/" style="color:rgba(11,13,24,0.55)" class="hv7">Accueil</a>
-<a href="/qui-sommes-nous" style="color:rgba(11,13,24,0.55)" class="hv8">Qui sommes-nous&nbsp;?</a>
-<a href="/colleges" style="color:rgba(11,13,24,0.55)" class="hv9">Collèges</a>
-<a href="/entreprises" style="color:rgba(11,13,24,0.55)" class="hv10">Entreprises</a>
+<a href="/" style="color:rgba(11,13,24,0.55)" class="hv8">Accueil</a>
+<a href="/qui-sommes-nous" style="color:rgba(11,13,24,0.55)" class="hv9">Qui sommes-nous&nbsp;?</a>
+<a href="/colleges" style="color:rgba(11,13,24,0.55)" class="hv10">Collèges</a>
+<a href="/entreprises" style="color:rgba(11,13,24,0.55)" class="hv11">Entreprises</a>
 <a href="/actualites" aria-current="page" style="color:#0B0D18;font-weight:600">Actualités</a>
-<a href="/parcours" style="color:rgba(11,13,24,0.55)" class="hv11">Attestation IA</a>
-<a href="/contact" style="color:rgba(11,13,24,0.55)" class="hv12">Contact</a>
-<a href="/mentions-legales" style="color:rgba(11,13,24,0.55)" class="hv13">Mentions légales</a>
+<a href="/parcours" style="color:rgba(11,13,24,0.55)" class="hv12">Attestation IA</a>
+<a href="/contact" style="color:rgba(11,13,24,0.55)" class="hv13">Contact</a>
+<a href="/mentions-legales" style="color:rgba(11,13,24,0.55)" class="hv14">Mentions légales</a>
 </div>
 </div>
 </footer>

@@ -1,6 +1,6 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import page_index, page_colleges, page_entreprises, page_autres, page_contact
+import page_index, page_colleges, page_entreprises, page_autres, page_contact, page_connexion
 from common import nav, footer, page
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "dist")
@@ -24,6 +24,7 @@ pages = {
     "qui-sommes-nous.html": page_autres.build_histoire(),
     "actualites.html": page_autres.build_actualites(),
     "contact.html": page_contact.build(),
+    "connexion.html": page_connexion.build(),
     "mentions-legales.html": page_autres.build_mentions(),
     "404.html": page("Page introuvable — CharabIA", "#F3F0E9", NOT_FOUND),
 }
