@@ -8,12 +8,11 @@ BODY = '''<div style="background:#F3F0E9;overflow-x:hidden">
     <div class="cx-halo cx-halo2" aria-hidden="true"></div>
     <div class="cx-grain" aria-hidden="true"></div>
     <div class="cx-in">
-      <h1 class="cx-a" style="--d:0s;margin:0 0 30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 0.28em;font-weight:400;font-size:clamp(46px,8vw,120px);line-height:0.9">
-        <span translate="no" aria-label="CharabIA" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;letter-spacing:-0.02em;text-shadow:0.03em 0.04em 0 #93A9F7"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span>
-        <span style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:0.62em;letter-spacing:-0.045em;color:rgba(243,240,233,0.92)">Connexion</span>
+      <h1 class="cx-a" style="--d:0s;margin:0 0 30px;text-wrap:balance;font-weight:400;font-size:clamp(26px,4vw,57px);line-height:1.12;letter-spacing:-0.03em;font-weight:600">
+        <span translate="no" aria-label="CharabIA" style="display:inline-flex;font-size:1.6em;line-height:0.8;margin-right:0.12em;font-weight:400;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;letter-spacing:-0.02em;text-shadow:0.03em 0.04em 0 #93A9F7"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span>
+        <span style="font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;color:rgba(243,240,233,0.92)"> vous souhaite la bienvenue sur votre espace&nbsp;membre</span>
       </h1>
-      <p class="cx-badge cx-a" style="--d:.12s"><span class="cx-rule" aria-hidden="true"></span>Espace membres</p>
-      <p class="cx-q cx-a" id="cx-q" style="--d:.2s">Je suis…</p>
+      <p class="cx-q cx-a" id="cx-q" style="--d:.15s">Choisissez un profil</p>
 
       <div id="profils" class="cx-grid">
         <button type="button" id="p-benevole" class="cx-card cx-a" style="--d:.3s" aria-controls="acces">
@@ -118,7 +117,7 @@ JS = """<script>
   });
   var EMPREINTE="e59df4429e66af547a30e312e1ac66a7ad877b28009109b3ff84afb170e3f25d";
   var b=document.getElementById("p-benevole"), p=document.getElementById("profils"), f=document.getElementById("acces"), c=document.getElementById("code"), e=document.getElementById("code-err");
-  function ouvrir(o){document.getElementById("cx-q").textContent=o?"Je suis bénévole.":"Je suis…";p.hidden=o;f.hidden=!o;var w=o?f:p;w.classList.remove("cx-entre");void w.offsetWidth;w.classList.add("cx-entre");if(o){c.focus();}else{e.textContent="";c.removeAttribute("aria-invalid");b.focus();}}
+  function ouvrir(o){document.getElementById("cx-q").textContent=o?"Vous êtes bénévole":"Choisissez un profil";p.hidden=o;f.hidden=!o;var w=o?f:p;w.classList.remove("cx-entre");void w.offsetWidth;w.classList.add("cx-entre");if(o){c.focus();}else{e.textContent="";c.removeAttribute("aria-invalid");b.focus();}}
   b.addEventListener("click",function(){ouvrir(true);});
   document.getElementById("retour").addEventListener("click",function(){ouvrir(false);});
   function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");}

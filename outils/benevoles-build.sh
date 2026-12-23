@@ -8,6 +8,7 @@ head=re.sub(r'<meta name="description"[^>]*>','<meta name="robots" content="noin
 head+='<script>try{if(localStorage.getItem("charabia-acces-benevole")!=="1")location.replace("/connexion?profil=benevole");}catch(e){}</script>\n'
 css=open('base.css').read()+open('extra.css').read()+open(P+'site_nav_b.css').read()+"""
 .nav-bar a,.nav-bar a:hover{text-decoration:none!important}
+.nav-bar{line-height:normal;min-height:0!important}.nav-bar .nav-cta{min-height:0;display:block}
 .nav-bar.solid{background:rgba(11,13,24,.94)!important}
 .ile{position:fixed!important;top:76px!important;left:50%!important;transform:translateX(-50%)!important;z-index:49;box-shadow:0 8px 24px rgba(5,6,12,.28);background:rgba(11,13,24,.86)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:min(440px,calc(100vw - 32px))!important}
 .ile-panel{top:128px!important}
