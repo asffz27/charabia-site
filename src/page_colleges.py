@@ -180,7 +180,7 @@ def chiffre(n, t):
 PILL2 = 'background:#F3F0E9;border:1px solid rgba(11,13,24,0.12);border-radius:99px;padding:9px 16px;font-size:14.5px;font-weight:600'
 ATOUTS = "".join([
     atout("Une approche hybride", 'Des ateliers mêlant un apprentissage sans écran<span aria-hidden="true">*</span> et une application concrète de leurs connaissances.'),
-    atout("Équitable", "Un atelier qui n’exclut personne tout en renforçant les compétences de tous."),
+    atout("Équitable", "Un atelier qui n’exclut personne tout en renforçant les compétences de tous. Nos plateaux utilisent des polices adaptées aux enfants dyslexiques."),
     atout("Souverain et sobre", "Une solution française, une production responsable et innovante."),
     atout("Co-éducation", "À la fin de chaque atelier, nous remettons à chaque élève un éventail mémo. Il prolonge l’atelier à la maison, auprès des familles."),
 ]).replace(' data-reveal=""', '')
