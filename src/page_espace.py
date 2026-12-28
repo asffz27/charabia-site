@@ -9,7 +9,7 @@ ATELIERS = [
     {"id": "koh-lantia", "nom": "Koh LantIA", "image": "/assets/espace/kl-couvercle.webp", "vignette": "/assets/espace/kl-plateau.webp", "fond": "linear-gradient(150deg,#2E8FC9 0%,#1B5FA8 55%,#0E3570 100%)",
      "texte": "L’île où les élèves déjouent les pièges et s’approprient les notions clés de l’IA.",
      "video": None, "guide": None},
-    {"id": "spatial", "nom": "SpatIAl", "image": "/assets/espace/sp-couvercle.webp", "vignette": "/assets/espace/sp-plateau.webp", "fond": "linear-gradient(150deg,#2A2E7A 0%,#16184A 55%,#0B0C26 100%)",
+    {"id": "spatial", "nom": "SpatIAl", "image": "/assets/espace/sp-couvercle-v2.webp", "vignette": "/assets/espace/sp-plateau.webp", "fond": "linear-gradient(150deg,#2A2E7A 0%,#16184A 55%,#0B0C26 100%)",
      "texte": "Une tempête a corrompu VEGA, l’IA de la station. Les élèves la remettent en état, jeu après jeu.",
      "video": None, "guide": None},
     {"id": "therapia", "nom": "ThérapIA", "image": None, "avenir": True,
