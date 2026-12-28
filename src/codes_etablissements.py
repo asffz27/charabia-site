@@ -16,6 +16,8 @@ def empreinte(code):
 
 # (empreinte du code, nom affiché, ateliers achetés)
 ETABLISSEMENTS = [
+    # Accès complet de l'équipe CharabIA
+    ("e92db2640b0eb85e30b713ca8a4e7cf285dadc44698dc08e9b16d289e73b12c6", "Équipe CharabIA", ["koh-lantia", "spatial"]),
     # Codes de démonstration, à supprimer quand les vrais établissements seront ajoutés
     (empreinte("DEMO-KOHLANTIA"), "Collège de démonstration", ["koh-lantia"]),
     (empreinte("DEMO-SPATIAL"), "Collège de démonstration", ["spatial"]),
