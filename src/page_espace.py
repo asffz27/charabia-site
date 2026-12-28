@@ -1,0 +1,190 @@
+import json
+from common import nav, footer, page
+import codes_etablissements
+
+# Contenus de chaque atelier. Quand une vidéo ou un guide est prêt :
+#   "video": lien de la vidéo (YouTube non répertoriée, Vimeo…) ou chemin /assets/...mp4
+#   "guide": chemin du PDF, par exemple "/assets/guides/guide-koh-lantia.pdf"
+ATELIERS = [
+    {"id": "koh-lantia", "nom": "Koh LantIA", "image": "/assets/box/kl-lid.webp", "vignette": "/assets/box/kl-c.webp",
+     "texte": "L’île où les élèves déjouent les pièges et s’approprient les notions clés de l’IA.",
+     "video": None, "guide": None},
+    {"id": "spatial", "nom": "SpatIAl", "image": "/assets/box/sp-lid.webp", "vignette": "/assets/box/sp-c.webp",
+     "texte": "Une tempête a corrompu VEGA, l’IA de la station. Les élèves la remettent en état, jeu après jeu.",
+     "video": None, "guide": None},
+    {"id": "therapia", "nom": "ThérapIA", "image": None, "avenir": True,
+     "texte": "Un atelier sur le bien-être et la santé mentale à l’heure de l’IA.",
+     "video": None, "guide": None},
+]
+
+HEAD_JS = '<meta name="robots" content="noindex, nofollow"><script>try{if(!localStorage.getItem("charabia-etab"))location.replace("/connexion?profil=etablissement");}catch(e){location.replace("/connexion?profil=etablissement");}</script>'
+
+ICO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
+ICO_DOC = ('<svg class="es-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/>'
+           '<path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg>')
+
+BODY = '''<div style="background:#0B0D18;overflow-x:hidden">
+''' + nav("connexion.html") + '''
+  <main class="es">
+    <div class="es-halo es-halo1" aria-hidden="true"></div>
+    <div class="es-halo es-halo2" aria-hidden="true"></div>
+    <div class="es-in">
+
+      <section id="vue-accueil" hidden>
+        <div class="es-tete">
+          <h1 class="es-h1 es-a" id="es-nom"></h1>
+          <button type="button" class="es-sortir es-a" id="sortir">Se déconnecter</button>
+        </div>
+        <p class="es-lead es-a" style="--d:.08s">Retrouvez ici la vidéo et le guide de chacun de vos ateliers.</p>
+        <div class="es-grille" id="es-grille"></div>
+        <p class="es-aide es-a" style="--d:.5s">Vous souhaitez ajouter un atelier ou vous avez une question ? <a href="contact.html">Écrivez-nous</a>.</p>
+      </section>
+
+      <section id="vue-atelier" hidden>
+        <a href="#/" class="es-retour">Tous vos ateliers</a>
+        <div class="es-fiche">
+          <img id="at-img" class="es-fiche-img" alt="">
+          <div>
+            <h1 class="es-h1" id="at-nom"></h1>
+            <p class="es-lead" id="at-texte" style="margin:0"></p>
+          </div>
+        </div>
+        <div class="es-ress">
+          <div class="es-bloc">
+            <div class="es-vignette" id="at-vignette">
+              <span class="es-play">''' + ICO_PLAY + '''</span>
+            </div>
+            <div class="es-bloc-txt">
+              <h2 class="es-h2">Vidéo de prise en main</h2>
+              <p class="es-sous">Tout ce qu’il faut savoir pour animer l’atelier avec votre classe.</p>
+              <span class="es-etat" id="at-video-etat">Bientôt disponible</span>
+            </div>
+          </div>
+          <div class="es-bloc">
+            <div class="es-doc">''' + ICO_DOC + '''<span>PDF</span></div>
+            <div class="es-bloc-txt">
+              <h2 class="es-h2">Guide utilisateur</h2>
+              <p class="es-sous">Le guide de l’atelier en PDF, à imprimer ou à garder sous la main.</p>
+              <span class="es-etat" id="at-guide-etat">Bientôt disponible</span>
+              <a class="es-btn" id="at-guide" hidden download>Télécharger le guide</a>
+            </div>
+          </div>
+        </div>
+        <p class="es-aide">Une difficulté pendant la préparation ? <a href="contact.html">Contactez l’équipe CharabIA</a>.</p>
+      </section>
+
+    </div>
+  </main>
+''' + footer("connexion.html") + '''
+</div>'''
+
+CSS = """  .es { position: relative; min-height: 100svh; color: #F3F0E9; overflow: hidden; isolation: isolate;
+    background: #0B0D18 radial-gradient(120% 90% at 80% 0%, #1B45F2 0%, #0b1a6e 42%, #0B0D18 82%); }
+  .es [hidden] { display: none !important; }
+  .es-halo { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: -1; }
+  .es-halo1 { width: 44vw; height: 44vw; left: -14vw; top: 40%; background: rgba(92,134,255,.22); animation: esF1 20s ease-in-out infinite alternate; }
+  .es-halo2 { width: 28vw; height: 28vw; right: 4vw; top: 6vw; background: rgba(147,169,247,.16); animation: esF2 24s ease-in-out infinite alternate; }
+  @keyframes esF1 { to { transform: translate(12vw,-10vw) scale(1.1); } }
+  @keyframes esF2 { to { transform: translate(-8vw,8vw) scale(.9); } }
+  .es-in { position: relative; max-width: 1140px; margin: 0 auto; padding: clamp(120px,12vw,152px) 24px clamp(72px,8vw,112px); box-sizing: border-box; }
+  .es-a { animation: esMonte .7s cubic-bezier(.22,1,.36,1) var(--d,0s) both; }
+  @keyframes esMonte { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .es-tete { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  .es-h1 { margin: 0; font-size: clamp(38px,5.6vw,72px); line-height: 1.02; font-weight: 600; letter-spacing: -.035em; }
+  .es-lead { margin: 0 0 clamp(36px,4.5vw,56px); font-size: clamp(18px,1.9vw,22px); line-height: 1.5; color: rgba(243,240,233,.78); }
+  .es-sortir { font: inherit; font-size: 14.5px; font-weight: 600; color: rgba(243,240,233,.8); background: transparent; border: 1px solid rgba(243,240,233,.28); border-radius: 99px; padding: 10px 18px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .es-sortir:hover { background: #F3F0E9; color: #0B0D18; }
+  .es-grille { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+  .es-carte { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 24px; overflow: hidden;
+    background: rgba(243,240,233,.06); border: 1px solid rgba(243,240,233,.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .35s ease, background .25s ease; }
+  a.es-carte:hover { transform: translateY(-5px); border-color: rgba(243,240,233,.5); background: rgba(243,240,233,.1); box-shadow: 0 28px 64px -24px rgba(5,6,12,.7); }
+  a.es-carte:focus-visible, .es-btn:focus-visible, .es-sortir:focus-visible, .es-retour:focus-visible { outline: 3px solid #93A9F7; outline-offset: 3px; }
+  .es-carte-img { aspect-ratio: 16 / 10; background-size: cover; background-position: center; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  a.es-carte:hover .es-carte-img { transform: scale(1.04); }
+  .es-carte-corps { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 26px; background: rgba(11,13,24,.35); flex: 1; }
+  .es-carte-nom { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .es-carte-txt { font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
+  .es-pill { align-self: flex-start; margin-top: 8px; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; transition: background .2s ease, color .2s ease; }
+  a.es-carte:hover .es-pill { background: #1B45F2; color: #F3F0E9; }
+  .es-avenir { cursor: default; }
+  .es-avenir .es-carte-img { background: linear-gradient(135deg, #2A2D3A, #1A1C26); display: flex; align-items: center; justify-content: center; }
+  .es-avenir .es-carte-img span { font-family: 'Archivo Black', system-ui, sans-serif; font-size: 34px; color: rgba(243,240,233,.28); letter-spacing: -.01em; }
+  .es-avenir .es-carte-corps { filter: grayscale(1); opacity: .55; }
+  .es-voile { position: absolute; inset: 0; background: rgba(40,42,52,.45); display: flex; align-items: flex-start; justify-content: flex-end; padding: 18px; pointer-events: none; }
+  .es-voile b { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; background: rgba(243,240,233,.92); color: #0B0D18; }
+  .es-aide { margin: clamp(36px,4vw,52px) 0 0; font-size: 16px; color: rgba(243,240,233,.7); }
+  .es-aide a { color: #F3F0E9; font-weight: 600; text-underline-offset: 4px; }
+  .es-retour { display: inline-flex; margin-bottom: 28px; font-size: 15px; font-weight: 600; color: rgba(243,240,233,.8); text-decoration: underline; text-underline-offset: 4px; }
+  .es-retour:hover { color: #F3F0E9; }
+  .es-fiche { display: flex; align-items: center; gap: clamp(22px,3vw,40px); margin-bottom: clamp(36px,4.5vw,56px); animation: esMonte .6s cubic-bezier(.22,1,.36,1) both; }
+  .es-fiche-img { width: clamp(120px,16vw,200px); aspect-ratio: 1; object-fit: cover; border-radius: 22px; flex-shrink: 0; box-shadow: 0 24px 56px -20px rgba(5,6,12,.7); }
+  .es-fiche .es-h1 { margin-bottom: 12px; }
+  .es-ress { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; animation: esMonte .6s cubic-bezier(.22,1,.36,1) .1s both; }
+  .es-bloc { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: rgba(243,240,233,.06); border: 1px solid rgba(243,240,233,.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .es-vignette { position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; }
+  .es-vignette::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,13,24,.7), rgba(11,13,24,.15)); }
+  .es-play { position: relative; width: 76px; height: 76px; border-radius: 50%; background: rgba(243,240,233,.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(5,6,12,.45); }
+  .es-play svg { width: 30px; height: 30px; fill: #0B0D18; margin-left: 4px; }
+  .es-vignette.pret { cursor: pointer; }
+  .es-vignette.pret:hover .es-play { background: #1B45F2; }
+  .es-vignette.pret:hover .es-play svg { fill: #F3F0E9; }
+  .es-vignette iframe, .es-vignette video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .es-doc { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(160deg, rgba(27,69,242,.35), rgba(11,13,24,.2)); }
+  .es-ico { width: 64px; height: 64px; fill: none; stroke: #F3F0E9; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .es-doc span { font-size: 14px; font-weight: 600; letter-spacing: .06em; color: rgba(243,240,233,.7); }
+  .es-bloc-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 26px 26px; flex: 1; }
+  .es-h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
+  .es-sous { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
+  .es-etat { margin-top: auto; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(243,240,233,.25); color: rgba(243,240,233,.7); }
+  .es-btn { margin-top: auto; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; text-decoration: none; transition: background .2s ease, color .2s ease; }
+  .es-btn:hover { background: #1B45F2; color: #F3F0E9; }
+  @media (max-width: 900px) { .es-grille { grid-template-columns: 1fr 1fr; } .es-ress { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .es-grille { grid-template-columns: 1fr; } .es-fiche { flex-direction: column; align-items: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { .es-a, .es-fiche, .es-ress, .es-halo { animation: none !important; } a.es-carte:hover, a.es-carte:hover .es-carte-img { transform: none; } }
+"""
+
+JS = """<script>
+(function(){
+  var AT=""" + json.dumps(ATELIERS, ensure_ascii=False) + """;
+  var E; try{E=JSON.parse(localStorage.getItem("charabia-etab")||"null");}catch(x){E=null;}
+  if(!E){location.replace("/connexion?profil=etablissement");return;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function achete(id){return E.ateliers.indexOf(id)>-1;}
+  var acc=document.getElementById("vue-accueil"), fic=document.getElementById("vue-atelier");
+  document.getElementById("es-nom").textContent=E.nom;
+  var g="", d=.16;
+  AT.forEach(function(a){
+    if(a.avenir){g+='<div class="es-carte es-avenir es-a" style="--d:'+d+'s" aria-disabled="true"><div class="es-carte-img"><span>'+esc(a.nom)+'</span></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span></div><div class="es-voile"><b>À venir</b></div></div>';d+=.08;return;}
+    if(!achete(a.id))return;
+    g+='<a class="es-carte es-a" style="--d:'+d+'s" href="#/'+a.id+'"><div style="overflow:hidden"><div class="es-carte-img" style="background-image:url('+a.image+')"></div></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span><span class="es-pill">Ouvrir l’atelier</span></div></a>';d+=.08;
+  });
+  document.getElementById("es-grille").innerHTML=g;
+  document.getElementById("sortir").onclick=function(){try{localStorage.removeItem("charabia-etab");}catch(x){}location.href="/connexion";};
+  function embed(u){var m=u.match(/(?:youtu\\.be\\/|v=|embed\\/)([\\w-]{11})/);if(m)return '<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Vidéo"></iframe>';
+    m=u.match(/vimeo\\.com\\/(\\d+)/);if(m)return '<iframe src="https://player.vimeo.com/video/'+m[1]+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vidéo"></iframe>';
+    return '<video src="'+esc(u)+'" controls autoplay></video>';}
+  function route(){
+    var id=location.hash.replace(/^#\\/?/,""), a=null;
+    AT.forEach(function(x){if(x.id===id&&!x.avenir&&achete(x.id))a=x;});
+    window.scrollTo(0,0);
+    if(!a){acc.hidden=false;fic.hidden=true;document.title=E.nom+" — CharabIA";return;}
+    acc.hidden=true;fic.hidden=false;document.title=a.nom+" — CharabIA";
+    var img=document.getElementById("at-img");img.src=a.image;img.alt="Couvercle de la boîte "+a.nom;
+    document.getElementById("at-nom").textContent=a.nom;document.getElementById("at-texte").textContent=a.texte;
+    var v=document.getElementById("at-vignette");v.style.backgroundImage="url("+(a.vignette||a.image)+")";
+    v.innerHTML='<span class="es-play">"""+ICO_PLAY.replace('"','\\"')+"""</span>';
+    v.classList.toggle("pret",!!a.video);v.onclick=null;v.removeAttribute("role");v.removeAttribute("tabindex");
+    document.getElementById("at-video-etat").hidden=!!a.video;
+    if(a.video){v.setAttribute("role","button");v.setAttribute("tabindex","0");v.setAttribute("aria-label","Lire la vidéo de prise en main");
+      v.onclick=function(){v.innerHTML=embed(a.video);v.onclick=null;v.classList.remove("pret");};
+      v.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();v.onclick&&v.onclick();}};}
+    var gb=document.getElementById("at-guide");gb.hidden=!a.guide;document.getElementById("at-guide-etat").hidden=!!a.guide;if(a.guide)gb.href=a.guide;
+  }
+  window.addEventListener("hashchange",route);route();
+})();
+</script>"""
+
+def build():
+    return page("Espace établissement — CharabIA", "#0B0D18", BODY, CSS, JS,
+                desc="Espace réservé aux établissements scolaires partenaires de CharabIA.", head_js=HEAD_JS)

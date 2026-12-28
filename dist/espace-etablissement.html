@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0D18">
+<meta name="google-site-verification" content="ud0AhfVXFh4JOHHhsf3M71Nomx246Tx-Gst28suZ_NQ">
+<meta name="robots" content="noindex, nofollow"><script>try{if(!localStorage.getItem("charabia-etab"))location.replace("/connexion?profil=etablissement");}catch(e){location.replace("/connexion?profil=etablissement");}</script>
+<title>Espace établissement — CharabIA</title>
+<meta name="description" content="Espace réservé aux établissements scolaires partenaires de CharabIA.">
+<meta property="og:title" content="Espace établissement — CharabIA">
+<meta property="og:description" content="Espace réservé aux établissements scolaires partenaires de CharabIA.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icone-c.ico?v=3" sizes="48x48">
+<link rel="icon" href="/icone-c.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/icone-c-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="/icone-c.ico?v=3">
+<link rel="apple-touch-icon" href="/icone-c-180.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #F3F0E9; color: #0B0D18; font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; touch-action: manipulation; -webkit-tap-highlight-color: rgba(27,69,242,0.18); }
+section[id], header[id], footer[id], article[id] { scroll-margin-top: 88px; }
+a { color: #1B45F2; text-decoration: none; }
+a:hover { color: #0B0D18; }
+a:focus-visible, [tabindex]:focus-visible, button:focus-visible { outline: 2px solid #1B45F2; outline-offset: 3px; border-radius: 4px; }
+::selection { background: #1B45F2; color: #F3F0E9; }
+.partner-tile:hover { border-color: rgba(27,69,242,0.35) !important; }
+.partner-tile:hover img { filter: none !important; opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.nav-toggle { display: none; }
+.nav-panel { display: none; }
+@media (max-width: 1080px) {
+.nav-links { display: none !important; }
+.nav-toggle { display: inline-flex; align-items: center; gap: 10px; background: rgba(243,240,233,0.12); border: 1px solid rgba(255,255,255,0.35); color: #F3F0E9; font: inherit; font-size: 15px; font-weight: 600; padding: 9px 16px; border-radius: 99px; cursor: pointer; min-height: 44px; }
+.nav-toggle svg { display: block; }
+.nav-toggle .ic-close { display: none; }
+.nav-open .nav-toggle .ic-open { display: none; }
+.nav-open .nav-toggle .ic-close { display: block; }
+.nav-open .nav-panel { display: flex; }
+.nav-panel { flex-direction: column; width: 100%; padding: 8px 0 14px; gap: 2px; }
+.nav-panel a { color: rgba(243,240,233,0.82); font-size: 19px; font-weight: 500; padding: 13px 6px; border-bottom: 1px solid rgba(243,240,233,0.1); }
+.nav-panel a[aria-current="page"] { color: #F3F0E9; font-weight: 600; }
+.nav-panel a.nav-panel-cta { margin-top: 14px; border: 0; background: #1B45F2; color: #F3F0E9; text-align: center; border-radius: 99px; font-weight: 600; font-size: 16px; }
+.nav-open.nav-bar { background: rgba(11,13,24,0.96) !important; }
+}
+body { background: #F3F0E9; }
+.es { position: relative; min-height: 100svh; color: #F3F0E9; overflow: hidden; isolation: isolate;
+background: #0B0D18 radial-gradient(120% 90% at 80% 0%, #1B45F2 0%, #0b1a6e 42%, #0B0D18 82%); }
+.es [hidden] { display: none !important; }
+.es-halo { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: -1; }
+.es-halo1 { width: 44vw; height: 44vw; left: -14vw; top: 40%; background: rgba(92,134,255,.22); animation: esF1 20s ease-in-out infinite alternate; }
+.es-halo2 { width: 28vw; height: 28vw; right: 4vw; top: 6vw; background: rgba(147,169,247,.16); animation: esF2 24s ease-in-out infinite alternate; }
+@keyframes esF1 { to { transform: translate(12vw,-10vw) scale(1.1); } }
+@keyframes esF2 { to { transform: translate(-8vw,8vw) scale(.9); } }
+.es-in { position: relative; max-width: 1140px; margin: 0 auto; padding: clamp(120px,12vw,152px) 24px clamp(72px,8vw,112px); box-sizing: border-box; }
+.es-a { animation: esMonte .7s cubic-bezier(.22,1,.36,1) var(--d,0s) both; }
+@keyframes esMonte { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.es-tete { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+.es-h1 { margin: 0; font-size: clamp(38px,5.6vw,72px); line-height: 1.02; font-weight: 600; letter-spacing: -.035em; }
+.es-lead { margin: 0 0 clamp(36px,4.5vw,56px); font-size: clamp(18px,1.9vw,22px); line-height: 1.5; color: rgba(243,240,233,.78); }
+.es-sortir { font: inherit; font-size: 14.5px; font-weight: 600; color: rgba(243,240,233,.8); background: transparent; border: 1px solid rgba(243,240,233,.28); border-radius: 99px; padding: 10px 18px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.es-sortir:hover { background: #F3F0E9; color: #0B0D18; }
+.es-grille { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.es-carte { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 24px; overflow: hidden;
+background: rgba(243,240,233,.06); border: 1px solid rgba(243,240,233,.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .35s ease, background .25s ease; }
+a.es-carte:hover { transform: translateY(-5px); border-color: rgba(243,240,233,.5); background: rgba(243,240,233,.1); box-shadow: 0 28px 64px -24px rgba(5,6,12,.7); }
+a.es-carte:focus-visible, .es-btn:focus-visible, .es-sortir:focus-visible, .es-retour:focus-visible { outline: 3px solid #93A9F7; outline-offset: 3px; }
+.es-carte-img { aspect-ratio: 16 / 10; background-size: cover; background-position: center; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+a.es-carte:hover .es-carte-img { transform: scale(1.04); }
+.es-carte-corps { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 26px; background: rgba(11,13,24,.35); flex: 1; }
+.es-carte-nom { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.es-carte-txt { font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
+.es-pill { align-self: flex-start; margin-top: 8px; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; transition: background .2s ease, color .2s ease; }
+a.es-carte:hover .es-pill { background: #1B45F2; color: #F3F0E9; }
+.es-avenir { cursor: default; }
+.es-avenir .es-carte-img { background: linear-gradient(135deg, #2A2D3A, #1A1C26); display: flex; align-items: center; justify-content: center; }
+.es-avenir .es-carte-img span { font-family: 'Archivo Black', system-ui, sans-serif; font-size: 34px; color: rgba(243,240,233,.28); letter-spacing: -.01em; }
+.es-avenir .es-carte-corps { filter: grayscale(1); opacity: .55; }
+.es-voile { position: absolute; inset: 0; background: rgba(40,42,52,.45); display: flex; align-items: flex-start; justify-content: flex-end; padding: 18px; pointer-events: none; }
+.es-voile b { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; background: rgba(243,240,233,.92); color: #0B0D18; }
+.es-aide { margin: clamp(36px,4vw,52px) 0 0; font-size: 16px; color: rgba(243,240,233,.7); }
+.es-aide a { color: #F3F0E9; font-weight: 600; text-underline-offset: 4px; }
+.es-retour { display: inline-flex; margin-bottom: 28px; font-size: 15px; font-weight: 600; color: rgba(243,240,233,.8); text-decoration: underline; text-underline-offset: 4px; }
+.es-retour:hover { color: #F3F0E9; }
+.es-fiche { display: flex; align-items: center; gap: clamp(22px,3vw,40px); margin-bottom: clamp(36px,4.5vw,56px); animation: esMonte .6s cubic-bezier(.22,1,.36,1) both; }
+.es-fiche-img { width: clamp(120px,16vw,200px); aspect-ratio: 1; object-fit: cover; border-radius: 22px; flex-shrink: 0; box-shadow: 0 24px 56px -20px rgba(5,6,12,.7); }
+.es-fiche .es-h1 { margin-bottom: 12px; }
+.es-ress { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; animation: esMonte .6s cubic-bezier(.22,1,.36,1) .1s both; }
+.es-bloc { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: rgba(243,240,233,.06); border: 1px solid rgba(243,240,233,.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.es-vignette { position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; }
+.es-vignette::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,13,24,.7), rgba(11,13,24,.15)); }
+.es-play { position: relative; width: 76px; height: 76px; border-radius: 50%; background: rgba(243,240,233,.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(5,6,12,.45); }
+.es-play svg { width: 30px; height: 30px; fill: #0B0D18; margin-left: 4px; }
+.es-vignette.pret { cursor: pointer; }
+.es-vignette.pret:hover .es-play { background: #1B45F2; }
+.es-vignette.pret:hover .es-play svg { fill: #F3F0E9; }
+.es-vignette iframe, .es-vignette video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.es-doc { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(160deg, rgba(27,69,242,.35), rgba(11,13,24,.2)); }
+.es-ico { width: 64px; height: 64px; fill: none; stroke: #F3F0E9; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.es-doc span { font-size: 14px; font-weight: 600; letter-spacing: .06em; color: rgba(243,240,233,.7); }
+.es-bloc-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 26px 26px; flex: 1; }
+.es-h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
+.es-sous { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
+.es-etat { margin-top: auto; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(243,240,233,.25); color: rgba(243,240,233,.7); }
+.es-btn { margin-top: auto; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; text-decoration: none; transition: background .2s ease, color .2s ease; }
+.es-btn:hover { background: #1B45F2; color: #F3F0E9; }
+@media (max-width: 900px) { .es-grille { grid-template-columns: 1fr 1fr; } .es-ress { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .es-grille { grid-template-columns: 1fr; } .es-fiche { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .es-a, .es-fiche, .es-ress, .es-halo { animation: none !important; } a.es-carte:hover, a.es-carte:hover .es-carte-img { transform: none; } }
+.hv0:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv1:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv2:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv3:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv4:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv5:hover{color:#F3F0E9 !important;background:rgba(255,255,255,0.09) !important}
+.hv6:hover{background:rgba(243,240,233,0.3) !important;border-color:rgba(255,255,255,0.65) !important}
+.hv7:hover{color:#1B45F2 !important}
+.hv8:hover{color:#1B45F2 !important}
+.hv9:hover{color:#1B45F2 !important}
+.hv10:hover{color:#1B45F2 !important}
+.hv11:hover{color:#1B45F2 !important}
+.hv12:hover{color:#1B45F2 !important}
+.hv13:hover{color:#1B45F2 !important}
+.hv14:hover{color:#1B45F2 !important}
+</style>
+</head>
+<body>
+<div style="background:#0B0D18;overflow-x:hidden">
+<nav class="nav-bar" aria-label="Navigation principale" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;padding:12px 20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(11,13,24,0.62);border-bottom:1px solid rgba(243,240,233,0.1)">
+<a href="/" aria-label="CharabIA, retour à l’accueil" style="display:flex;align-items:center;gap:11px;color:#F3F0E9;margin-right:auto">
+<span translate="no" style="display:inline-flex;align-items:baseline;font-family:'Archivo Black',system-ui,sans-serif;font-size:22px;line-height:0.8;letter-spacing:-0.015em;color:#F3F0E9;"><span>C</span><span style="font-size:0.6em">H</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">R</span><span style="font-size:0.55em">A</span><span style="font-size:0.55em">B</span><span style="font-size:1.06em;color:#5C86FF">i</span><span style="color:#5C86FF">A</span></span>
+</a>
+<div class="nav-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px">
+<a href="/" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv0">Accueil</a>
+<a href="/qui-sommes-nous" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv1">Qui sommes-nous&nbsp;?</a>
+<a href="/colleges" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv2">Collèges</a>
+<a href="/entreprises" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv3">Entreprises</a>
+<a href="/actualites" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv4">Actualités</a>
+<a href="/parcours" style="color:rgba(243,240,233,0.74);font-size:14.5px;padding:8px 14px;border-radius:99px;transition:color 0.2s ease,background 0.2s ease" class="hv5">Attestation</a>
+<a href="/connexion" aria-current="page" style="color:#F3F0E9;font-size:14.5px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,0.12)">Connexion</a>
+<a class="nav-cta hv6" href="/contact" style="margin-left:8px;backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -8px 16px rgba(255,255,255,0.07), 0 4px 16px rgba(5,6,12,0.25);color:#F3F0E9;font-size:14.5px;font-weight:600;padding:9px 20px;border-radius:99px;transition:background 0.25s ease,border-color 0.25s ease;background:rgba(243,240,233,0.12);border:1px solid rgba(255,255,255,0.35)">Nous contacter</a>
+</div>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel"><svg class="ic-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl">Menu</span></button>
+<div class="nav-panel" id="nav-panel"><a href="/">Accueil</a><a href="/qui-sommes-nous">Qui sommes-nous&nbsp;?</a><a href="/colleges">Collèges</a><a href="/entreprises">Entreprises</a><a href="/actualites">Actualités</a><a href="/parcours">Attestation</a><a href="/connexion" aria-current="page">Connexion</a><a class="nav-panel-cta" href="/contact">Nous contacter</a></div>
+</nav>
+<script>(function(){var n=document.querySelector('.nav-bar'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
+function set(o){n.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.lbl').textContent=o?'Fermer':'Menu';}
+b.addEventListener('click',function(){set(!n.classList.contains('nav-open'));});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('nav-open')){set(false);b.focus();}});
+n.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();</script>
+<main class="es">
+<div class="es-halo es-halo1" aria-hidden="true"></div>
+<div class="es-halo es-halo2" aria-hidden="true"></div>
+<div class="es-in">
+<section id="vue-accueil" hidden>
+<div class="es-tete">
+<h1 class="es-h1 es-a" id="es-nom"></h1>
+<button type="button" class="es-sortir es-a" id="sortir">Se déconnecter</button>
+</div>
+<p class="es-lead es-a" style="--d:.08s">Retrouvez ici la vidéo et le guide de chacun de vos ateliers.</p>
+<div class="es-grille" id="es-grille"></div>
+<p class="es-aide es-a" style="--d:.5s">Vous souhaitez ajouter un atelier ou vous avez une question ? <a href="/contact">Écrivez-nous</a>.</p>
+</section>
+<section id="vue-atelier" hidden>
+<a href="#/" class="es-retour">Tous vos ateliers</a>
+<div class="es-fiche">
+<img id="at-img" class="es-fiche-img" alt="">
+<div>
+<h1 class="es-h1" id="at-nom"></h1>
+<p class="es-lead" id="at-texte" style="margin:0"></p>
+</div>
+</div>
+<div class="es-ress">
+<div class="es-bloc">
+<div class="es-vignette" id="at-vignette">
+<span class="es-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+</div>
+<div class="es-bloc-txt">
+<h2 class="es-h2">Vidéo de prise en main</h2>
+<p class="es-sous">Tout ce qu’il faut savoir pour animer l’atelier avec votre classe.</p>
+<span class="es-etat" id="at-video-etat">Bientôt disponible</span>
+</div>
+</div>
+<div class="es-bloc">
+<div class="es-doc"><svg class="es-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg><span>PDF</span></div>
+<div class="es-bloc-txt">
+<h2 class="es-h2">Guide utilisateur</h2>
+<p class="es-sous">Le guide de l’atelier en PDF, à imprimer ou à garder sous la main.</p>
+<span class="es-etat" id="at-guide-etat">Bientôt disponible</span>
+<a class="es-btn" id="at-guide" hidden download>Télécharger le guide</a>
+</div>
+</div>
+</div>
+<p class="es-aide">Une difficulté pendant la préparation ? <a href="/contact">Contactez l’équipe CharabIA</a>.</p>
+</section>
+</div>
+</main>
+<footer style="background:#EAE6DC;border-top:1px solid rgba(11,13,24,0.1);padding:40px 24px">
+<div style="max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 24px;align-items:center;justify-content:space-between;font-size:13.5px;color:rgba(11,13,24,0.55)">
+<span>© 2026 – CharabIA</span>
+<div style="display:flex;flex-wrap:wrap;gap:22px">
+<a href="/" style="color:rgba(11,13,24,0.55)" class="hv7">Accueil</a>
+<a href="/qui-sommes-nous" style="color:rgba(11,13,24,0.55)" class="hv8">Qui sommes-nous&nbsp;?</a>
+<a href="/colleges" style="color:rgba(11,13,24,0.55)" class="hv9">Collèges</a>
+<a href="/entreprises" style="color:rgba(11,13,24,0.55)" class="hv10">Entreprises</a>
+<a href="/actualites" style="color:rgba(11,13,24,0.55)" class="hv11">Actualités</a>
+<a href="/parcours" style="color:rgba(11,13,24,0.55)" class="hv12">Attestation IA</a>
+<a href="/contact" style="color:rgba(11,13,24,0.55)" class="hv13">Contact</a>
+<a href="/mentions-legales" style="color:rgba(11,13,24,0.55)" class="hv14">Mentions légales</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var AT=[{"id": "koh-lantia", "nom": "Koh LantIA", "image": "/assets/box/kl-lid.webp", "vignette": "/assets/box/kl-c.webp", "texte": "L’île où les élèves déjouent les pièges et s’approprient les notions clés de l’IA.", "video": null, "guide": null}, {"id": "spatial", "nom": "SpatIAl", "image": "/assets/box/sp-lid.webp", "vignette": "/assets/box/sp-c.webp", "texte": "Une tempête a corrompu VEGA, l’IA de la station. Les élèves la remettent en état, jeu après jeu.", "video": null, "guide": null}, {"id": "therapia", "nom": "ThérapIA", "image": null, "avenir": true, "texte": "Un atelier sur le bien-être et la santé mentale à l’heure de l’IA.", "video": null, "guide": null}];
+var E; try{E=JSON.parse(localStorage.getItem("charabia-etab")||"null");}catch(x){E=null;}
+if(!E){location.replace("/connexion?profil=etablissement");return;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function achete(id){return E.ateliers.indexOf(id)>-1;}
+var acc=document.getElementById("vue-accueil"), fic=document.getElementById("vue-atelier");
+document.getElementById("es-nom").textContent=E.nom;
+var g="", d=.16;
+AT.forEach(function(a){
+if(a.avenir){g+='<div class="es-carte es-avenir es-a" style="--d:'+d+'s" aria-disabled="true"><div class="es-carte-img"><span>'+esc(a.nom)+'</span></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span></div><div class="es-voile"><b>À venir</b></div></div>';d+=.08;return;}
+if(!achete(a.id))return;
+g+='<a class="es-carte es-a" style="--d:'+d+'s" href="#/'+a.id+'"><div style="overflow:hidden"><div class="es-carte-img" style="background-image:url('+a.image+')"></div></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span><span class="es-pill">Ouvrir l’atelier</span></div></a>';d+=.08;
+});
+document.getElementById("es-grille").innerHTML=g;
+document.getElementById("sortir").onclick=function(){try{localStorage.removeItem("charabia-etab");}catch(x){}location.href="/connexion";};
+function embed(u){var m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);if(m)return '<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Vidéo"></iframe>';
+m=u.match(/vimeo\.com\/(\d+)/);if(m)return '<iframe src="https://player.vimeo.com/video/'+m[1]+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vidéo"></iframe>';
+return '<video src="'+esc(u)+'" controls autoplay></video>';}
+function route(){
+var id=location.hash.replace(/^#\/?/,""), a=null;
+AT.forEach(function(x){if(x.id===id&&!x.avenir&&achete(x.id))a=x;});
+window.scrollTo(0,0);
+if(!a){acc.hidden=false;fic.hidden=true;document.title=E.nom+" — CharabIA";return;}
+acc.hidden=true;fic.hidden=false;document.title=a.nom+" — CharabIA";
+var img=document.getElementById("at-img");img.src=a.image;img.alt="Couvercle de la boîte "+a.nom;
+document.getElementById("at-nom").textContent=a.nom;document.getElementById("at-texte").textContent=a.texte;
+var v=document.getElementById("at-vignette");v.style.backgroundImage="url("+(a.vignette||a.image)+")";
+v.innerHTML='<span class="es-play"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg></span>';
+v.classList.toggle("pret",!!a.video);v.onclick=null;v.removeAttribute("role");v.removeAttribute("tabindex");
+document.getElementById("at-video-etat").hidden=!!a.video;
+if(a.video){v.setAttribute("role","button");v.setAttribute("tabindex","0");v.setAttribute("aria-label","Lire la vidéo de prise en main");
+v.onclick=function(){v.innerHTML=embed(a.video);v.onclick=null;v.classList.remove("pret");};
+v.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();v.onclick&&v.onclick();}};}
+var gb=document.getElementById("at-guide");gb.hidden=!a.guide;document.getElementById("at-guide-etat").hidden=!!a.guide;if(a.guide)gb.href=a.guide;
+}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
