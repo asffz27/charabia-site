@@ -41,8 +41,9 @@ L'empreinte se calcule avec :
 Ne jamais écrire le code lui-même dans le fichier.
 
 **Ajouter une vidéo ou un guide à un atelier.** Dans `src/page_espace.py`, liste `ATELIERS` :
-remplir `"video"` avec le lien YouTube non répertorié ou Vimeo, et `"guide"` avec le chemin du PDF
-(placer le PDF dans `dist/assets/guides/`).
+remplir `"video"` avec le lien YouTube non répertorié ou Vimeo. Pour un guide, placer le PDF dans le dossier
+`dist/assets/guides/` existant et ajouter une entrée à `"guides"` (titre du bouton, chemin du PDF, nom du fichier téléchargé).
+Au téléchargement, le site ajoute sur chaque page le nom de l'établissement en filigrane et une mention en bas de page.
 
 **Changer le code des bénévoles.** Dans `src/page_connexion.py`, remplacer `EMPREINTE` par l'empreinte du nouveau code
 (même calcul que ci-dessus).

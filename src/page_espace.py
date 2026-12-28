@@ -8,13 +8,14 @@ import codes_etablissements
 ATELIERS = [
     {"id": "koh-lantia", "nom": "Koh LantIA", "image": "/assets/espace/kl-couvercle.webp", "vignette": "/assets/espace/kl-plateau.webp", "fond": "linear-gradient(150deg,#2E8FC9 0%,#1B5FA8 55%,#0E3570 100%)",
      "texte": "L’île où les élèves déjouent les pièges et s’approprient les notions clés de l’IA.",
-     "video": None, "guide": None},
+     "video": None, "guides": [{"titre": "Guide de l’atelier", "chemin": "/assets/guides/e27e6d6cd22c587a/koh-lantia-guide-atelier.pdf", "fichier": "CharabIA - Koh LantIA - Guide de l’atelier.pdf"},
+                {"titre": "Script de l’animateur", "chemin": "/assets/guides/e27e6d6cd22c587a/koh-lantia-script-animateur.pdf", "fichier": "CharabIA - Koh LantIA - Script de l’animateur.pdf"}]},
     {"id": "spatial", "nom": "SpatIAl", "image": "/assets/espace/sp-couvercle-v2.webp", "vignette": "/assets/espace/sp-plateau.webp", "fond": "linear-gradient(150deg,#2A2E7A 0%,#16184A 55%,#0B0C26 100%)",
      "texte": "Une tempête a corrompu VEGA, l’IA de la station. Les élèves la remettent en état, jeu après jeu.",
-     "video": None, "guide": None},
+     "video": None, "guides": [{"titre": "Guide de l’atelier", "chemin": "/assets/guides/e27e6d6cd22c587a/spatial-guide-atelier.pdf", "fichier": "CharabIA - SpatIAl - Guide de l’atelier.pdf"}]},
     {"id": "therapia", "nom": "ThérapIA", "image": None, "avenir": True,
      "texte": "Un atelier sur le bien-être et la santé mentale à l’heure de l’IA.",
-     "video": None, "guide": None},
+     "video": None, "guides": []},
 ]
 
 HEAD_JS = '<meta name="robots" content="noindex, nofollow"><script>try{if(!localStorage.getItem("charabia-etab"))location.replace("/connexion?profil=etablissement");}catch(e){location.replace("/connexion?profil=etablissement");}</script>'
@@ -63,10 +64,11 @@ BODY = '''<div style="background:#0B0D18;overflow-x:hidden">
           <div class="es-bloc">
             <div class="es-doc">''' + ICO_DOC + '''<span>PDF</span></div>
             <div class="es-bloc-txt">
-              <h2 class="es-h2">Guide utilisateur</h2>
-              <p class="es-sous">Le guide de l’atelier en PDF, à imprimer ou à garder sous la main.</p>
+              <h2 class="es-h2">Guides en PDF</h2>
+              <p class="es-sous">Les objectifs, le plan et le déroulé de chaque jeu, à imprimer ou à garder sous la main.</p>
               <span class="es-etat" id="at-guide-etat">Bientôt disponible</span>
-              <a class="es-btn" id="at-guide" hidden download>Télécharger le guide</a>
+              <div class="es-btns" id="at-guides"></div>
+              <p class="es-note" id="at-guide-note" hidden></p>
             </div>
           </div>
         </div>
@@ -143,9 +145,15 @@ CSS = """  .es { position: relative; min-height: 100svh; color: #F3F0E9; overflo
   .es-h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
   .es-sous { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
   .es-etat { margin-top: auto; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(243,240,233,.25); color: rgba(243,240,233,.7); }
-  .es-btn { margin-top: auto; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; text-decoration: none; transition: background .2s ease, color .2s ease; }
+  .es-btn { margin-top: auto; font: inherit; font-size: 15px; border: 0; cursor: pointer; font-weight: 600; padding: 12px 22px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; text-decoration: none; transition: background .2s ease, color .2s ease; }
   .es-btn, .es-btn:visited { color: #0B0D18 !important; }
   .es-btn:hover { background: #1B45F2; color: #F3F0E9 !important; }
+  .es-btns { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .es-btns .es-btn { margin-top: 0; }
+  .es-btn2, .es-btn2:visited { background: transparent; color: #F3F0E9 !important; box-shadow: inset 0 0 0 1px rgba(243,240,233,.4); }
+  .es-btn2:hover { background: #F3F0E9; color: #0B0D18 !important; }
+  .es-btn[disabled] { opacity: .6; cursor: wait; }
+  .es-note { margin: 0; font-size: 13.5px; color: rgba(243,240,233,.6); }
   @media (max-width: 900px) { .es-grille { grid-template-columns: 1fr 1fr; } .es-ress { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .es-grille { grid-template-columns: 1fr; } .es-fiche { flex-direction: column; align-items: flex-start; } }
   @media (prefers-reduced-motion: reduce) { .es-a, .es-fiche, .es-ress, .es-halo { animation: none !important; } a.es-carte:hover, a.es-carte:hover .es-carte-img { transform: none; } }
@@ -171,6 +179,33 @@ JS = """<script>
   function embed(u){var m=u.match(/(?:youtu\\.be\\/|v=|embed\\/)([\\w-]{11})/);if(m)return '<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Vidéo"></iframe>';
     m=u.match(/vimeo\\.com\\/(\\d+)/);if(m)return '<iframe src="https://player.vimeo.com/video/'+m[1]+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Vidéo"></iframe>';
     return '<video src="'+esc(u)+'" controls autoplay></video>';}
+  var pdfLibP=null;
+  function chargerPdfLib(){if(window.PDFLib)return Promise.resolve();if(pdfLibP)return pdfLibP;
+    pdfLibP=new Promise(function(ok,ko){var s=document.createElement("script");s.src="/js/pdf-lib.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s);});return pdfLibP;}
+  function nettoie(t){return String(t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[^\x20-\x7E\u00A0-\u00FF\u0152\u0153\u2013\u2014]/g,"");}
+  function telecharger(a,btn){
+    var lib=btn.textContent;btn.disabled=true;btn.textContent="Préparation du PDF…";
+    Promise.all([chargerPdfLib(),fetch(a.chemin).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})]).then(function(res){
+      var L=window.PDFLib;return Promise.all([L.PDFDocument.create(),L.PDFDocument.load(res[1])]).then(function(dd){
+        var doc=dd[0],src=dd[1];
+        return doc.embedPages(src.getPages()).then(function(pages){
+        return doc.embedFont(L.StandardFonts.HelveticaBold).then(function(fb){return doc.embedFont(L.StandardFonts.Helvetica).then(function(fr){
+          var nom=nettoie(E.nom), pied=nettoie("Document réservé à "+E.nom+" · CharabIA · ne pas diffuser");
+          pages.forEach(function(ep){
+            var w=ep.width,h=ep.height,pg=doc.addPage([w,h]);pg.drawPage(ep,{x:0,y:0,width:w,height:h});
+            var diag=Math.sqrt(w*w+h*h),size=Math.min(64,diag*0.7/Math.max(1,fb.widthOfTextAtSize(nom,1)));
+            var ang=Math.atan2(h,w), tw=fb.widthOfTextAtSize(nom,size), c=Math.cos(ang), sn=Math.sin(ang);
+            pg.drawText(nom,{x:w/2-c*tw/2+sn*size*0.35,y:h/2-sn*tw/2-c*size*0.35,size:size,font:fb,color:L.rgb(0.106,0.271,0.949),opacity:0.1,rotate:L.degrees(ang*180/Math.PI)});
+            var ps=7.5;pg.drawText(pied,{x:(w-fr.widthOfTextAtSize(pied,ps))/2,y:14,size:ps,font:fr,color:L.rgb(0.4,0.4,0.45)});
+          });
+          doc.setTitle(a.titre+" — "+nom);doc.setAuthor("CharabIA");
+          return doc.save();});});});});
+    }).then(function(bytes){
+      var url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})),l=document.createElement("a");
+      l.href=url;l.download=a.fichier||"CharabIA.pdf";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    }).catch(function(){alertGuide();}).then(function(){btn.disabled=false;btn.textContent=lib;});
+  }
+  function alertGuide(){var n=document.getElementById("at-guide-note");n.hidden=false;n.textContent="Le téléchargement n’a pas abouti. Réessayez ou écrivez-nous.";}
   function route(){
     var id=location.hash.replace(/^#\\/?/,""), a=null;
     AT.forEach(function(x){if(x.id===id&&!x.avenir&&achete(x.id))a=x;});
@@ -186,7 +221,10 @@ JS = """<script>
     if(a.video){v.setAttribute("role","button");v.setAttribute("tabindex","0");v.setAttribute("aria-label","Lire la vidéo de prise en main");
       v.onclick=function(){v.innerHTML=embed(a.video);v.onclick=null;v.classList.remove("pret");};
       v.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();v.onclick&&v.onclick();}};}
-    var gb=document.getElementById("at-guide");gb.hidden=!a.guide;document.getElementById("at-guide-etat").hidden=!!a.guide;if(a.guide)gb.href=a.guide;
+    var gz=document.getElementById("at-guides"), gn=document.getElementById("at-guide-note"), G=a.guides||[];
+    document.getElementById("at-guide-etat").hidden=G.length>0;gn.hidden=!G.length;gz.innerHTML="";
+    gn.textContent="Chaque document porte le nom de votre établissement.";
+    G.forEach(function(g,i){var bt=document.createElement("button");bt.type="button";bt.className="es-btn"+(i?" es-btn2":"");bt.textContent=g.titre;bt.onclick=function(){telecharger(g,bt);};gz.appendChild(bt);});
   }
   window.addEventListener("hashchange",route);route();
 })();
