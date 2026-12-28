@@ -72,8 +72,12 @@ background: rgba(243,240,233,.06); border: 1px solid rgba(243,240,233,.2); backd
 transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .35s ease, background .25s ease; }
 a.es-carte:hover { transform: translateY(-5px); border-color: rgba(243,240,233,.5); background: rgba(243,240,233,.1); box-shadow: 0 28px 64px -24px rgba(5,6,12,.7); }
 a.es-carte:focus-visible, .es-btn:focus-visible, .es-sortir:focus-visible, .es-retour:focus-visible { outline: 3px solid #93A9F7; outline-offset: 3px; }
-.es-carte-img { aspect-ratio: 16 / 10; background-size: cover; background-position: center; transition: transform .6s cubic-bezier(.22,1,.36,1); }
-a.es-carte:hover .es-carte-img { transform: scale(1.04); }
+.es-carte-img { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.es-carte-img img { height: 78%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(5,6,12,.6); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+a.es-carte:hover .es-carte-img img { transform: translateY(-4px) rotate(-2deg); }
+a.es-carte, a.es-carte:hover, a.es-carte:visited { color: #F3F0E9 !important; text-decoration: none !important; }
+a.es-carte:hover .es-carte-nom { color: #F3F0E9; }
+a.es-carte:hover .es-carte-txt { color: rgba(243,240,233,.8); }
 .es-carte-corps { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 26px; background: rgba(11,13,24,.35); flex: 1; }
 .es-carte-nom { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
 .es-carte-txt { font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
@@ -86,16 +90,18 @@ a.es-carte:hover .es-pill { background: #1B45F2; color: #F3F0E9; }
 .es-voile { position: absolute; inset: 0; background: rgba(40,42,52,.45); display: flex; align-items: flex-start; justify-content: flex-end; padding: 18px; pointer-events: none; }
 .es-voile b { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; background: rgba(243,240,233,.92); color: #0B0D18; }
 .es-aide { margin: clamp(36px,4vw,52px) 0 0; font-size: 16px; color: rgba(243,240,233,.7); }
-.es-aide a { color: #F3F0E9; font-weight: 600; text-underline-offset: 4px; }
-.es-retour { display: inline-flex; margin-bottom: 28px; font-size: 15px; font-weight: 600; color: rgba(243,240,233,.8); text-decoration: underline; text-underline-offset: 4px; }
-.es-retour:hover { color: #F3F0E9; }
+.es-aide a, .es-aide a:hover, .es-aide a:visited { color: #F3F0E9 !important; font-weight: 600; text-underline-offset: 4px; }
+.es-retour, .es-retour:visited { display: inline-flex; margin-bottom: 28px; font-size: 15px; font-weight: 600; color: rgba(243,240,233,.8); text-decoration: underline; text-underline-offset: 4px; }
+.es-retour:hover { color: #F3F0E9 !important; }
 .es-fiche { display: flex; align-items: center; gap: clamp(22px,3vw,40px); margin-bottom: clamp(36px,4.5vw,56px); animation: esMonte .6s cubic-bezier(.22,1,.36,1) both; }
 .es-fiche-img { width: clamp(120px,16vw,200px); aspect-ratio: 1; object-fit: cover; border-radius: 22px; flex-shrink: 0; box-shadow: 0 24px 56px -20px rgba(5,6,12,.7); }
 .es-fiche .es-h1 { margin-bottom: 12px; }
 .es-ress { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; animation: esMonte .6s cubic-bezier(.22,1,.36,1) .1s both; }
 .es-bloc { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: rgba(243,240,233,.06); border: 1px solid rgba(243,240,233,.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-.es-vignette { position: relative; aspect-ratio: 16 / 9; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; }
-.es-vignette::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,13,24,.7), rgba(11,13,24,.15)); }
+.es-vignette { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.es-vignette .es-plateau { position: absolute; height: 82%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: 0 22px 50px -14px rgba(5,6,12,.65); }
+.es-vignette::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 50%, rgba(11,13,24,.05), rgba(11,13,24,.35)); pointer-events: none; }
+.es-vignette .es-play { z-index: 1; }
 .es-play { position: relative; width: 76px; height: 76px; border-radius: 50%; background: rgba(243,240,233,.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(5,6,12,.45); }
 .es-play svg { width: 30px; height: 30px; fill: #0B0D18; margin-left: 4px; }
 .es-vignette.pret { cursor: pointer; }
@@ -110,7 +116,8 @@ a.es-carte:hover .es-pill { background: #1B45F2; color: #F3F0E9; }
 .es-sous { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(243,240,233,.72); }
 .es-etat { margin-top: auto; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(243,240,233,.25); color: rgba(243,240,233,.7); }
 .es-btn { margin-top: auto; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 99px; background: #F3F0E9; color: #0B0D18; text-decoration: none; transition: background .2s ease, color .2s ease; }
-.es-btn:hover { background: #1B45F2; color: #F3F0E9; }
+.es-btn, .es-btn:visited { color: #0B0D18 !important; }
+.es-btn:hover { background: #1B45F2; color: #F3F0E9 !important; }
 @media (max-width: 900px) { .es-grille { grid-template-columns: 1fr 1fr; } .es-ress { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .es-grille { grid-template-columns: 1fr; } .es-fiche { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .es-a, .es-fiche, .es-ress, .es-halo { animation: none !important; } a.es-carte:hover, a.es-carte:hover .es-carte-img { transform: none; } }
@@ -220,7 +227,7 @@ n.querySelectorAll('.nav-panel a').forEach(function(a){a.addEventListener('click
 </div>
 <script>
 (function(){
-var AT=[{"id": "koh-lantia", "nom": "Koh LantIA", "image": "/assets/box/kl-lid.webp", "vignette": "/assets/box/kl-c.webp", "texte": "L’île où les élèves déjouent les pièges et s’approprient les notions clés de l’IA.", "video": null, "guide": null}, {"id": "spatial", "nom": "SpatIAl", "image": "/assets/box/sp-lid.webp", "vignette": "/assets/box/sp-c.webp", "texte": "Une tempête a corrompu VEGA, l’IA de la station. Les élèves la remettent en état, jeu après jeu.", "video": null, "guide": null}, {"id": "therapia", "nom": "ThérapIA", "image": null, "avenir": true, "texte": "Un atelier sur le bien-être et la santé mentale à l’heure de l’IA.", "video": null, "guide": null}];
+var AT=[{"id": "koh-lantia", "nom": "Koh LantIA", "image": "/assets/espace/kl-couvercle.webp", "vignette": "/assets/espace/kl-plateau.webp", "fond": "linear-gradient(150deg,#2E8FC9 0%,#1B5FA8 55%,#0E3570 100%)", "texte": "L’île où les élèves déjouent les pièges et s’approprient les notions clés de l’IA.", "video": null, "guide": null}, {"id": "spatial", "nom": "SpatIAl", "image": "/assets/espace/sp-couvercle.webp", "vignette": "/assets/espace/sp-plateau.webp", "fond": "linear-gradient(150deg,#2A2E7A 0%,#16184A 55%,#0B0C26 100%)", "texte": "Une tempête a corrompu VEGA, l’IA de la station. Les élèves la remettent en état, jeu après jeu.", "video": null, "guide": null}, {"id": "therapia", "nom": "ThérapIA", "image": null, "avenir": true, "texte": "Un atelier sur le bien-être et la santé mentale à l’heure de l’IA.", "video": null, "guide": null}];
 var E; try{E=JSON.parse(localStorage.getItem("charabia-etab")||"null");}catch(x){E=null;}
 if(!E){location.replace("/connexion?profil=etablissement");return;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -231,7 +238,7 @@ var g="", d=.16;
 AT.forEach(function(a){
 if(a.avenir){g+='<div class="es-carte es-avenir es-a" style="--d:'+d+'s" aria-disabled="true"><div class="es-carte-img"><span>'+esc(a.nom)+'</span></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span></div><div class="es-voile"><b>À venir</b></div></div>';d+=.08;return;}
 if(!achete(a.id))return;
-g+='<a class="es-carte es-a" style="--d:'+d+'s" href="#/'+a.id+'"><div style="overflow:hidden"><div class="es-carte-img" style="background-image:url('+a.image+')"></div></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span><span class="es-pill">Ouvrir l’atelier</span></div></a>';d+=.08;
+g+='<a class="es-carte es-a" style="--d:'+d+'s" href="#/'+a.id+'"><div class="es-carte-img" style="background:'+a.fond+'"><img src="'+a.image+'" alt="" loading="lazy"></div><div class="es-carte-corps"><span class="es-carte-nom">'+esc(a.nom)+'</span><span class="es-carte-txt">'+esc(a.texte)+'</span><span class="es-pill">Ouvrir l’atelier</span></div></a>';d+=.08;
 });
 document.getElementById("es-grille").innerHTML=g;
 document.getElementById("sortir").onclick=function(){try{localStorage.removeItem("charabia-etab");}catch(x){}location.href="/connexion";};
@@ -246,8 +253,8 @@ if(!a){acc.hidden=false;fic.hidden=true;document.title=E.nom+" — CharabIA";ret
 acc.hidden=true;fic.hidden=false;document.title=a.nom+" — CharabIA";
 var img=document.getElementById("at-img");img.src=a.image;img.alt="Couvercle de la boîte "+a.nom;
 document.getElementById("at-nom").textContent=a.nom;document.getElementById("at-texte").textContent=a.texte;
-var v=document.getElementById("at-vignette");v.style.backgroundImage="url("+(a.vignette||a.image)+")";
-v.innerHTML='<span class="es-play"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg></span>';
+var v=document.getElementById("at-vignette");v.style.background=a.fond;
+v.innerHTML='<img class="es-plateau" src="'+(a.vignette||a.image)+'" alt=""><span class="es-play"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg></span>';
 v.classList.toggle("pret",!!a.video);v.onclick=null;v.removeAttribute("role");v.removeAttribute("tabindex");
 document.getElementById("at-video-etat").hidden=!!a.video;
 if(a.video){v.setAttribute("role","button");v.setAttribute("tabindex","0");v.setAttribute("aria-label","Lire la vidéo de prise en main");
